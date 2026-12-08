@@ -30,7 +30,7 @@
 }
 
 /* Dropdown option text matches the field text size in both modes */
-.ng-select .ng-dropdown-panel .ng-option {
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
   font-size: 14px; /* text-sm */
 }
 
@@ -91,20 +91,50 @@
   color: #f9fafb; /* Light text for contrast */
 }
 
-.dark .ng-select .ng-dropdown-panel .ng-option {
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
   background-color: #232327;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.89);
 }
 
-.dark .ng-select .ng-dropdown-panel .ng-option:hover {
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-option:hover {
   background-color: #767676;
 }
 
-.dark .ng-select .ng-dropdown-panel .ng-option-selected {
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-option-selected {
   color: #000000;
   font-weight: bolder;
   background-color: white;
+}
+
+.dark .ng-dropdown-panel {
+  background-color: #232327;
+  border-color: #4b5563; /* gray-600 */
+}
+
+.dark .ng-dropdown-panel .ng-dropdown-header,
+.dark .ng-dropdown-panel .ng-dropdown-footer {
+  border-color: #4b5563; /* gray-600 */
+}
+
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-optgroup {
+  background-color: #232327;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* keyboard-highlighted option, same as hover */
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: #767676;
+  color: rgba(255, 255, 255, 0.89);
+}
+
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+  color: #000000;
+  background-color: white;
+}
+
+.dark .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-disabled {
+  color: #6b7280; /* gray-500 */
 }
 
 /* Browser autofill (e.g. saved password) forces its own white input

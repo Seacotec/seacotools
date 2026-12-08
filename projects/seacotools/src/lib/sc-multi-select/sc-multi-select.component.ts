@@ -38,6 +38,7 @@ export class ScMultiSelectComponent implements ControlValueAccessor, OnChanges {
   @Input() errors: Record<string, any> | null = null;
   @Input() showAllErrors = false;
   @Input() required = false;
+  @Input() appendTo = 'body'; // the dropdown should be appended in the DOM
   onChange = (value: any) => {};
   onTouch = () => {};
 
