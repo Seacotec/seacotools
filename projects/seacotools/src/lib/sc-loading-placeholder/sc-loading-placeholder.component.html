@@ -1,0 +1,3 @@
+@for (line of lineIndexes; track line) {
+  <div [class]="lineClasses" [style.width.%]="line === lines - 1 ? 60 : 100"></div>
+}

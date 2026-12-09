@@ -1,0 +1,83 @@
+<div class="min-h-[calc(100vh-4rem)] p-5">
+  <h1 class="mb-6 text-2xl font-semibold">Design system</h1>
+
+  <h2 class="mb-2 font-semibold">Colors</h2>
+  <div class="mb-8 flex flex-wrap gap-x-2 gap-y-3">
+    @for (colorToken of colorTokens; track colorToken.name) {
+      <div class="w-20 text-center">
+        <div class="mx-auto size-12 rounded-lg ring-1 ring-sc-ring" [style.background]="'var(' + colorToken.variable + ')'"></div>
+        <div class="mt-1 text-[11px] text-sc-subtle">{{ colorToken.name }}</div>
+      </div>
+    }
+  </div>
+
+  <h2 class="mb-2 font-semibold">Badge</h2>
+  <div class="mb-8 flex flex-wrap items-center gap-2">
+    @for (tone of tones; track tone) {
+      <sc-badge [tone]="tone">{{ tone }}</sc-badge>
+      <sc-badge [tone]="tone" size="md" [dot]="true">{{ tone }}</sc-badge>
+    }
+  </div>
+
+  <h2 class="mb-2 font-semibold">Segmented and search</h2>
+  <div class="mb-8 max-w-sm space-y-2">
+    <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
+    <sc-search-input [(value)]="search" placeholder="Search port or code" />
+    <div class="text-xs text-sc-subtle">window: {{ windowDays() }} days · search: "{{ search() }}"</div>
+    <sc-search-input [formControl]="searchControl" placeholder="Same input with a FormControl" />
+    <div class="text-xs text-sc-subtle">formControl: "{{ searchControl.value }}"</div>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Panel, list item and empty state (list and detail)</h2>
+  <div class="mb-8 flex h-96 gap-4">
+    <sc-panel class="w-72 shrink-0" title="Ports" [subtitle]="filteredPorts().length + ' ports'" [padded]="false">
+      <div scPanelToolbar class="space-y-2">
+        <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
+        <sc-search-input [(value)]="search" placeholder="Search port or code" />
+      </div>
+      @for (port of filteredPorts(); track port.code) {
+        <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" [selected]="port.code === selectedCode()" (click)="selectedCode.set(port.code)">
+          @if (port.inPort || port.overdue) {
+            <span class="mt-1 flex flex-wrap gap-1">
+              @if (port.inPort) {
+                <sc-badge tone="success">{{ port.inPort }} in port</sc-badge>
+              }
+              @if (port.overdue) {
+                <sc-badge tone="warning">{{ port.overdue }} overdue</sc-badge>
+              }
+            </span>
+          }
+        </sc-list-item>
+      } @empty {
+        <sc-empty-state title="No ports found" description="Try a different search." />
+      }
+    </sc-panel>
+
+    <sc-panel class="min-w-0 flex-1" [title]="selectedPort()?.name ?? 'Details'" [subtitle]="selectedPort()?.code ?? ''">
+      <button scPanelActions type="button" class="cursor-pointer rounded-full bg-sc-muted px-3 py-1 text-xs font-medium hover:bg-sc-muted-hover">Load history</button>
+      @if (selectedPort(); as port) {
+        <p>{{ port.summary }}</p>
+      } @else {
+        <sc-empty-state title="Select a port" description="Pick a port on the left to see its calls." />
+      }
+      <div scPanelFooter class="text-xs text-sc-subtle">Times in UTC</div>
+    </sc-panel>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Loading placeholder</h2>
+  <sc-panel class="h-80 max-w-sm" title="Port list" [padded]="false">
+    <span scPanelActions class="flex gap-1">
+      <button type="button" (click)="loading.set(!loading())" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">
+        Loading: {{ loading() ? 'on' : 'off' }}
+      </button>
+      <button type="button" (click)="reload()" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">Reload 2s</button>
+    </span>
+    @if (loading()) {
+      <sc-loading-placeholder [lines]="6" />
+    } @else {
+      @for (port of ports; track port.code) {
+        <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" />
+      }
+    }
+  </sc-panel>
+</div>

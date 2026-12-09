@@ -1,0 +1,6 @@
+<span [ngClass]="[baseClasses, toneClasses[tone], sizeClasses[size], cssClass]">
+  @if (dot) {
+    <span class="size-1.5 rounded-full bg-current"></span>
+  }
+  <ng-content></ng-content>
+</span>

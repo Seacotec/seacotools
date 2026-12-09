@@ -155,3 +155,79 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #374151 inset; /* dark:bg-gray-700 */
   -webkit-text-fill-color: #ffffff; /* dark:text-white */
 }
+
+/* Design tokens: semantic colors that flip with .dark, exposed as sc-* utilities below. */
+:root {
+  --sc-surface: rgb(255 255 255 / 0.9);
+  --sc-text: #111827;
+  --sc-subtle: #6b7280;
+  --sc-border: #e5e7eb;
+  --sc-ring: rgb(0 0 0 / 0.05);
+  --sc-muted: #f3f4f6;
+  --sc-muted-hover: #e5e7eb;
+  --sc-field: #ffffff;
+  --sc-field-border: #d1d5db;
+  --sc-accent: #0369a1;
+  --sc-accent-fg: #ffffff;
+  --sc-accent-soft: #e0f2fe;
+  --sc-success-bg: #d1fae5;
+  --sc-success-fg: #065f46;
+  --sc-warning-bg: #fef3c7;
+  --sc-warning-fg: #92400e;
+  --sc-danger-bg: #ffe4e6;
+  --sc-danger-fg: #9f1239;
+  --sc-info-bg: #e0f2fe;
+  --sc-info-fg: #075985;
+  --sc-neutral-bg: #f3f4f6;
+  --sc-neutral-fg: #374151;
+}
+
+.dark {
+  --sc-surface: rgb(31 41 55 / 0.9);
+  --sc-text: #e5e7eb;
+  --sc-subtle: #9ca3af;
+  --sc-border: #374151;
+  --sc-ring: rgb(255 255 255 / 0.1);
+  --sc-muted: rgb(55 65 81 / 0.6);
+  --sc-muted-hover: #4b5563;
+  --sc-field: #374151;
+  --sc-field-border: #4b5563;
+  --sc-accent: #0369a1;
+  --sc-accent-soft: rgb(12 74 110 / 0.4);
+  --sc-success-bg: rgb(6 78 59 / 0.5);
+  --sc-success-fg: #6ee7b7;
+  --sc-warning-bg: rgb(120 53 15 / 0.5);
+  --sc-warning-fg: #fcd34d;
+  --sc-danger-bg: rgb(136 19 55 / 0.5);
+  --sc-danger-fg: #fda4af;
+  --sc-info-bg: rgb(12 74 110 / 0.5);
+  --sc-info-fg: #7dd3fc;
+  --sc-neutral-bg: #374151;
+  --sc-neutral-fg: #d1d5db;
+}
+
+@theme inline {
+  --color-sc-surface: var(--sc-surface);
+  --color-sc-text: var(--sc-text);
+  --color-sc-subtle: var(--sc-subtle);
+  --color-sc-border: var(--sc-border);
+  --color-sc-ring: var(--sc-ring);
+  --color-sc-muted: var(--sc-muted);
+  --color-sc-muted-hover: var(--sc-muted-hover);
+  --color-sc-field: var(--sc-field);
+  --color-sc-field-border: var(--sc-field-border);
+  --color-sc-accent: var(--sc-accent);
+  --color-sc-accent-fg: var(--sc-accent-fg);
+  --color-sc-accent-soft: var(--sc-accent-soft);
+  --color-sc-success-bg: var(--sc-success-bg);
+  --color-sc-success-fg: var(--sc-success-fg);
+  --color-sc-warning-bg: var(--sc-warning-bg);
+  --color-sc-warning-fg: var(--sc-warning-fg);
+  --color-sc-danger-bg: var(--sc-danger-bg);
+  --color-sc-danger-fg: var(--sc-danger-fg);
+  --color-sc-info-bg: var(--sc-info-bg);
+  --color-sc-info-fg: var(--sc-info-fg);
+  --color-sc-neutral-bg: var(--sc-neutral-bg);
+  --color-sc-neutral-fg: var(--sc-neutral-fg);
+  --radius-sc-panel: 0.75rem;
+}

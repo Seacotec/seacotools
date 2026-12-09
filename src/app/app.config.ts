@@ -6,7 +6,7 @@ import {BrowserModule} from '@angular/platform-browser';
 import {NgxSpinnerModule} from 'ngx-spinner';
 import {ToastrModule} from 'ngx-toastr';
 import {provideDialogConfig} from '@ngneat/dialog';
-import {popperVariation, provideTippyConfig, tooltipVariation} from '@ngneat/helipopper/config';
+import {popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation} from '@ngneat/helipopper/config';
 import {provideAnimations} from '@angular/platform-browser/animations';
 
 export const appConfig: ApplicationConfig = {
@@ -19,6 +19,7 @@ export const appConfig: ApplicationConfig = {
         positionClass: 'toast-bottom-right'
       })),
     provideDialogConfig({enableClose: {escape: 'onlyLastStrategy', backdrop: false}}),
+    provideTippyLoader(() => import('tippy.js')),
     provideTippyConfig({
       defaultVariation: 'tooltip',
       // placement: 'bottom',

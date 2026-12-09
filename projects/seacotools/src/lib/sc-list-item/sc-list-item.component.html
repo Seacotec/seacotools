@@ -1,0 +1,19 @@
+<button
+  type="button"
+  [ngClass]="[baseClasses, selected ? stateClasses.selected : stateClasses.idle, cssClass]"
+  [attr.aria-current]="selected || null"
+>
+  <ng-content select="[scListItemLeading]"></ng-content>
+  <span class="min-w-0 flex-1">
+    <span class="flex items-baseline justify-between gap-2">
+      <span class="truncate font-medium">{{ title }}</span>
+      @if (meta) {
+        <span class="shrink-0 text-xs text-sc-subtle">{{ meta }}</span>
+      }
+    </span>
+    @if (subtitle) {
+      <span class="block truncate text-xs text-sc-subtle">{{ subtitle }}</span>
+    }
+    <ng-content></ng-content>
+  </span>
+</button>

@@ -1,0 +1,10 @@
+<input
+  type="search"
+  [ngClass]="[baseClasses, cssClass]"
+  [value]="value"
+  [placeholder]="placeholder"
+  [attr.aria-label]="placeholder"
+  [disabled]="disabled"
+  (input)="onInput($event)"
+  (blur)="onTouched()"
+/>
