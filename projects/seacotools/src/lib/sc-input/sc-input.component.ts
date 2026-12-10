@@ -31,6 +31,7 @@ export class ScInputComponent implements ControlValueAccessor, OnInit {
   @Input() required = false;
   @Input() errors: Record<string, any> | null = null;
   @Input() cssClass = '';
+  @Input() paddingX = 'px-3';
   @Input() inputType: 'text' | 'number' | 'email' | 'password' | 'tel' = 'text';
   @Input() name = '';
   @Input() placeholder = '';
