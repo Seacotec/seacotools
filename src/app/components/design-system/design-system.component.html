@@ -19,6 +19,21 @@
     }
   </div>
 
+  <h2 class="mb-2 font-semibold">Button</h2>
+  <div class="mb-8 space-y-3">
+    @for (appearance of buttonAppearances; track appearance) {
+      <div>
+        <div class="mb-1 text-xs text-sc-subtle">{{ appearance }}</div>
+        <div class="flex flex-wrap gap-2">
+          @for (color of buttonColors; track color) {
+            <sc-button [appearance]="appearance" [color]="color">{{ color }}</sc-button>
+          }
+          <sc-button [appearance]="appearance" [disabled]="true">disabled</sc-button>
+        </div>
+      </div>
+    }
+  </div>
+
   <h2 class="mb-2 font-semibold">Segmented and search</h2>
   <div class="mb-8 max-w-sm space-y-2">
     <sc-segmented [options]="windowOptions" [(value)]="windowDays" />

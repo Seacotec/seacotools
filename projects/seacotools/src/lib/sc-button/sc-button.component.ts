@@ -16,7 +16,7 @@ import { ScIconComponent } from '../sc-icon/sc-icon.component';
   templateUrl: './sc-button.component.html',
 })
 export class ScButtonComponent implements OnInit {
-  @Input() appearance: 'default' | 'pills' | 'outline' = 'default';
+  @Input() appearance: 'default' | 'pills' | 'outline' | 'soft' = 'default';
   @Input() disabled = false;
   @Input() color:
     | 'blue'
@@ -38,17 +38,17 @@ export class ScButtonComponent implements OnInit {
   // shift size between colors, keep a smooth color transition, and expose an
   // accessible focus ring + a consistent disabled state.
   baseClasses =
-    'border transition-colors focus:outline-none focus:ring-4 disabled:opacity-60';
+    'border transition-colors focus:outline-none focus:ring-2 disabled:opacity-60';
 
   // Solid buttons. Border matches the background (darkened on hover) so the
   // shape stays crisp on any page. `dark`/`light` instead use the opposite
   // border color (white on dark, dark on light) and invert their fill/text on
   // hover, so the border stays visible in both light and dark modes.
   colorClasses: Record<string, string> = {
-    blue: 'text-white bg-blue-700 border-blue-700 hover:bg-blue-800 hover:border-blue-800 focus:ring-blue-300 dark:bg-blue-600 dark:border-blue-600 dark:hover:bg-blue-700 dark:hover:border-blue-700 dark:focus:ring-blue-800',
+    blue: 'text-sc-accent-fg bg-sc-accent border-sc-accent hover:bg-sc-accent-hover hover:border-sc-accent-hover focus:ring-sc-accent/40',
     dark: 'text-gray-100 bg-gray-800 border-gray-300 hover:bg-gray-100 hover:text-gray-800 hover:border-gray-400 focus:ring-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-300 dark:hover:bg-gray-100 dark:hover:text-gray-800 dark:hover:border-gray-400 dark:focus:ring-gray-700',
     light:
-      'text-gray-700 bg-white border-gray-400 hover:bg-gray-700 hover:text-gray-100 hover:border-gray-600 focus:ring-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-500 dark:hover:bg-gray-100 dark:hover:text-gray-800 dark:hover:border-gray-400 dark:focus:ring-gray-700',
+      'text-sc-text bg-sc-muted border-sc-muted hover:bg-sc-muted-hover hover:border-sc-muted-hover focus:ring-sc-accent/40',
     green:
       'text-white bg-green-700 border-green-700 hover:bg-green-800 hover:border-green-800 focus:ring-green-300 dark:bg-green-600 dark:border-green-600 dark:hover:bg-green-700 dark:hover:border-green-700 dark:focus:ring-green-800',
     red: 'text-white bg-red-700 border-red-700 hover:bg-red-800 hover:border-red-800 focus:ring-red-300 dark:bg-red-600 dark:border-red-600 dark:hover:bg-red-700 dark:hover:border-red-700 dark:focus:ring-red-900',
@@ -56,7 +56,7 @@ export class ScButtonComponent implements OnInit {
       'text-gray-900 bg-yellow-400 border-yellow-400 hover:bg-yellow-500 hover:border-yellow-500 focus:ring-yellow-300 dark:bg-yellow-500 dark:border-yellow-500 dark:text-gray-900 dark:hover:bg-yellow-400 dark:hover:border-yellow-400 dark:focus:ring-yellow-800',
     purple:
       'text-white bg-purple-700 border-purple-700 hover:bg-purple-800 hover:border-purple-800 focus:ring-purple-300 dark:bg-purple-600 dark:border-purple-600 dark:hover:bg-purple-700 dark:hover:border-purple-700 dark:focus:ring-purple-900',
-    gray: 'text-white bg-gray-500 border-gray-500 hover:bg-gray-600 hover:border-gray-600 focus:ring-gray-300 dark:bg-gray-500 dark:border-gray-500 dark:hover:bg-gray-600 dark:hover:border-gray-600 dark:focus:ring-gray-800',
+    gray: 'text-sc-neutral-fg bg-sc-neutral-bg border-sc-neutral-bg hover:bg-sc-muted-hover hover:border-sc-muted-hover focus:ring-sc-accent/40',
   };
 
   // Outline buttons: transparent fill + colored border, filling in on hover.
@@ -73,6 +73,18 @@ export class ScButtonComponent implements OnInit {
     purple:
       'text-purple-700 border-purple-700 hover:bg-purple-800 hover:text-white focus:ring-purple-300 dark:text-purple-400 dark:border-purple-400 dark:hover:bg-purple-500 dark:hover:text-white dark:focus:ring-purple-900',
     gray: 'text-gray-500 border-gray-500 hover:bg-gray-500 hover:text-white focus:ring-gray-300 dark:text-gray-400 dark:border-gray-500 dark:hover:bg-gray-500 dark:hover:text-white dark:focus:ring-gray-800',
+  };
+
+  // Soft buttons: tinted fill from the status tokens instead of a solid colour.
+  softClasses: Record<string, string> = {
+    blue: 'text-sc-info-fg bg-sc-info-bg border-transparent hover:brightness-95 dark:hover:brightness-125 focus:ring-sc-accent/40',
+    green: 'text-sc-success-fg bg-sc-success-bg border-transparent hover:brightness-95 dark:hover:brightness-125 focus:ring-sc-accent/40',
+    yellow: 'text-sc-warning-fg bg-sc-warning-bg border-transparent hover:brightness-95 dark:hover:brightness-125 focus:ring-sc-accent/40',
+    red: 'text-sc-danger-fg bg-sc-danger-bg border-transparent hover:brightness-95 dark:hover:brightness-125 focus:ring-sc-accent/40',
+    gray: 'text-sc-neutral-fg bg-sc-neutral-bg border-transparent hover:brightness-95 dark:hover:brightness-125 focus:ring-sc-accent/40',
+    light: 'text-sc-text bg-sc-muted border-transparent hover:bg-sc-muted-hover focus:ring-sc-accent/40',
+    dark: 'text-sc-neutral-fg bg-sc-neutral-bg border-transparent hover:brightness-95 dark:hover:brightness-125 focus:ring-sc-accent/40',
+    purple: 'text-purple-800 bg-purple-100 border-transparent hover:bg-purple-200 dark:text-purple-300 dark:bg-purple-900/50 dark:hover:bg-purple-900 focus:ring-sc-accent/40',
   };
 
   sizeClasses: Record<string, string> = {

@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ScButtonComponent } from '../../../../projects/seacotools/src/lib/sc-button/sc-button.component';
 import { ScBadgeComponent, ScTone } from '../../../../projects/seacotools/src/lib/sc-badge/sc-badge.component';
 import { ScPanelComponent } from '../../../../projects/seacotools/src/lib/sc-panel/sc-panel.component';
 import { ScListItemComponent } from '../../../../projects/seacotools/src/lib/sc-list-item/sc-list-item.component';
@@ -18,10 +19,13 @@ interface DemoPort {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
+  imports: [ReactiveFormsModule, ScButtonComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
   templateUrl: './design-system.component.html',
 })
 export class DesignSystemComponent {
+  buttonAppearances: ('default' | 'outline' | 'soft')[] = ['default', 'outline', 'soft'];
+  buttonColors: ('blue' | 'light' | 'gray' | 'dark' | 'green' | 'yellow' | 'red' | 'purple')[] = ['blue', 'light', 'gray', 'dark', 'green', 'yellow', 'red', 'purple'];
+
   tones: ScTone[] = ['success', 'warning', 'danger', 'info', 'neutral'];
 
   colorTokens = [

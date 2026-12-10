@@ -168,6 +168,7 @@ input:-webkit-autofill:focus {
   --sc-field: #ffffff;
   --sc-field-border: #d1d5db;
   --sc-accent: #0369a1;
+  --sc-accent-hover: #075985;
   --sc-accent-fg: #ffffff;
   --sc-accent-soft: #e0f2fe;
   --sc-success-bg: #d1fae5;
@@ -193,6 +194,7 @@ input:-webkit-autofill:focus {
   --sc-field: #374151;
   --sc-field-border: #4b5563;
   --sc-accent: #0369a1;
+  --sc-accent-hover: #0284c7;
   --sc-accent-soft: rgb(12 74 110 / 0.4);
   --sc-success-bg: rgb(6 78 59 / 0.5);
   --sc-success-fg: #6ee7b7;
@@ -217,6 +219,7 @@ input:-webkit-autofill:focus {
   --color-sc-field: var(--sc-field);
   --color-sc-field-border: var(--sc-field-border);
   --color-sc-accent: var(--sc-accent);
+  --color-sc-accent-hover: var(--sc-accent-hover);
   --color-sc-accent-fg: var(--sc-accent-fg);
   --color-sc-accent-soft: var(--sc-accent-soft);
   --color-sc-success-bg: var(--sc-success-bg);
