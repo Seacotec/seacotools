@@ -8,6 +8,10 @@ import {createId} from '@paralleldrive/cuid2';
 
 type SortDirection = 'asc' | 'desc';
 
+/**
+ * @deprecated Use a native `<table class="sc-table">` inside `.sc-table-wrap` (styles in seacotools.css).
+ * See the "Table Styles" page in the demo app.
+ */
 @Component({
   selector: 'sc-table',
   templateUrl: './sc-table.component.html',

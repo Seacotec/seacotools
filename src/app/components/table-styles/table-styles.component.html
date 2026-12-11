@@ -1,0 +1,142 @@
+<div class="min-h-[calc(100vh-4rem)] p-5">
+  <h1 class="mb-1 text-2xl font-semibold">Table styles</h1>
+  <p class="mb-6 max-w-3xl text-sm text-sc-subtle">
+    Plain CSS for a native <code>&lt;table&gt;</code>. It lives in <code>seacotools.css</code> and uses the <code>sc-*</code> tokens, so it follows light/dark mode. It replaces the deprecated
+    <code>&lt;sc-table&gt;</code> component.
+  </p>
+
+  <h2 class="mb-2 font-semibold">How to use</h2>
+  <div class="mb-8 grid gap-4 lg:grid-cols-2">
+    <pre class="overflow-auto rounded-lg bg-sc-muted p-3 text-xs"><code>&lt;div class="sc-table-wrap max-h-96"&gt;
+  &lt;table class="sc-table sc-table--striped"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th class="num"&gt;Tonnage&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr [ngClass]="&#123; 'is-selected': isSelected &#125;"&gt;
+        &lt;td&gt;AILA&lt;/td&gt;
+        &lt;td class="num"&gt;9131&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+    <div class="overflow-auto rounded-lg border border-sc-border text-sm">
+      <table class="w-full">
+        <thead class="bg-sc-muted text-left text-xs uppercase text-sc-subtle">
+          <tr>
+            <th class="px-3 py-2">Class</th>
+            <th class="px-3 py-2">Where</th>
+            <th class="px-3 py-2">What it does</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-sc-border">
+          <tr><td class="px-3 py-1.5"><code>sc-table-wrap</code></td><td class="px-3 py-1.5">wrapper div</td><td class="px-3 py-1.5">card border, radius, scroll area (give it a height to get a sticky header)</td></tr>
+          <tr><td class="px-3 py-1.5"><code>sc-table</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">base style, header, row hover</td></tr>
+          <tr><td class="px-3 py-1.5"><code>--compact</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">tighter cell padding</td></tr>
+          <tr><td class="px-3 py-1.5"><code>--striped</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">alternate row tint</td></tr>
+          <tr><td class="px-3 py-1.5"><code>--clickable</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">pointer cursor on rows</td></tr>
+          <tr><td class="px-3 py-1.5"><code>is-selected</code>, <code>has-error</code></td><td class="px-3 py-1.5">tr</td><td class="px-3 py-1.5">selected highlight, red text</td></tr>
+          <tr><td class="px-3 py-1.5"><code>center</code>, <code>num</code>, <code>nowrap</code>, <code>muted</code>, <code>actions</code>, <code>link</code></td><td class="px-3 py-1.5">th / td</td><td class="px-3 py-1.5">alignment and text helpers</td></tr>
+          <tr><td class="px-3 py-1.5"><code>row-actions</code></td><td class="px-3 py-1.5">span in td</td><td class="px-3 py-1.5">icons dimmed until the row is hovered</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Basic, striped and clickable</h2>
+  <div class="sc-table-wrap mb-8 max-h-80">
+    <table class="sc-table sc-table--striped sc-table--clickable">
+      <thead>
+        <tr>
+          <th scope="col">Vessel name</th>
+          <th scope="col">IMO</th>
+          <th scope="col">Flag state</th>
+          <th scope="col" class="num">Gross tonnage</th>
+          <th scope="col" class="center">Settings</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (vessel of vessels; track vessel.imo) {
+          <tr [ngClass]="{ 'is-selected': vessel.name === selectedVesselName() }" (click)="selectedVesselName.set(vessel.name)">
+            <td class="font-medium">{{ vessel.name }}</td>
+            <td class="muted">{{ vessel.imo }}</td>
+            <td>{{ vessel.flag }}</td>
+            <td class="num">{{ vessel.grossTonnage }}</td>
+            <td class="center">
+              <span class="row-actions">
+                <sc-icon name="cog-6-tooth" class="cursor-pointer text-sc-subtle hover:text-sc-text" />
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mb-2 font-semibold">With badges, multi-line cells and row actions</h2>
+  <div class="sc-table-wrap mb-8">
+    <table class="sc-table">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Type</th>
+          <th scope="col">Status</th>
+          <th scope="col">Location</th>
+          <th scope="col">Charterer</th>
+          <th scope="col">Bunkers</th>
+          <th scope="col" class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (report of reports; track report.id) {
+          <tr [ngClass]="{ 'is-selected': report.id === selectedReportId(), 'has-error': report.status === 'Error' }" (click)="selectedReportId.set(report.id)">
+            <td class="nowrap">{{ report.date }}</td>
+            <td>{{ report.type }}</td>
+            <td><sc-badge [tone]="statusTone(report.status)" size="md">{{ report.status }}</sc-badge></td>
+            <td>{{ report.location }}</td>
+            <td>{{ report.charterer }}</td>
+            <td class="nowrap">
+              @for (bunker of report.bunkers; track bunker.name) {
+                <div>
+                  <span class="muted">{{ bunker.name }}:</span> <span class="font-medium">{{ bunker.amount }}</span>
+                </div>
+              }
+            </td>
+            <td class="actions">
+              <span class="row-actions">
+                <sc-icon name="trash" class="cursor-pointer text-red-500 hover:text-red-800" />
+                <sc-icon name="pencil-square" class="cursor-pointer text-blue-400 hover:text-blue-800" />
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Compact</h2>
+  <div class="sc-table-wrap mb-8">
+    <table class="sc-table sc-table--compact sc-table--striped">
+      <thead>
+        <tr>
+          <th scope="col" class="center">No.</th>
+          <th scope="col" class="center">Start</th>
+          <th scope="col" class="center">From</th>
+          <th scope="col" class="center">To</th>
+          <th scope="col" class="num">Distance</th>
+          <th scope="col" class="num">Avg speed</th>
+          <th scope="col" class="num">Consumption</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center muted">240</td><td class="center nowrap">20-11-2026</td><td class="center">NODIR</td><td class="center">NODIR</td><td class="num">0 nm</td><td class="num muted">-</td><td class="num">0.62 t</td></tr>
+        <tr><td class="center muted">239</td><td class="center nowrap">20-11-2026</td><td class="center">NOJEL</td><td class="center">NODIR</td><td class="num">38 nm</td><td class="num">8.44 kn</td><td class="num">1.86 t</td></tr>
+        <tr><td class="center muted">238</td><td class="center nowrap">19-11-2026</td><td class="center">NOJEL</td><td class="center">NOJEL</td><td class="num">0 nm</td><td class="num muted">-</td><td class="num">0.92 t</td></tr>
+        <tr><td class="center muted">237</td><td class="center nowrap">16-11-2026</td><td class="center">FRSWD</td><td class="center">NOJEL</td><td class="num">735 nm</td><td class="num">11.56 kn</td><td class="num">33.89 t</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

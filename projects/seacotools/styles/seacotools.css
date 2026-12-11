@@ -234,3 +234,138 @@ input:-webkit-autofill:focus {
   --color-sc-neutral-fg: var(--sc-neutral-fg);
   --radius-sc-panel: 0.75rem;
 }
+
+/* Table: plain-CSS classes (.sc-table) for a native <table>. Replaces the deprecated <sc-table> component.
+   Markup: <div class="sc-table-wrap"><table class="sc-table">…</table></div>
+   Colors come from the sc-* tokens, so light/dark needs no extra classes. */
+.sc-table-wrap {
+  --sc-table-cell-x: 0.75rem;
+  --sc-table-cell-y: 0.65rem;
+  overflow: auto;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--radius-sc-panel);
+}
+
+.sc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  color: var(--sc-text);
+}
+
+/* Sticky header: opaque field color underneath so rows never show through, accent tint on top. */
+.sc-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: var(--sc-table-cell-y) var(--sc-table-cell-x);
+  background-color: var(--sc-field);
+  background-image: linear-gradient(var(--sc-accent-soft), var(--sc-accent-soft));
+  color: var(--sc-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--sc-accent);
+}
+
+.dark .sc-table thead th {
+  color: var(--sc-info-fg);
+}
+
+.sc-table td {
+  padding: var(--sc-table-cell-y) var(--sc-table-cell-x);
+  border-bottom: 1px solid var(--sc-border);
+  vertical-align: middle;
+}
+
+.sc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sc-table tbody tr {
+  transition: background-color 120ms;
+}
+
+.sc-table tbody tr:hover {
+  background: color-mix(in srgb, var(--sc-accent-soft) 60%, transparent);
+}
+
+.sc-table tbody tr.is-selected {
+  background: var(--sc-accent-soft);
+}
+
+.sc-table tbody tr.has-error td {
+  color: var(--sc-danger-fg);
+}
+
+/* Modifiers on the table */
+.sc-table--compact {
+  --sc-table-cell-x: 0.5rem;
+  --sc-table-cell-y: 0.4rem;
+}
+
+.sc-table--striped tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--sc-muted) 50%, transparent);
+}
+
+.sc-table--striped tbody tr:nth-child(even):hover {
+  background: color-mix(in srgb, var(--sc-accent-soft) 60%, transparent);
+}
+
+.sc-table--clickable tbody tr {
+  cursor: pointer;
+}
+
+/* Cell helpers (th and td) */
+.sc-table .center {
+  text-align: center;
+}
+
+.sc-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-table .nowrap {
+  white-space: nowrap;
+}
+
+.sc-table .muted {
+  color: var(--sc-subtle);
+}
+
+.sc-table .actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sc-table .link:hover {
+  color: var(--sc-accent);
+  text-decoration: underline;
+}
+
+/* Row actions: dimmed until the row is hovered, focused or selected; always visible on touch */
+.sc-table .row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  opacity: 0.35;
+  transition: opacity 120ms;
+}
+
+.sc-table tr:hover .row-actions,
+.sc-table tr:focus-within .row-actions,
+.sc-table tr.is-selected .row-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sc-table .row-actions {
+    opacity: 1;
+  }
+}

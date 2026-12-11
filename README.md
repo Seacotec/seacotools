@@ -40,7 +40,7 @@ The library includes the following reusable components and services:
 - **`<sc-dropdown>`**: A simplified wrapper dropdown component for easily selecting values from a list of options.
 - **`<sc-checkbox>`**: A basic usage of a checkbox element.
 - **`<sc-date-picker>`**: Date picker element.
-- **`<sc-table>`**: Reusable table element.
+- **`<sc-table>`** (deprecated): Reusable table element. Use the `.sc-table` CSS classes on a native `<table>` instead (see "Table styles" below).
 
 ### **Services**
 - **`ScHelperService`**: A general-purpose helper service that provides reusable dialog, toast, spinner, and navigation utilities.
@@ -137,9 +137,25 @@ The `<sc-icon>` component allows you to extend the default library by adding cus
 2. Import and register the icon set in your module or component:
 
 ---
-## Custom Table
+## Table styles
 
-The `<sc-table>` component is a highly customizable reusable table component that supports features like sorting, pagination, and styling.
+Tables are plain CSS from `seacotools.css`, applied to a native `<table>`; no component or import is needed. Colors use the `sc-*` tokens, so light and dark mode work automatically.
+
+```html
+<div class="sc-table-wrap max-h-96">
+  <table class="sc-table sc-table--striped">
+    <thead><tr><th>Name</th><th class="num">Tonnage</th></tr></thead>
+    <tbody><tr [ngClass]="{ 'is-selected': selected }"><td>AILA</td><td class="num">9131</td></tr></tbody>
+  </table>
+</div>
+```
+
+Modifiers on the table: `--compact`, `--striped`, `--clickable`. Row states: `is-selected`, `has-error`. Cell helpers: `center`, `num`, `nowrap`, `muted`, `actions`, `link`, and `row-actions` for icons that appear on row hover. Use `<sc-badge>` for status cells. See the "Table Styles" page in the demo app.
+
+---
+## Custom Table (deprecated)
+
+The `<sc-table>` component is deprecated. It is a highly customizable reusable table component that supports features like sorting, pagination, and styling.
 **Inputs**: | **Input** | **Type** | **Required** | **Default** | **Description** | |---------------|---------------------|--------------|-------------------------|---------------------------------------------------------------------------------| | `columns` | | Yes | `[]` | Defines the columns of the table with properties like `label`, `field`, `sortable`, etc. | | `data` | | Yes | `[]` | The data array to populate the table rows. Each item in the array represents a row. | | `pageSize` | `number` | No | `10` | Number of rows per page. Set to `0` to disable pagination and show all rows. | | `config` | `TableConfig` | No | `{}` | Provides additional configuration for table styling like `headerClass`, `rowClass`, etc. | `TableColumn[]``any[]`
 **Outputs**: Currently, no event emitters are implemented.
 **Features**:
