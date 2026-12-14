@@ -27,3 +27,5 @@ export * from './lib/sc-segmented/sc-segmented.component';
 export * from './lib/sc-search-input/sc-search-input.component';
 export * from './lib/sc-empty-state/sc-empty-state.component';
 export * from './lib/sc-loading-placeholder/sc-loading-placeholder.component';
+export * from './lib/sc-dialog-header/sc-dialog-header.component';
+export * from './lib/sc-dialog-card/sc-dialog-card.component';

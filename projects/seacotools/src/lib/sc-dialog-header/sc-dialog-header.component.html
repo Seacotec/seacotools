@@ -1,0 +1,16 @@
+<div [ngClass]="[baseClasses, cssClass]">
+  <div class="flex min-w-0 items-center">
+    @if (icon) {
+      <sc-icon [name]="icon" class="me-2 h-8 w-8 shrink-0 text-sc-info-fg"></sc-icon>
+    }
+    <div class="min-w-0">
+      <div class="truncate text-xl font-semibold tracking-[-0.02em] text-sc-text">{{ title }}</div>
+      @if (subtitle) {
+        <div class="truncate text-xs text-sc-subtle">{{ subtitle }}</div>
+      }
+    </div>
+  </div>
+  <button type="button" [ngClass]="closeButtonClasses" aria-label="Close" (click)="closeClick.emit()">
+    <sc-icon name="x-mark" class="h-5 w-5"></sc-icon>
+  </button>
+</div>
