@@ -9,6 +9,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 })
 export class ScPanelComponent {
   @Input() title = '';
+  @Input() titleSuffix = ''; // muted text on the title line, e.g. a port code
   @Input() subtitle = '';
   @Input() scroll = true;
   @Input() padded = true;
