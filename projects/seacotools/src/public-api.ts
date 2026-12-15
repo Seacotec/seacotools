@@ -29,3 +29,4 @@ export * from './lib/sc-empty-state/sc-empty-state.component';
 export * from './lib/sc-loading-placeholder/sc-loading-placeholder.component';
 export * from './lib/sc-dialog-header/sc-dialog-header.component';
 export * from './lib/sc-dialog-card/sc-dialog-card.component';
+export * from './lib/sc-icon-button/sc-icon-button.component';

@@ -181,6 +181,12 @@ input:-webkit-autofill:focus {
   --sc-info-fg: #075985;
   --sc-neutral-bg: #f3f4f6;
   --sc-neutral-fg: #374151;
+  --sc-success-solid: #16a34a; /* green-600 */
+  --sc-success-solid-fg: #ffffff;
+  --sc-warning-solid: #f59e0b; /* amber-500 */
+  --sc-warning-solid-fg: #111827;
+  --sc-danger-solid: #dc2626; /* red-600 */
+  --sc-danger-solid-fg: #ffffff;
 }
 
 .dark {
@@ -232,6 +238,12 @@ input:-webkit-autofill:focus {
   --color-sc-info-fg: var(--sc-info-fg);
   --color-sc-neutral-bg: var(--sc-neutral-bg);
   --color-sc-neutral-fg: var(--sc-neutral-fg);
+  --color-sc-success-solid: var(--sc-success-solid);
+  --color-sc-success-solid-fg: var(--sc-success-solid-fg);
+  --color-sc-warning-solid: var(--sc-warning-solid);
+  --color-sc-warning-solid-fg: var(--sc-warning-solid-fg);
+  --color-sc-danger-solid: var(--sc-danger-solid);
+  --color-sc-danger-solid-fg: var(--sc-danger-solid-fg);
   --radius-sc-panel: 0.75rem;
 }
 

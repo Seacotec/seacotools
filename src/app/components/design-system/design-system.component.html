@@ -34,6 +34,18 @@
     }
   </div>
 
+  <h2 class="mb-2 font-semibold">Icon button <span class="text-xs font-normal text-sc-subtle">(sizes: sm, md)</span></h2>
+  <div class="mb-8 flex flex-wrap items-center gap-2">
+    @for (item of iconButtonTones; track item.tone) {
+      <sc-icon-button [icon]="item.icon" [tone]="item.tone" [label]="item.tone" />
+    }
+    <sc-icon-button icon="pencil-square" label="disabled" [disabled]="true" />
+  </div>
+  <p class="-mt-6 mb-8 text-xs text-sc-subtle">
+    The library has no tooltip: add <code>tp="..."</code> on the host in your app, e.g.
+    <code>&lt;sc-icon-button tp="Edit" label="Edit" ... /&gt;</code>.
+  </p>
+
   <h2 class="mb-2 font-semibold">Panel, list item and empty state (list and detail)</h2>
   <div class="mb-8 flex h-96 gap-4">
     <sc-panel class="w-72 shrink-0" title="Ports" [subtitle]="filteredPorts().length + ' ports'" [padded]="false">

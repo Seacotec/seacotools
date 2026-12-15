@@ -1,0 +1,9 @@
+<button
+  type="button"
+  [ngClass]="[baseClasses, toneClasses[tone], sizeClasses[size], cssClass]"
+  [disabled]="disabled"
+  [attr.aria-label]="label"
+  (click)="buttonClick.emit($event)"
+>
+  <sc-icon [name]="icon" class="h-5 w-5"></sc-icon>
+</button>

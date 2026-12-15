@@ -4,6 +4,7 @@ import { ScButtonComponent } from '../../../../projects/seacotools/src/lib/sc-bu
 import { ScDialogHeaderComponent } from '../../../../projects/seacotools/src/lib/sc-dialog-header/sc-dialog-header.component';
 import { ScDialogCardComponent } from '../../../../projects/seacotools/src/lib/sc-dialog-card/sc-dialog-card.component';
 import { ScIconComponent } from '../../../../projects/seacotools/src/lib/sc-icon/sc-icon.component';
+import { ScIconButtonComponent, ScIconButtonTone } from '../../../../projects/seacotools/src/lib/sc-icon-button/sc-icon-button.component';
 import { ScBadgeComponent, ScTone } from '../../../../projects/seacotools/src/lib/sc-badge/sc-badge.component';
 import { ScPanelComponent } from '../../../../projects/seacotools/src/lib/sc-panel/sc-panel.component';
 import { ScListItemComponent } from '../../../../projects/seacotools/src/lib/sc-list-item/sc-list-item.component';
@@ -22,10 +23,16 @@ interface DemoPort {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
   templateUrl: './design-system.component.html',
 })
 export class DesignSystemComponent {
+  iconButtonTones: { tone: ScIconButtonTone; icon: string }[] = [
+    { tone: 'accent', icon: 'pencil-square' },
+    { tone: 'success', icon: 'envelope' },
+    { tone: 'warning', icon: 'no-symbol' },
+    { tone: 'danger', icon: 'trash' },
+  ];
   buttonAppearances: ('default' | 'outline' | 'soft')[] = ['default', 'outline', 'soft'];
   buttonColors: ('blue' | 'light' | 'gray' | 'dark' | 'green' | 'yellow' | 'red' | 'purple')[] = ['blue', 'light', 'gray', 'dark', 'green', 'yellow', 'red', 'purple'];
 
