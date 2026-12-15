@@ -71,7 +71,7 @@
       }
     </sc-panel>
 
-    <sc-panel class="min-w-0 flex-1" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
+    <sc-panel class="min-w-0 flex-1" headerAlign="center" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
       <sc-icon scPanelIcon name="map-pin" class="h-8 w-8 text-sc-info-fg"></sc-icon>
       <button scPanelActions type="button" class="cursor-pointer rounded-full bg-sc-muted px-3 py-1 text-xs font-medium hover:bg-sc-muted-hover">Load history</button>
       @if (selectedPort(); as port) {
