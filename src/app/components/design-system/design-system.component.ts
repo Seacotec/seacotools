@@ -3,6 +3,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ScButtonComponent } from '../../../../projects/seacotools/src/lib/sc-button/sc-button.component';
 import { ScDialogHeaderComponent } from '../../../../projects/seacotools/src/lib/sc-dialog-header/sc-dialog-header.component';
 import { ScDialogCardComponent } from '../../../../projects/seacotools/src/lib/sc-dialog-card/sc-dialog-card.component';
+import { ScIconComponent } from '../../../../projects/seacotools/src/lib/sc-icon/sc-icon.component';
 import { ScBadgeComponent, ScTone } from '../../../../projects/seacotools/src/lib/sc-badge/sc-badge.component';
 import { ScPanelComponent } from '../../../../projects/seacotools/src/lib/sc-panel/sc-panel.component';
 import { ScListItemComponent } from '../../../../projects/seacotools/src/lib/sc-list-item/sc-list-item.component';
@@ -21,7 +22,7 @@ interface DemoPort {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
   templateUrl: './design-system.component.html',
 })
 export class DesignSystemComponent {
