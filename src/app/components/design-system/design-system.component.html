@@ -34,26 +34,6 @@
     }
   </div>
 
-  <h2 class="mb-2 font-semibold">Dialog header and card</h2>
-  <div class="mb-8 max-w-xl rounded-xl bg-sc-muted p-4">
-    <sc-dialog-header icon="user-circle" title="Agency TH Schele" subtitle="Agent at Halmstad" />
-    <sc-dialog-card cssClass="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
-      <div class="text-sc-subtle">Contact person</div>
-      <div>Jens lindgren</div>
-      <div class="text-sc-subtle">Phone</div>
-      <div>+46 35 17 22 50</div>
-    </sc-dialog-card>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Segmented and search</h2>
-  <div class="mb-8 max-w-sm space-y-2">
-    <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
-    <sc-search-input [(value)]="search" placeholder="Search port or code" />
-    <div class="text-xs text-sc-subtle">window: {{ windowDays() }} days · search: "{{ search() }}"</div>
-    <sc-search-input [formControl]="searchControl" placeholder="Same input with a FormControl" />
-    <div class="text-xs text-sc-subtle">formControl: "{{ searchControl.value }}"</div>
-  </div>
-
   <h2 class="mb-2 font-semibold">Panel, list item and empty state (list and detail)</h2>
   <div class="mb-8 flex h-96 gap-4">
     <sc-panel class="w-72 shrink-0" title="Ports" [subtitle]="filteredPorts().length + ' ports'" [padded]="false">
@@ -90,20 +70,59 @@
     </sc-panel>
   </div>
 
-  <h2 class="mb-2 font-semibold">Loading placeholder</h2>
-  <sc-panel class="h-80 max-w-sm" title="Port list" [padded]="false">
-    <span scPanelActions class="flex gap-1">
-      <button type="button" (click)="loading.set(!loading())" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">
-        Loading: {{ loading() ? 'on' : 'off' }}
-      </button>
-      <button type="button" (click)="reload()" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">Reload 2s</button>
-    </span>
-    @if (loading()) {
-      <sc-loading-placeholder [lines]="6" />
-    } @else {
-      @for (port of ports; track port.code) {
-        <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" />
-      }
-    }
-  </sc-panel>
+  <div class="mb-8 flex flex-wrap items-start gap-8">
+    <div class="w-full max-w-sm">
+      <h2 class="mb-2 font-semibold">Loading placeholder</h2>
+      <sc-panel class="h-80" title="Port list" [padded]="false">
+        <span scPanelActions class="flex gap-1">
+          <button type="button" (click)="loading.set(!loading())" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">
+            Loading: {{ loading() ? 'on' : 'off' }}
+          </button>
+          <button type="button" (click)="reload()" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">Reload 2s</button>
+        </span>
+        @if (loading()) {
+          <sc-loading-placeholder [lines]="6" />
+        } @else {
+          @for (port of ports; track port.code) {
+            <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" />
+          }
+        }
+      </sc-panel>
+    </div>
+
+    <div class="w-full max-w-sm">
+      <h2 class="mb-2 font-semibold">Segmented and search</h2>
+      <div class="mb-6 space-y-2">
+        <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
+        <sc-search-input [(value)]="search" placeholder="Search port or code" />
+        <div class="text-xs text-sc-subtle">window: {{ windowDays() }} days · search: "{{ search() }}"</div>
+        <sc-search-input [formControl]="searchControl" placeholder="Same input with a FormControl" />
+        <div class="text-xs text-sc-subtle">formControl: "{{ searchControl.value }}"</div>
+      </div>
+
+      <h2 class="mb-2 font-semibold">List item with title suffix and status</h2>
+      <div class="space-y-1">
+        <sc-list-item title="ROUEN" titleSuffix="FRURO" subtitle="Dec 3, 2026, 23:05" [selected]="true">
+          <sc-badge scListItemStatus tone="success">In port</sc-badge>
+        </sc-list-item>
+        <sc-list-item title="LA ROCHELLE" titleSuffix="FRLRH" subtitle="Nov 28, 20:55 → Dec 1, 2026, 12:08">
+          <span scListItemStatus class="flex gap-1">
+            <sc-badge tone="warning">+2h</sc-badge>
+            <sc-badge tone="info">2d 15h</sc-badge>
+          </span>
+        </sc-list-item>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Dialog header and card</h2>
+  <div class="mb-8 max-w-xl rounded-xl bg-sc-muted p-4">
+    <sc-dialog-header icon="user-circle" title="Agency TH Schele" subtitle="Agent at Halmstad" />
+    <sc-dialog-card cssClass="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
+      <div class="text-sc-subtle">Contact person</div>
+      <div>Jens lindgren</div>
+      <div class="text-sc-subtle">Phone</div>
+      <div>+46 35 17 22 50</div>
+    </sc-dialog-card>
+  </div>
 </div>

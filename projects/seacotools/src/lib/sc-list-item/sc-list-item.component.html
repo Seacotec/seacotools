@@ -6,10 +6,18 @@
   <ng-content select="[scListItemLeading]"></ng-content>
   <span class="min-w-0 flex-1">
     <span class="flex items-baseline justify-between gap-2">
-      <span class="truncate font-medium">{{ title }}</span>
-      @if (meta) {
-        <span class="shrink-0 text-xs text-sc-subtle">{{ meta }}</span>
-      }
+      <span class="flex min-w-0 items-baseline">
+        <span class="truncate font-medium">{{ title }}</span>
+        @if (titleSuffix) {
+          <span class="ms-1 shrink-0 text-xs text-sc-subtle">{{ titleSuffix }}</span>
+        }
+      </span>
+      <span class="flex shrink-0 items-center gap-1">
+        @if (meta) {
+          <span class="text-xs text-sc-subtle">{{ meta }}</span>
+        }
+        <ng-content select="[scListItemStatus]"></ng-content>
+      </span>
     </span>
     @if (subtitle) {
       <span class="block truncate text-xs text-sc-subtle">{{ subtitle }}</span>

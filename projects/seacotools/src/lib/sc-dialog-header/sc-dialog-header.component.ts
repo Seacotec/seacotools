@@ -6,7 +6,8 @@ import { ScIconComponent } from '../sc-icon/sc-icon.component';
   selector: 'sc-dialog-header',
   imports: [NgClass, ScIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  // A static title="..." would stay on the host as a native tooltip.
+  host: { class: 'block', '[attr.title]': 'null' },
   templateUrl: './sc-dialog-header.component.html',
 })
 export class ScDialogHeaderComponent {

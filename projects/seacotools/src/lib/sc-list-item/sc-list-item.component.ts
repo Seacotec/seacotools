@@ -12,6 +12,7 @@ import { NgClass } from '@angular/common';
 export class ScListItemComponent {
   @Input({ required: true }) title = '';
   @Input() subtitle = '';
+  @Input() titleSuffix = ''; // small text right after the title, e.g. a port code
   @Input() meta = '';
   @Input() selected = false;
   @Input() cssClass = '';
