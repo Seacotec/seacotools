@@ -5,7 +5,8 @@ import { NgClass } from '@angular/common';
   selector: 'sc-list-item',
   imports: [NgClass],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  // A static title="..." would stay on the host as a native tooltip.
+  host: { class: 'block', '[attr.title]': 'null' },
   templateUrl: './sc-list-item.component.html',
 })
 export class ScListItemComponent {

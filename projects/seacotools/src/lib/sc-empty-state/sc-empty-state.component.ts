@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 @Component({
   selector: 'sc-empty-state',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'hostClasses' },
+  // A static title="..." would stay on the host as a native tooltip.
+  host: { '[class]': 'hostClasses', '[attr.title]': 'null' },
   templateUrl: './sc-empty-state.component.html',
 })
 export class ScEmptyStateComponent {
