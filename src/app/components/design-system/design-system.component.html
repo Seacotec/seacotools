@@ -71,7 +71,7 @@
       }
     </sc-panel>
 
-    <sc-panel class="min-w-0 flex-1" headerAlign="center" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
+    <sc-panel class="min-w-0 flex-1" headerAlign="center" [headerDivider]="true" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
       <sc-icon scPanelIcon name="map-pin" class="h-8 w-8 text-sc-info-fg"></sc-icon>
       <sc-search-input scPanelCenter [(value)]="search" placeholder="Search port or code" class="block w-full max-w-xs" />
       <button scPanelActions type="button" class="cursor-pointer rounded-full bg-sc-muted px-3 py-1 text-xs font-medium hover:bg-sc-muted-hover">Load history</button>

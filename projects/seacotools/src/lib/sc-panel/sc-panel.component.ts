@@ -13,6 +13,7 @@ export class ScPanelComponent {
   @Input() titleBadge: string | number | null = null; // count pill right after the title, e.g. 185
   @Input() subtitle = '';
   @Input() headerAlign: 'baseline' | 'center' = 'baseline'; // center for headers with an icon or buttons
+  @Input() headerDivider = false; // line under the header row
   @Input() scroll = true;
   @Input() padded = true;
   @Input() cssClass = '';

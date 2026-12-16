@@ -1,5 +1,12 @@
 @if (title) {
-  <div class="flex justify-between gap-2 px-3 pt-3" [class.items-baseline]="headerAlign === 'baseline'" [class.items-center]="headerAlign === 'center'">
+  <div
+    class="flex flex-wrap justify-between gap-x-2 gap-y-2 px-3 pt-3"
+    [class.items-baseline]="headerAlign === 'baseline'"
+    [class.items-center]="headerAlign === 'center'"
+    [class.border-b]="headerDivider"
+    [class.border-sc-border]="headerDivider"
+    [class.pb-3]="headerDivider"
+  >
     <div class="flex min-w-0 items-center gap-3">
       <ng-content select="[scPanelIcon]"></ng-content>
       <div class="min-w-0">
@@ -18,7 +25,7 @@
       </div>
     </div>
     <div class="flex min-w-0 flex-1 justify-center px-2 empty:hidden"><ng-content select="[scPanelCenter]"></ng-content></div>
-    <div class="flex shrink-0 items-center gap-2 text-xs text-sc-subtle">
+    <div class="ms-auto flex max-w-full min-w-0 items-center gap-2 text-xs text-sc-subtle">
       <ng-content select="[scPanelActions]"></ng-content>
     </div>
   </div>

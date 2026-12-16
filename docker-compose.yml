@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: seacollect-web
-    image: registry.seacotec.com/seacotools:21.1.7
+    image: registry.seacotec.com/seacotools:21.1.8
     restart: unless-stopped
     ports:
       - "4200:80"
