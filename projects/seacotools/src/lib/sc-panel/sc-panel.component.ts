@@ -10,6 +10,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 export class ScPanelComponent {
   @Input() title = '';
   @Input() titleSuffix = ''; // muted text on the title line, e.g. a port code
+  @Input() titleBadge: string | number | null = null; // count pill right after the title, e.g. 185
   @Input() subtitle = '';
   @Input() headerAlign: 'baseline' | 'center' = 'baseline'; // center for headers with an icon or buttons
   @Input() scroll = true;

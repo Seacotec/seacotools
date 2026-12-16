@@ -48,7 +48,7 @@
 
   <h2 class="mb-2 font-semibold">Panel, list item and empty state (list and detail)</h2>
   <div class="mb-8 flex h-96 gap-4">
-    <sc-panel class="w-72 shrink-0" title="Ports" [subtitle]="filteredPorts().length + ' ports'" [padded]="false">
+    <sc-panel class="w-72 shrink-0" title="Ports" [titleBadge]="filteredPorts().length" [padded]="false">
       <div scPanelToolbar class="space-y-2">
         <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
         <sc-search-input [(value)]="search" placeholder="Search port or code" />
@@ -73,6 +73,7 @@
 
     <sc-panel class="min-w-0 flex-1" headerAlign="center" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
       <sc-icon scPanelIcon name="map-pin" class="h-8 w-8 text-sc-info-fg"></sc-icon>
+      <sc-search-input scPanelCenter [(value)]="search" placeholder="Search port or code" class="block w-full max-w-xs" />
       <button scPanelActions type="button" class="cursor-pointer rounded-full bg-sc-muted px-3 py-1 text-xs font-medium hover:bg-sc-muted-hover">Load history</button>
       @if (selectedPort(); as port) {
         <p>{{ port.summary }}</p>

@@ -276,11 +276,9 @@ input:-webkit-autofill:focus {
   background-color: var(--sc-field);
   background-image: linear-gradient(var(--sc-accent-soft), var(--sc-accent-soft));
   color: var(--sc-accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-align: left;
-  text-transform: uppercase;
   white-space: nowrap;
   border-bottom: 2px solid var(--sc-accent);
 }
@@ -327,6 +325,11 @@ input:-webkit-autofill:focus {
 
 .sc-table--striped tbody tr:nth-child(even):hover {
   background: color-mix(in srgb, var(--sc-accent-soft) 60%, transparent);
+}
+
+/* A selected row keeps its highlight on the even (striped) rows too. */
+.sc-table--striped tbody tr.is-selected {
+  background: var(--sc-accent-soft);
 }
 
 .sc-table--clickable tbody tr {
