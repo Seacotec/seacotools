@@ -6,11 +6,16 @@
   <nav class="flex min-w-0 flex-1 overflow-x-auto" [attr.aria-label]="ariaLabel">
     <div class="ml-auto flex items-center gap-1">
       @for (item of items; track item.label) {
+        <!-- An item has either a path (navigates) or an action (runs on click). -->
         <a
-          [routerLink]="item.link"
+          [routerLink]="item.path"
           [routerLinkActive]="activeClasses"
           [routerLinkActiveOptions]="{ exact: !!item.exact }"
           [class]="linkClasses"
+          [attr.role]="item.action ? 'button' : null"
+          [attr.tabindex]="item.action ? 0 : null"
+          (click)="item.action?.()"
+          (keydown.enter)="item.action?.()"
         >
           <sc-icon [name]="item.icon" class="h-5 w-5 shrink-0"></sc-icon>
           @if (item.shortLabel) {
