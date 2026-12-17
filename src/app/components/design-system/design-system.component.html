@@ -46,6 +46,89 @@
     <code>&lt;sc-icon-button tp="Edit" label="Edit" ... /&gt;</code>.
   </p>
 
+  <h2 class="mb-2 font-semibold">Navigation header <span class="text-xs font-normal text-sc-subtle">(logo slot, tabs, actions slot)</span></h2>
+  <div class="mb-8 rounded-lg ring-1 ring-sc-border">
+    <sc-nav-header [items]="navItems" ariaLabel="Demo sections" cssClass="rounded-lg">
+      <span scNavLogo class="text-xl font-semibold tracking-wide text-sc-text">SEACODEMO</span>
+      <ng-container scNavActions>
+        <button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40" aria-label="Full screen">
+          <sc-icon name="arrows-pointing-out" class="h-5 w-5" />
+        </button>
+        <div class="relative" data-notifications>
+          <button
+            type="button"
+            class="relative inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40"
+            aria-label="Notifications"
+            [attr.aria-expanded]="notificationsOpen()"
+            (click)="notificationsOpen.set(!notificationsOpen())"
+          >
+            <sc-icon name="bell" class="h-5 w-5" />
+            @if (unreadCount() > 0) {
+              <span class="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sc-danger-solid px-1 text-[10px] font-semibold leading-none text-sc-danger-solid-fg ring-2 ring-sc-field">
+                {{ unreadCount() > 9 ? '9+' : unreadCount() }}
+              </span>
+            }
+          </button>
+          <div
+            class="absolute right-0 top-full z-50 mt-2 w-[400px] max-w-[92vw] origin-top overflow-hidden rounded-xl bg-sc-surface font-normal backdrop-blur-xl shadow-xl ring-1 ring-sc-border transition duration-300 ease-out"
+            [class]="notificationsOpen() ? 'translate-y-0 scale-y-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-y-0 opacity-0'"
+            [attr.aria-hidden]="!notificationsOpen()"
+          >
+            <div class="flex items-center justify-between gap-3 border-b border-sc-border px-4 py-3">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-sc-text">Notifications</span>
+                @if (unreadCount() > 0) {
+                  <sc-badge tone="info">{{ unreadCount() }} new</sc-badge>
+                }
+              </div>
+              @if (unreadCount() > 0) {
+                <button type="button" class="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text" (click)="markAllAsRead()">
+                  <sc-icon name="check" class="h-3.5 w-3.5" />
+                  Mark all as read
+                </button>
+              }
+            </div>
+            <div class="max-h-[26rem] overflow-y-auto">
+              @for (notification of unreadNotifications(); track notification.id) {
+                <div class="flex cursor-pointer items-start gap-3 border-b border-sc-border px-4 py-3 transition-colors hover:bg-sc-muted">
+                  <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-sc-border" [class]="notificationToneClasses[notification.tone]">
+                    <sc-icon [name]="notification.icon" class="h-5 w-5" />
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="line-clamp-2 text-sm font-semibold leading-snug text-sc-text">{{ notification.title }}</p>
+                    <p class="mt-1 flex items-center gap-1.5 text-xs text-sc-subtle">
+                      <span class="font-medium uppercase tracking-wide">{{ notification.category }}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{{ notification.time }}</span>
+                    </p>
+                  </div>
+                  <div class="flex shrink-0 items-center gap-1">
+                    <span class="size-2 rounded-full bg-sc-info-fg"></span>
+                    <button type="button" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-sc-subtle transition-colors hover:bg-sc-muted-hover hover:text-sc-text focus:outline-none" aria-label="Notification actions">
+                      <sc-icon name="ellipsis-horizontal" class="h-5 w-5" />
+                    </button>
+                  </div>
+                </div>
+              } @empty {
+                <div class="flex flex-col items-center justify-center px-4 py-10 text-center">
+                  <span class="mb-3 flex size-12 items-center justify-center rounded-full bg-sc-muted text-sc-subtle">
+                    <sc-icon name="bell-slash" class="h-6 w-6" />
+                  </span>
+                  <p class="text-sm font-medium text-sc-text">No new notifications</p>
+                  <p class="mt-1 text-xs text-sc-subtle">You're all caught up.</p>
+                </div>
+              }
+            </div>
+            <a class="flex cursor-pointer items-center justify-center gap-1.5 bg-sc-muted px-4 py-2.5 text-xs font-medium text-sc-info-fg transition-colors hover:bg-sc-muted-hover">
+              View all notifications
+              <sc-icon name="arrow-right" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </ng-container>
+    </sc-nav-header>
+  </div>
+
   <h2 class="mb-2 font-semibold">Panel, list item and empty state (list and detail)</h2>
   <div class="mb-8 flex h-96 gap-4">
     <sc-panel class="w-72 shrink-0" title="Ports" [titleBadge]="filteredPorts().length" [padded]="false">

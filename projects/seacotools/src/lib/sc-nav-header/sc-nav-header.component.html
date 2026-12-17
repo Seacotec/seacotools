@@ -1,0 +1,33 @@
+<header [class]="headerClasses + ' ' + cssClass">
+  <div class="flex shrink-0 items-center">
+    <ng-content select="[scNavLogo]"></ng-content>
+  </div>
+
+  <nav class="flex min-w-0 flex-1 overflow-x-auto" [attr.aria-label]="ariaLabel">
+    <div class="ml-auto flex items-center gap-1">
+      @for (item of items; track item.label) {
+        <a
+          [routerLink]="item.link"
+          [routerLinkActive]="activeClasses"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          [class]="linkClasses"
+        >
+          <sc-icon [name]="item.icon" class="h-5 w-5 shrink-0"></sc-icon>
+          @if (item.shortLabel) {
+            <span class="2xl:hidden">{{ item.shortLabel }}</span>
+            <span class="hidden 2xl:inline">{{ item.label }}</span>
+          } @else {
+            <span>{{ item.label }}</span>
+          }
+          @if (item.count != null) {
+            <span class="text-sc-subtle">({{ item.count }})</span>
+          }
+        </a>
+      }
+    </div>
+  </nav>
+
+  <div class="flex shrink-0 items-center gap-1">
+    <ng-content select="[scNavActions]"></ng-content>
+  </div>
+</header>

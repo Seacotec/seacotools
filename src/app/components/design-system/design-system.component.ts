@@ -10,6 +10,7 @@ import { ScPanelComponent } from '../../../../projects/seacotools/src/lib/sc-pan
 import { ScListItemComponent } from '../../../../projects/seacotools/src/lib/sc-list-item/sc-list-item.component';
 import { ScSegmentedComponent, ScSegmentOption } from '../../../../projects/seacotools/src/lib/sc-segmented/sc-segmented.component';
 import { ScSearchInputComponent } from '../../../../projects/seacotools/src/lib/sc-search-input/sc-search-input.component';
+import { ScNavHeaderComponent, ScNavItem } from '../../../../projects/seacotools/src/lib/sc-nav-header/sc-nav-header.component';
 import { ScEmptyStateComponent } from '../../../../projects/seacotools/src/lib/sc-empty-state/sc-empty-state.component';
 import { ScLoadingPlaceholderComponent } from '../../../../projects/seacotools/src/lib/sc-loading-placeholder/sc-loading-placeholder.component';
 
@@ -21,10 +22,21 @@ interface DemoPort {
   overdue: number;
 }
 
+interface DemoNotification {
+  id: number;
+  category: string;
+  icon: string;
+  tone: ScTone;
+  title: string;
+  time: string;
+  read: boolean;
+}
+
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent],
   templateUrl: './design-system.component.html',
+  host: { '(document:click)': 'closeNotificationsOnOutsideClick($event)' },
 })
 export class DesignSystemComponent {
   iconButtonTones: { tone: ScIconButtonTone; icon: string }[] = [
@@ -35,6 +47,30 @@ export class DesignSystemComponent {
   ];
   buttonAppearances: ('default' | 'outline' | 'soft')[] = ['default', 'outline', 'soft'];
   buttonColors: ('blue' | 'light' | 'gray' | 'dark' | 'green' | 'yellow' | 'red' | 'purple')[] = ['blue', 'light', 'gray', 'dark', 'green', 'yellow', 'red', 'purple'];
+
+  navItems: ScNavItem[] = [
+    { link: '/design-system', label: 'Design system', icon: 'squares-2x2', exact: true },
+    { link: '/inputs', label: 'Inputs', icon: 'pencil-square' },
+    { link: '/tables', label: 'Tables', icon: 'folder' },
+    { link: '/buttons', label: 'Buttons', icon: 'check-badge', count: 3 },
+    { link: '/validations', label: 'Validations', icon: 'cog-6-tooth' },
+  ];
+
+  notificationsOpen = signal(false);
+  notificationToneClasses: Record<ScTone, string> = {
+    success: 'bg-sc-success-bg text-sc-success-fg',
+    warning: 'bg-sc-warning-bg text-sc-warning-fg',
+    danger: 'bg-sc-danger-bg text-sc-danger-fg',
+    info: 'bg-sc-info-bg text-sc-info-fg',
+    neutral: 'bg-sc-neutral-bg text-sc-neutral-fg',
+  };
+  notifications = signal<DemoNotification[]>([
+    { id: 1, category: 'Release', icon: 'rocket-launch', tone: 'info', title: 'Welcome to SEACOSTAR v.26.7', time: '94 days ago', read: false },
+    { id: 2, category: 'Release', icon: 'rocket-launch', tone: 'info', title: 'Welcome to SEACOSTAR v26.5', time: '115 days ago', read: false },
+    { id: 3, category: 'Settings', icon: 'cog-8-tooth', tone: 'warning', title: 'Certificate expires in 7 days', time: '2 hours ago', read: false },
+  ]);
+  unreadNotifications = computed(() => this.notifications().filter((notification) => !notification.read));
+  unreadCount = computed(() => this.unreadNotifications().length);
 
   tones: ScTone[] = ['success', 'warning', 'danger', 'info', 'neutral'];
 
@@ -76,6 +112,16 @@ export class DesignSystemComponent {
   });
 
   selectedPort = computed(() => this.ports.find((port) => port.code === this.selectedCode()));
+
+  markAllAsRead(): void {
+    this.notifications.update((list) => list.map((notification) => ({ ...notification, read: true })));
+  }
+
+  closeNotificationsOnOutsideClick(event: Event): void {
+    if (!(event.target as HTMLElement).closest('[data-notifications]')) {
+      this.notificationsOpen.set(false);
+    }
+  }
 
   reload(): void {
     this.loading.set(true);
