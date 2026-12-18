@@ -81,6 +81,36 @@ export class TableStylesComponent {
     },
   ];
 
+  vesselColumns: { field: keyof DemoVessel; label: string; numeric?: boolean }[] = [
+    { field: 'name', label: 'Vessel name' },
+    { field: 'imo', label: 'IMO' },
+    { field: 'flag', label: 'Flag state' },
+    { field: 'grossTonnage', label: 'Gross tonnage', numeric: true },
+  ];
+
+  sortField = signal<keyof DemoVessel | null>(null);
+  sortDirection = signal<'ascending' | 'descending'>('ascending');
+
+  sortedVessels = computed(() => {
+    const field = this.sortField();
+    if (!field) return this.vessels;
+    const direction = this.sortDirection() === 'ascending' ? 1 : -1;
+    return [...this.vessels].sort((first, second) => (first[field] > second[field] ? 1 : first[field] < second[field] ? -1 : 0) * direction);
+  });
+
+  sortBy(field: keyof DemoVessel): void {
+    if (this.sortField() === field) {
+      this.sortDirection.update((direction) => (direction === 'ascending' ? 'descending' : 'ascending'));
+    } else {
+      this.sortField.set(field);
+      this.sortDirection.set('ascending');
+    }
+  }
+
+  ariaSort(field: keyof DemoVessel): 'ascending' | 'descending' | null {
+    return this.sortField() === field ? this.sortDirection() : null;
+  }
+
   selectedReportId = signal<number | null>(2);
   selectedVesselName = signal<string | null>('AILA');
 

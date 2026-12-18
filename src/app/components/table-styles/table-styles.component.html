@@ -36,32 +36,35 @@
           <tr><td class="px-3 py-1.5"><code>sc-table-wrap</code></td><td class="px-3 py-1.5">wrapper div</td><td class="px-3 py-1.5">card border, radius, scroll area (give it a height to get a sticky header)</td></tr>
           <tr><td class="px-3 py-1.5"><code>sc-table</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">base style, header, row hover</td></tr>
           <tr><td class="px-3 py-1.5"><code>--compact</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">tighter cell padding</td></tr>
+          <tr><td class="px-3 py-1.5"><code>--sentence</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">header in sentence case (default is small uppercase)</td></tr>
           <tr><td class="px-3 py-1.5"><code>--striped</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">alternate row tint</td></tr>
           <tr><td class="px-3 py-1.5"><code>--clickable</code></td><td class="px-3 py-1.5">table</td><td class="px-3 py-1.5">pointer cursor on rows</td></tr>
           <tr><td class="px-3 py-1.5"><code>is-selected</code>, <code>has-error</code></td><td class="px-3 py-1.5">tr</td><td class="px-3 py-1.5">selected highlight, red text</td></tr>
           <tr><td class="px-3 py-1.5"><code>center</code>, <code>num</code>, <code>nowrap</code>, <code>muted</code>, <code>actions</code>, <code>link</code></td><td class="px-3 py-1.5">th / td</td><td class="px-3 py-1.5">alignment and text helpers</td></tr>
+          <tr><td class="px-3 py-1.5"><code>sortable</code>, <code>aria-sort</code></td><td class="px-3 py-1.5">th</td><td class="px-3 py-1.5">clickable header with a sort arrow; set <code>aria-sort="ascending"</code> or <code>"descending"</code> on the active column</td></tr>
+          <tr><td class="px-3 py-1.5"><code>strong</code></td><td class="px-3 py-1.5">td</td><td class="px-3 py-1.5">emphasised cell (darker, medium weight), e.g. the name column</td></tr>
+          <tr><td class="px-3 py-1.5"><code>is-drop-target</code></td><td class="px-3 py-1.5">tr</td><td class="px-3 py-1.5">dashed outline while a file is dragged over the row</td></tr>
           <tr><td class="px-3 py-1.5"><code>row-actions</code></td><td class="px-3 py-1.5">span in td</td><td class="px-3 py-1.5">icons dimmed until the row is hovered</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <h2 class="mb-2 font-semibold">Basic, striped and clickable</h2>
+  <h2 class="mb-2 font-semibold">Basic, striped, clickable and sortable</h2>
   <div class="sc-table-wrap mb-8 max-h-80">
     <table class="sc-table sc-table--striped sc-table--clickable">
       <thead>
         <tr>
-          <th scope="col">Vessel name</th>
-          <th scope="col">IMO</th>
-          <th scope="col">Flag state</th>
-          <th scope="col" class="num">Gross tonnage</th>
+          @for (column of vesselColumns; track column.field) {
+            <th scope="col" class="sortable" [class.num]="column.numeric" [attr.aria-sort]="ariaSort(column.field)" (click)="sortBy(column.field)">{{ column.label }}</th>
+          }
           <th scope="col" class="center">Settings</th>
         </tr>
       </thead>
       <tbody>
-        @for (vessel of vessels; track vessel.imo) {
+        @for (vessel of sortedVessels(); track vessel.imo) {
           <tr [ngClass]="{ 'is-selected': vessel.name === selectedVesselName() }" (click)="selectedVesselName.set(vessel.name)">
-            <td class="font-medium">{{ vessel.name }}</td>
+            <td class="strong">{{ vessel.name }}</td>
             <td class="muted">{{ vessel.imo }}</td>
             <td>{{ vessel.flag }}</td>
             <td class="num">{{ vessel.grossTonnage }}</td>
@@ -111,6 +114,30 @@
                 <sc-icon name="pencil-square" class="cursor-pointer text-blue-400 hover:text-blue-800" />
               </span>
             </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Sentence case header</h2>
+  <div class="sc-table-wrap mb-8">
+    <table class="sc-table sc-table--sentence">
+      <thead>
+        <tr>
+          <th scope="col">Vessel name</th>
+          <th scope="col">IMO</th>
+          <th scope="col">Flag state</th>
+          <th scope="col" class="num">Gross tonnage</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (vessel of vessels; track vessel.imo) {
+          <tr>
+            <td class="strong">{{ vessel.name }}</td>
+            <td class="muted">{{ vessel.imo }}</td>
+            <td>{{ vessel.flag }}</td>
+            <td class="num">{{ vessel.grossTonnage }}</td>
           </tr>
         }
       </tbody>

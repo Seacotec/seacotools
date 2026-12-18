@@ -252,11 +252,27 @@ input:-webkit-autofill:focus {
    Colors come from the sc-* tokens, so light/dark needs no extra classes. */
 .sc-table-wrap {
   --sc-table-cell-x: 0.75rem;
-  --sc-table-cell-y: 0.65rem;
+  --sc-table-cell-y: 0.625rem;
+  --sc-table-head-y: 0.625rem;
+  --sc-table-head-bg: #f3f4f6; /* gray-100 */
+  --sc-table-row-line: color-mix(in srgb, var(--sc-border) 70%, transparent);
+  --sc-table-row-stripe: color-mix(in srgb, var(--sc-muted) 40%, transparent);
+  --sc-table-row-hover: var(--sc-muted);
+  --sc-table-select-bg: #eff6ff; /* blue-50 */
+  --sc-table-select-bar: #2563eb; /* blue-600 */
+  --sc-sort-chevron-up-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='black'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9'/%3E%3C/svg%3E");
+  --sc-sort-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='black'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m4.5 15.75 7.5-7.5 7.5 7.5'/%3E%3C/svg%3E");
+  --sc-sort-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='black'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");
   overflow: auto;
   background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--radius-sc-panel);
+}
+
+.dark .sc-table-wrap {
+  --sc-table-head-bg: #2d3748; /* between gray-800 and gray-700, so it stands out inside a panel */
+  --sc-table-select-bg: rgb(59 130 246 / 0.15); /* blue-500 at 15% */
+  --sc-table-select-bar: #60a5fa; /* blue-400 */
 }
 
 .sc-table {
@@ -264,37 +280,31 @@ input:-webkit-autofill:focus {
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.875rem;
-  color: var(--sc-text);
+  color: var(--sc-neutral-fg);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Sticky header: opaque field color underneath so rows never show through, accent tint on top. */
+/* Same look as the SEACODOCK / SEACOSCORE tables: small uppercase neutral header, sticky, opaque so rows never show through. */
 .sc-table thead th {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: var(--sc-table-cell-y) var(--sc-table-cell-x);
-  background-color: var(--sc-field);
-  background-image: linear-gradient(var(--sc-accent-soft), var(--sc-accent-soft));
-  color: var(--sc-accent);
-  font-size: 0.875rem;
+  padding: var(--sc-table-head-y) var(--sc-table-cell-x);
+  background-color: var(--sc-table-head-bg);
+  color: var(--sc-subtle);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.05em;
   text-align: left;
+  text-transform: uppercase;
   white-space: nowrap;
-  border-bottom: 2px solid var(--sc-accent);
-}
-
-.dark .sc-table thead th {
-  color: var(--sc-info-fg);
+  border-bottom: 1px solid var(--sc-border);
 }
 
 .sc-table td {
   padding: var(--sc-table-cell-y) var(--sc-table-cell-x);
-  border-bottom: 1px solid var(--sc-border);
+  border-bottom: 1px solid var(--sc-table-row-line);
   vertical-align: middle;
-}
-
-.sc-table tbody tr:last-child td {
-  border-bottom: 0;
 }
 
 .sc-table tbody tr {
@@ -302,34 +312,87 @@ input:-webkit-autofill:focus {
 }
 
 .sc-table tbody tr:hover {
-  background: color-mix(in srgb, var(--sc-accent-soft) 60%, transparent);
+  background: var(--sc-table-row-hover);
 }
 
+/* Selected row: tinted background plus an accent bar on the left edge. */
 .sc-table tbody tr.is-selected {
-  background: var(--sc-accent-soft);
+  background: var(--sc-table-select-bg);
+}
+
+.sc-table tbody tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 0 var(--sc-table-select-bar);
 }
 
 .sc-table tbody tr.has-error td {
   color: var(--sc-danger-fg);
 }
 
+/* Row that accepts a dropped file */
+.sc-table tbody tr.is-drop-target {
+  background: var(--sc-table-select-bg);
+  outline: 2px dashed var(--sc-table-select-bar);
+  outline-offset: -2px;
+}
+
+/* Sortable header: add class "sortable" and aria-sort="ascending|descending" on the active column. */
+.sc-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Heroicons chevrons as a mask, so the arrow takes the header's text color. */
+.sc-table th.sortable::after {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+  background-color: currentColor;
+  opacity: 0.3;
+  mask: var(--sc-sort-chevron-up-down) center / contain no-repeat;
+}
+
+.sc-table th.sortable:hover::after {
+  opacity: 0.6;
+}
+
+.sc-table th[aria-sort='ascending']::after {
+  mask-image: var(--sc-sort-chevron-up);
+  opacity: 1;
+}
+
+.sc-table th[aria-sort='descending']::after {
+  mask-image: var(--sc-sort-chevron-down);
+  opacity: 1;
+}
+
 /* Modifiers on the table */
 .sc-table--compact {
   --sc-table-cell-x: 0.5rem;
-  --sc-table-cell-y: 0.4rem;
+  --sc-table-cell-y: 0.375rem;
+  --sc-table-head-y: 0.5rem;
+}
+
+/* Header in sentence case instead of small uppercase */
+.sc-table--sentence thead th {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .sc-table--striped tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--sc-muted) 50%, transparent);
+  background: var(--sc-table-row-stripe);
 }
 
 .sc-table--striped tbody tr:nth-child(even):hover {
-  background: color-mix(in srgb, var(--sc-accent-soft) 60%, transparent);
+  background: var(--sc-table-row-hover);
 }
 
 /* A selected row keeps its highlight on the even (striped) rows too. */
 .sc-table--striped tbody tr.is-selected {
-  background: var(--sc-accent-soft);
+  background: var(--sc-table-select-bg);
 }
 
 .sc-table--clickable tbody tr {
@@ -352,6 +415,12 @@ input:-webkit-autofill:focus {
 
 .sc-table .muted {
   color: var(--sc-subtle);
+}
+
+/* Emphasised cell, e.g. the name column */
+.sc-table .strong {
+  color: var(--sc-text);
+  font-weight: 500;
 }
 
 .sc-table .actions {
