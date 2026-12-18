@@ -46,10 +46,9 @@
     <code>&lt;sc-icon-button tp="Edit" label="Edit" ... /&gt;</code>.
   </p>
 
-  <h2 class="mb-2 font-semibold">Navigation header <span class="text-xs font-normal text-sc-subtle">(logo slot, tabs, actions slot)</span></h2>
+  <h2 class="mb-2 font-semibold">Navigation header <span class="text-xs font-normal text-sc-subtle">(logo, title, tabs, actions slot)</span></h2>
   <div class="mb-8 rounded-lg ring-1 ring-sc-border">
-    <sc-nav-header [items]="navItems" ariaLabel="Demo sections" cssClass="rounded-lg">
-      <span scNavLogo class="text-xl font-semibold tracking-wide text-sc-text">SEACODEMO</span>
+    <sc-nav-header [items]="navItems" title="SEACODEMO" ariaLabel="Demo sections" cssClass="rounded-lg">
       <ng-container scNavActions>
         <button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40" aria-label="Full screen">
           <sc-icon name="arrows-pointing-out" class="h-5 w-5" />

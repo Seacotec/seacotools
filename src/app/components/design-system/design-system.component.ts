@@ -50,7 +50,7 @@ export class DesignSystemComponent {
 
   navItems: ScNavItem[] = [
     { path: '/design-system', label: 'Design system', icon: 'squares-2x2', exact: true },
-    { path: '/inputs', label: 'Inputs', icon: 'pencil-square' },
+    { path: '/inputs', label: 'Inputs', icon: 'pencil-square', groupLabel: 'Components' },
     { path: '/tables', label: 'Tables', icon: 'folder' },
     { path: '/buttons', label: 'Buttons', icon: 'check-badge', count: 3 },
     { path: '/validations', label: 'Validations', icon: 'cog-6-tooth' },

@@ -10,6 +10,7 @@ export interface ScNavItem {
   icon: string;
   exact?: boolean; // match the route exactly for the active state
   count?: number | null; // optional number shown after the label
+  groupLabel?: string; // starts a new group: a divider and this small label are shown before the item
 }
 
 @Component({
@@ -21,8 +22,17 @@ export interface ScNavItem {
 })
 export class ScNavHeaderComponent {
   @Input() items: ScNavItem[] = [];
+  @Input() logoSrc = ''; // module logo image URL
+  @Input() logoAlt = ''; // alt text of the logo, defaults to the title
+  @Input() logoDarkSrc = ''; // optional logo for dark mode
+  @Input() titleSrc = ''; // optional image of the module name, replaces the title text
+  @Input() titleDarkSrc = ''; // optional title image for dark mode
+  @Input() title = ''; // module name shown next to the logo
   @Input() ariaLabel = 'Sections';
   @Input() cssClass = '';
+
+  logoClasses = 'h-8 w-auto object-contain';
+  titleClasses = 'h-[21px] w-auto object-contain';
 
   headerClasses = 'flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-sc-border bg-sc-surface px-4 py-2.5';
 

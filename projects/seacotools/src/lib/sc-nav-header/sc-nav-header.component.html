@@ -1,11 +1,31 @@
 <header [class]="headerClasses + ' ' + cssClass">
-  <div class="flex shrink-0 items-center">
+  <div class="flex shrink-0 items-center gap-2">
+    @if (logoSrc) {
+      <!-- With a dark source both images are rendered and the .dark class decides which one shows. -->
+      <img [src]="logoSrc" [alt]="logoAlt || title || 'Logo'" [class]="logoDarkSrc ? logoClasses + ' dark:hidden' : logoClasses" />
+      @if (logoDarkSrc) {
+        <img [src]="logoDarkSrc" [alt]="logoAlt || title || 'Logo'" [class]="logoClasses + ' hidden dark:block'" />
+      }
+    }
+    @if (titleSrc) {
+      <img [src]="titleSrc" [alt]="title || 'Module name'" [class]="titleDarkSrc ? titleClasses + ' dark:hidden' : titleClasses" />
+      @if (titleDarkSrc) {
+        <img [src]="titleDarkSrc" [alt]="title || 'Module name'" [class]="titleClasses + ' hidden dark:block'" />
+      }
+    } @else if (title) {
+      <span class="text-2xl font-light uppercase tracking-wide text-sc-text">{{ title }}</span>
+    }
+    <!-- Extra content next to the logo and title, like support@seacotec mail link. -->
     <ng-content select="[scNavLogo]"></ng-content>
   </div>
 
   <nav class="flex min-w-0 flex-1 overflow-x-auto" [attr.aria-label]="ariaLabel">
     <div class="ml-auto flex items-center gap-1">
       @for (item of items; track item.label) {
+        @if (item.groupLabel) {
+          <span class="mx-2 h-6 w-px shrink-0 bg-sc-border" aria-hidden="true"></span>
+          <span class="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-sc-subtle">{{ item.groupLabel }}</span>
+        }
         <!-- An item has either a path (navigates) or an action (runs on click). -->
         <a
           [routerLink]="item.path"
