@@ -1,6 +1,6 @@
 {
   "name": "seacotools",
-  "version": "21.2.6",
+  "version": "21.2.8",
   "main": "dist/seacotools",
   "author": "Dagistan Tuncbilek",
   "license": "MIT",

@@ -13,6 +13,10 @@ import { ScSearchInputComponent } from '../../../../projects/seacotools/src/lib/
 import { ScNavHeaderComponent, ScNavItem } from '../../../../projects/seacotools/src/lib/sc-nav-header/sc-nav-header.component';
 import { ScEmptyStateComponent } from '../../../../projects/seacotools/src/lib/sc-empty-state/sc-empty-state.component';
 import { ScLoadingPlaceholderComponent } from '../../../../projects/seacotools/src/lib/sc-loading-placeholder/sc-loading-placeholder.component';
+import { ScPageHeaderComponent, ScPageHeaderFact } from '../../../../projects/seacotools/src/lib/sc-page-header/sc-page-header.component';
+import { ScSidebarListComponent, ScSidebarListItem } from '../../../../projects/seacotools/src/lib/sc-sidebar-list/sc-sidebar-list.component';
+import { ScTabsComponent, ScTabOption } from '../../../../projects/seacotools/src/lib/sc-tabs/sc-tabs.component';
+import { ScChipComponent } from '../../../../projects/seacotools/src/lib/sc-chip/sc-chip.component';
 
 interface DemoPort {
   name: string;
@@ -34,11 +38,46 @@ interface DemoNotification {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent],
   templateUrl: './design-system.component.html',
   host: { '(document:click)': 'closeNotificationsOnOutsideClick($event)' },
 })
 export class DesignSystemComponent {
+  vesselFacts: ScPageHeaderFact[] = [
+    { label: 'IMO', value: 9123456 },
+    { label: 'Type', value: 'Bulk carrier', hideBelow: 'xl' },
+    { label: 'GT', value: '32,500 t', hideBelow: 'xl' },
+  ];
+
+  vesselItems: ScSidebarListItem[] = [
+    { id: 1, title: 'MV Seaco Demo', shortTitle: 'MSD', subtitle: 'IMO 9123456' },
+    { id: 2, title: 'MV Baltic Star', subtitle: 'IMO 9234567', tag: '<5k GT', tagTooltip: 'Below 5.000 GT' },
+    { id: 3, title: 'MV Nordic Wave', subtitle: 'IMO 9345678' },
+  ];
+  selectedVesselId: string | number = 1;
+  sidebarCollapsed = false;
+
+  get selectedVesselTitle(): string {
+    return this.vesselItems.find((item) => item.id === this.selectedVesselId)?.title ?? '';
+  }
+
+  docTabs: ScTabOption<string>[] = [
+    { value: 'periodical', label: 'Periodical' },
+    { value: 'non-periodical', label: 'Non-periodical', count: 12 },
+    { value: 'certificates', label: 'Certificates' },
+  ];
+  activeDocTab = 'periodical';
+
+  chipCategories = ['Regulatory', 'Technical', 'Safety'];
+  activeChips = new Set<string>(['Technical']);
+  showArchived = false;
+  ratings = ['A', 'B', 'C', 'D', 'E'];
+
+  toggleChip(category: string): void {
+    this.activeChips.has(category) ? this.activeChips.delete(category) : this.activeChips.add(category);
+    this.activeChips = new Set(this.activeChips);
+  }
+
   iconButtonTones: { tone: ScIconButtonTone; icon: string }[] = [
     { tone: 'accent', icon: 'pencil-square' },
     { tone: 'success', icon: 'envelope' },
@@ -81,6 +120,14 @@ export class DesignSystemComponent {
     { name: 'border', variable: '--sc-border' },
     { name: 'accent', variable: '--sc-accent' },
     { name: 'accent-soft', variable: '--sc-accent-soft' },
+    { name: 'primary', variable: '--sc-primary' },
+    { name: 'primary-hover', variable: '--sc-primary-hover' },
+    { name: 'primary-soft', variable: '--sc-primary-soft' },
+    { name: 'primary-ring', variable: '--sc-primary-ring' },
+    { name: 'selected-bg', variable: '--sc-selected-bg' },
+    { name: 'selected-bar', variable: '--sc-selected-bar' },
+    { name: 'list-selected', variable: '--sc-list-selected-bg' },
+    { name: 'card', variable: '--sc-card' },
     { name: 'success', variable: '--sc-success-bg' },
     { name: 'warning', variable: '--sc-warning-bg' },
     { name: 'danger', variable: '--sc-danger-bg' },

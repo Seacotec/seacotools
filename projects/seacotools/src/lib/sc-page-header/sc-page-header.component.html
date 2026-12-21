@@ -1,0 +1,32 @@
+<div [class]="baseClasses + ' ' + cssClass">
+  <div class="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+    <div class="flex min-w-0 items-center gap-3">
+      <div class="min-w-0">
+        @if (label) {
+          <div class="sc-label">{{ label }}</div>
+        }
+        <div class="sc-title truncate leading-tight">{{ title || '—' }}</div>
+      </div>
+      <!-- Next to the title, e.g. a flag -->
+      <ng-content select="[scPageHeaderTitleExtra]"></ng-content>
+    </div>
+
+    @if (facts.length) {
+      <div class="hidden h-9 w-px bg-sc-border sm:block"></div>
+      <dl class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        @for (fact of facts; track fact.label) {
+          <div [class]="factClasses(fact)">
+            <dt class="sc-label">{{ fact.label }}</dt>
+            <dd class="sc-value">{{ fact.value ?? '—' }}</dd>
+          </div>
+        }
+      </dl>
+    }
+
+    <ng-content select="[scPageHeaderBadges]"></ng-content>
+  </div>
+
+  <div class="ml-auto flex shrink-0 items-center gap-2 empty:hidden">
+    <ng-content select="[scPageHeaderActions]"></ng-content>
+  </div>
+</div>

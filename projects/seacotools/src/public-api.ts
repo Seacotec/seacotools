@@ -31,3 +31,7 @@ export * from './lib/sc-dialog-header/sc-dialog-header.component';
 export * from './lib/sc-dialog-card/sc-dialog-card.component';
 export * from './lib/sc-icon-button/sc-icon-button.component';
 export * from './lib/sc-nav-header/sc-nav-header.component';
+export * from './lib/sc-page-header/sc-page-header.component';
+export * from './lib/sc-sidebar-list/sc-sidebar-list.component';
+export * from './lib/sc-tabs/sc-tabs.component';
+export * from './lib/sc-chip/sc-chip.component';

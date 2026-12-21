@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { NgClass } from '@angular/common';
 
 export type ScTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+export type ScBadgeTone = ScTone | 'primary';
 
 @Component({
   selector: 'sc-badge',
@@ -10,15 +11,16 @@ export type ScTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
   templateUrl: './sc-badge.component.html',
 })
 export class ScBadgeComponent {
-  @Input() tone: ScTone = 'neutral';
-  @Input() size: 'sm' | 'md' = 'sm';
+  @Input() tone: ScBadgeTone = 'neutral';
+  @Input() size: 'xs' | 'sm' | 'md' = 'sm'; // xs: small uppercase tag, e.g. "<5k GT"
   @Input() dot = false;
   @Input() cssClass = '';
 
-  baseClasses = 'inline-flex items-center gap-1 whitespace-nowrap rounded-full font-medium';
+  baseClasses = 'inline-flex items-center gap-1 whitespace-nowrap font-medium';
 
   // Colors come from the design tokens, so no dark: variants are needed.
-  toneClasses: Record<ScTone, string> = {
+  toneClasses: Record<ScBadgeTone, string> = {
+    primary: 'bg-sc-primary-soft text-sc-primary-soft-fg',
     success: 'bg-sc-success-bg text-sc-success-fg',
     warning: 'bg-sc-warning-bg text-sc-warning-fg',
     danger: 'bg-sc-danger-bg text-sc-danger-fg',
@@ -27,7 +29,8 @@ export class ScBadgeComponent {
   };
 
   sizeClasses: Record<string, string> = {
-    sm: 'px-1.5 text-[11px]',
-    md: 'px-2.5 py-0.5 text-xs',
+    xs: 'rounded-sc-chip px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+    sm: 'rounded-full px-1.5 text-[11px]',
+    md: 'rounded-full px-2.5 py-0.5 text-xs',
   };
 }

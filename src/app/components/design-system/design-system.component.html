@@ -211,6 +211,65 @@
     </div>
   </div>
 
+  <h2 class="mb-2 font-semibold">Page header <span class="text-xs font-normal text-sc-subtle">(label, title, facts, actions)</span></h2>
+  <div class="mb-8 rounded-xl bg-sc-muted p-4">
+    <sc-page-header label="Vessel" title="MV Seaco Demo" [facts]="vesselFacts">
+      <span scPageHeaderBadges class="flex gap-1"><sc-badge tone="success" size="xs">Active</sc-badge><sc-badge size="xs">&lt;5k GT</sc-badge></span>
+      <ng-container scPageHeaderActions>
+        <sc-button appearance="soft" color="blue">Add document</sc-button>
+      </ng-container>
+    </sc-page-header>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Sidebar list and tabs</h2>
+  <div class="mb-8 grid gap-4 rounded-xl bg-sc-muted p-4 xl:items-start" [class]="sidebarCollapsed ? 'xl:grid-cols-[3.5rem_1fr]' : 'xl:grid-cols-[16rem_1fr]'">
+    <sc-sidebar-list
+      title="Vessels"
+      toggleLabel="Vessel"
+      [toggleText]="selectedVesselTitle"
+      searchPlaceholder="Search name or IMO"
+      [items]="vesselItems"
+      [selectedId]="selectedVesselId"
+      [collapsible]="true"
+      [(collapsed)]="sidebarCollapsed"
+      (selectedChange)="selectedVesselId = $any($event)"
+    />
+    <div class="rounded-sc-panel border border-sc-border bg-sc-card p-4 shadow-sc-card">
+      <sc-tabs [options]="docTabs" [value]="activeDocTab" (valueChange)="activeDocTab = $event">
+        <sc-button scTabsActions size="sm" appearance="soft" color="blue">Add</sc-button>
+      </sc-tabs>
+      <p class="mt-3 text-sm text-sc-subtle">Selected tab: {{ activeDocTab }}</p>
+    </div>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Chip and badge tones</h2>
+  <div class="mb-8 flex flex-wrap items-center gap-2 rounded-xl bg-sc-muted p-4">
+    @for (category of chipCategories; track category) {
+      <sc-chip [selected]="activeChips.has(category)" (chipClick)="toggleChip(category)">{{ category }}</sc-chip>
+    }
+    <sc-chip tone="warning" [selected]="showArchived" (chipClick)="showArchived = !showArchived">Archived</sc-chip>
+    <sc-chip shape="rounded" [selected]="true">Rounded</sc-chip>
+    <span class="mx-2 h-5 w-px bg-sc-border"></span>
+    <sc-badge tone="primary">primary</sc-badge>
+    <sc-badge tone="primary" size="xs">xs tag</sc-badge>
+    <sc-badge tone="neutral" size="md">md</sc-badge>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Typography roles and cards</h2>
+  <div class="mb-8 grid grid-cols-1 gap-3 rounded-xl bg-sc-muted p-4 sm:grid-cols-3">
+    @for (rating of ratings; track rating) {
+      <div class="sc-rise rounded-sc-panel border border-sc-border bg-sc-card p-4 shadow-sc-card">
+        <div class="sc-label">CII rating {{ rating }}</div>
+        <div class="sc-title">Vessel {{ rating }}</div>
+        <div class="sc-value">1,234.5 t</div>
+        <span class="mt-2 inline-flex size-7 items-center justify-center rounded-full text-sm font-bold ring-1"
+              [style.background]="'var(--sc-rating-' + rating.toLowerCase() + '-bg)'"
+              [style.color]="'var(--sc-rating-' + rating.toLowerCase() + '-fg)'"
+              [style.--tw-ring-color]="'var(--sc-rating-' + rating.toLowerCase() + '-ring)'">{{ rating }}</span>
+      </div>
+    }
+  </div>
+
   <h2 class="mb-2 font-semibold">Dialog header and card</h2>
   <div class="mb-8 max-w-xl rounded-xl bg-sc-muted p-4">
     <sc-dialog-header icon="user-circle" title="Agency TH Schele" subtitle="Agent at Halmstad" />
