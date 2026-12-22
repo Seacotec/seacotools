@@ -19,21 +19,31 @@
       <button type="button" class="cursor-pointer rounded-sc-control p-1.5 text-sc-subtle hover:bg-sc-muted hover:text-sc-text" aria-label="Expand {{ title }}" aria-expanded="false" (click)="toggleCollapsed()">
         <sc-icon name="chevron-double-right" class="h-4 w-4"></sc-icon>
       </button>
-      <button type="button" class="cursor-pointer rounded-sc-control p-1 text-sc-subtle hover:bg-sc-muted hover:text-sc-text disabled:cursor-default disabled:opacity-30" aria-label="Previous" [disabled]="selectedIndex <= 0" (click)="step(-1)">
-        <sc-icon name="chevron-up" class="h-4 w-4"></sc-icon>
-      </button>
-      <span class="rounded-sc-control bg-sc-list-selected-bg px-2 py-1.5 text-xs font-semibold text-sc-list-selected-fg" [attr.title]="selectedItem?.title">{{ railLabel || '—' }}</span>
-      <button type="button" class="cursor-pointer rounded-sc-control p-1 text-sc-subtle hover:bg-sc-muted hover:text-sc-text disabled:cursor-default disabled:opacity-30" aria-label="Next" [disabled]="selectedIndex < 0 || selectedIndex >= items.length - 1" (click)="step(1)">
-        <sc-icon name="chevron-down" class="h-4 w-4"></sc-icon>
-      </button>
-      <span class="text-[10px] tabular-nums text-sc-subtle">{{ selectedIndex + 1 }}/{{ items.length }}</span>
+      @if (multiple) {
+        <button type="button" class="flex size-10 cursor-pointer flex-col items-center justify-center rounded-sc-control bg-sc-primary-soft text-sc-primary-soft-fg transition-colors hover:opacity-80" [attr.title]="selectedIds.length + ' of ' + items.length + ' selected'" (click)="toggleCollapsed()">
+          <span class="text-sm font-semibold leading-none tabular-nums">{{ selectedIds.length }}</span>
+          <span class="mt-0.5 text-[9px] font-semibold uppercase leading-none tracking-wide opacity-70">{{ itemsLabel }}</span>
+        </button>
+      } @else {
+        <button type="button" class="cursor-pointer rounded-sc-control p-1 text-sc-subtle hover:bg-sc-muted hover:text-sc-text disabled:cursor-default disabled:opacity-30" aria-label="Previous" [disabled]="selectedIndex <= 0" (click)="step(-1)">
+          <sc-icon name="chevron-up" class="h-4 w-4"></sc-icon>
+        </button>
+        <span class="rounded-sc-control bg-sc-list-selected-bg px-2 py-1.5 text-xs font-semibold text-sc-list-selected-fg" [attr.title]="selectedItem?.title">{{ railLabel || '—' }}</span>
+        <button type="button" class="cursor-pointer rounded-sc-control p-1 text-sc-subtle hover:bg-sc-muted hover:text-sc-text disabled:cursor-default disabled:opacity-30" aria-label="Next" [disabled]="selectedIndex < 0 || selectedIndex >= items.length - 1" (click)="step(1)">
+          <sc-icon name="chevron-down" class="h-4 w-4"></sc-icon>
+        </button>
+        <span class="text-[10px] tabular-nums text-sc-subtle">{{ selectedIndex + 1 }}/{{ items.length }}</span>
+      }
+      <div class="flex-1"></div>
+      <!-- Bottom of the rail, e.g. a button that shows the selected year -->
+      <ng-content select="[scSidebarListRail]"></ng-content>
     </div>
   }
 
   <div class="min-h-0 flex-1 flex-col" [class.hidden]="!narrowOpen" [class.flex]="narrowOpen" [class.xl:flex]="!isRail" [class.xl:hidden]="isRail">
     <div class="hidden items-center justify-between px-4 pb-2 pt-3.5 xl:flex">
       <span class="sc-label">{{ title }}</span>
-      <span class="ml-auto mr-2 rounded-full bg-sc-muted px-2 py-0.5 text-xs font-medium tabular-nums text-sc-subtle">{{ items.length }}</span>
+      <span class="ml-auto mr-2 rounded-full bg-sc-muted px-2 py-0.5 text-xs font-medium tabular-nums text-sc-subtle">{{ multiple ? selectedIds.length + ' / ' + items.length : items.length }}</span>
       @if (collapsible) {
         <button type="button" class="cursor-pointer rounded-sc-control p-1 text-sc-subtle hover:bg-sc-muted hover:text-sc-text" aria-label="Collapse {{ title }}" aria-expanded="true" (click)="toggleCollapsed()">
           <sc-icon name="chevron-double-left" class="h-4 w-4"></sc-icon>
@@ -57,30 +67,38 @@
       </div>
     </div>
 
+    @if (multiple) {
+      <div class="flex shrink-0 gap-2 px-3 pb-2">
+        <button type="button" class="flex-1 cursor-pointer rounded-sc-control border border-sc-border bg-sc-card px-3 py-1.5 text-xs font-medium text-sc-neutral-fg transition hover:bg-sc-muted" (click)="selectAll()">Select all</button>
+        <button type="button" class="flex-1 cursor-pointer rounded-sc-control border border-sc-border bg-sc-card px-3 py-1.5 text-xs font-medium text-sc-neutral-fg transition hover:bg-sc-muted" (click)="clearSelection()">Clear</button>
+      </div>
+    }
+
     <!-- Under the search, e.g. a "Show inactive" checkbox -->
     <div class="shrink-0 px-3 pb-2 empty:hidden"><ng-content select="[scSidebarListFilters]"></ng-content></div>
 
     <div class="max-h-64 min-h-0 flex-1 overflow-y-auto px-2 pb-2 xl:max-h-none">
       @for (item of visibleItems; track item.id) {
-        @let isSelected = item.id === selectedId;
+        @let rowState = stateOf(item);
         <button
           type="button"
           class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-sc-control px-2.5 py-2 text-left transition-colors"
-          [class]="(isSelected ? itemClasses.selected : itemClasses.idle) + (item.dimmed && !isSelected ? ' italic opacity-50 hover:opacity-100' : '')"
-          [attr.aria-current]="isSelected || null"
+          [class]="itemClasses[rowState] + (item.dimmed && rowState === 'idle' ? ' italic opacity-50 hover:opacity-100' : '')"
+          [attr.aria-current]="!multiple && rowState !== 'idle' ? true : null"
+          [attr.aria-pressed]="multiple ? rowState !== 'idle' : null"
           [attr.title]="item.tooltip || null"
           (click)="select(item)"
         >
           <span class="min-w-0">
             <span class="block truncate text-sm font-medium">{{ item.title }}</span>
             @if (item.subtitle) {
-              <span class="block text-xs tabular-nums" [class]="isSelected ? subtitleClasses.selected : subtitleClasses.idle">{{ item.subtitle }}</span>
+              <span class="block text-xs tabular-nums" [class]="subtitleClasses[rowState]">{{ item.subtitle }}</span>
             }
           </span>
           @if (item.tag) {
             <span
               class="shrink-0 rounded-sc-chip px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
-              [class]="isSelected ? tagClasses.selected : tagClasses.idle"
+              [class]="tagClasses[rowState]"
               [attr.title]="item.tagTooltip || null"
               >{{ item.tag }}</span
             >
@@ -91,4 +109,7 @@
       }
     </div>
   </div>
+
+  <!-- Below the list, e.g. a period picker. Hidden while the list is a rail. -->
+  <div class="shrink-0 border-t border-sc-border px-3 py-3 empty:hidden" [class.xl:hidden]="isRail"><ng-content select="[scSidebarListFooter]"></ng-content></div>
 </div>

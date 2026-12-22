@@ -24,6 +24,9 @@ export class ScSidebarListComponent {
   @Input() title = 'List'; // heading above the search
   @Input() items: ScSidebarListItem[] = [];
   @Input() selectedId: string | number | null = null;
+  @Input() multiple = false; // several items can be selected, see selectedIds
+  @Input() selectedIds: (string | number)[] = [];
+  @Input() itemsLabel = 'items'; // plural name under the count in the rail when several are selected, e.g. "ships"
   @Input() searchPlaceholder = 'Search';
   @Input() emptyText = 'No results.';
   @Input() toggleLabel = ''; // caption in the toggle bar on narrow screens, e.g. "Vessel"
@@ -33,6 +36,7 @@ export class ScSidebarListComponent {
   @Input() collapsed = false; // rail state on wide screens, two-way: [(collapsed)]
   @Output() collapsedChange = new EventEmitter<boolean>();
   @Output() selectedChange = new EventEmitter<string | number>();
+  @Output() selectedIdsChange = new EventEmitter<(string | number)[]>();
   @Output() searchChange = new EventEmitter<string>();
 
   searchTerm = '';
@@ -42,10 +46,11 @@ export class ScSidebarListComponent {
 
   itemClasses = {
     selected: 'bg-sc-list-selected-bg text-sc-list-selected-fg shadow-sm',
+    selectedSoft: 'bg-sc-primary-soft text-sc-primary-soft-fg', // used when several items can be selected
     idle: 'text-sc-neutral-fg hover:bg-sc-muted',
   };
-  subtitleClasses = { selected: 'text-sc-list-selected-muted', idle: 'text-sc-subtle' };
-  tagClasses = { selected: 'bg-white/20 text-sc-list-selected-fg', idle: 'bg-sc-muted text-sc-subtle' };
+  subtitleClasses = { selected: 'text-sc-list-selected-muted', selectedSoft: 'text-sc-subtle', idle: 'text-sc-subtle' };
+  tagClasses = { selected: 'bg-white/20 text-sc-list-selected-fg', selectedSoft: 'bg-sc-primary-ring text-sc-primary-soft-fg', idle: 'bg-sc-muted text-sc-subtle' };
 
   get visibleItems(): ScSidebarListItem[] {
     const term = this.searchTerm.trim().toLowerCase();
@@ -89,7 +94,36 @@ export class ScSidebarListComponent {
     this.searchChange.emit(this.searchTerm);
   }
 
+  isSelected(item: ScSidebarListItem): boolean {
+    return this.multiple ? this.selectedIds.includes(item.id) : item.id === this.selectedId;
+  }
+
+  /** Which colour set a row uses: solid for a single selection, soft when several can be selected. */
+  stateOf(item: ScSidebarListItem): 'selected' | 'selectedSoft' | 'idle' {
+    if (!this.isSelected(item)) {
+      return 'idle';
+    }
+    return this.multiple ? 'selectedSoft' : 'selected';
+  }
+
   select(item: ScSidebarListItem): void {
-    this.selectedChange.emit(item.id);
+    if (!this.multiple) {
+      this.selectedChange.emit(item.id);
+      return;
+    }
+    this.setSelectedIds(this.isSelected(item) ? this.selectedIds.filter((id) => id !== item.id) : [...this.selectedIds, item.id]);
+  }
+
+  selectAll(): void {
+    this.setSelectedIds(this.visibleItems.map((item) => item.id));
+  }
+
+  clearSelection(): void {
+    this.setSelectedIds([]);
+  }
+
+  private setSelectedIds(ids: (string | number)[]): void {
+    this.selectedIds = ids;
+    this.selectedIdsChange.emit(ids);
   }
 }

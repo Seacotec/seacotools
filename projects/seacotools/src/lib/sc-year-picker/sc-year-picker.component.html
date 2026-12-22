@@ -1,0 +1,21 @@
+<div [class]="cssClass">
+  @if (year !== maxYear) {
+    <div class="mb-1.5 flex justify-end">
+      <button type="button" class="cursor-pointer text-xs font-medium text-sc-primary-soft-fg hover:underline" (click)="change(maxYear)">Go to {{ maxYear }}</button>
+    </div>
+  }
+  <div class="flex items-center gap-1 rounded-sc-control border border-sc-border bg-sc-field p-1">
+    <button type="button" [class]="buttonClasses" aria-label="Previous year" [disabled]="!canGoBack" (click)="change(year - 1)">
+      <sc-icon name="chevron-left" class="h-4 w-4"></sc-icon>
+    </button>
+    <span class="flex-1 text-center text-sm font-semibold tabular-nums text-sc-text" aria-live="polite">{{ year }}</span>
+    <button type="button" [class]="buttonClasses" aria-label="Next year" [disabled]="!canGoForward" (click)="change(year + 1)">
+      <sc-icon name="chevron-right" class="h-4 w-4"></sc-icon>
+    </button>
+  </div>
+  <!-- Optional range inside the year, e.g. two sc-flatpicker fields -->
+  <div class="mt-3 has-[>.sc-range-grid:empty]:hidden">
+    <div class="mb-1.5 text-xs font-medium text-sc-subtle">{{ rangeLabel }}</div>
+    <div class="sc-range-grid grid grid-cols-2 gap-2"><ng-content select="[scYearPickerRange]"></ng-content></div>
+  </div>
+</div>

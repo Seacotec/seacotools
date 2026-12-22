@@ -1,0 +1,14 @@
+<div class="sc-card flex items-center gap-3 px-4 py-3" [class]="cssClass">
+  <!-- Icon or image, e.g. <sc-icon scStatIcon name="currency-pound" /> -->
+  <span class="flex size-10 shrink-0 items-center justify-center rounded-sc-control bg-sc-muted text-sc-subtle empty:hidden">
+    <ng-content select="[scStatIcon]"></ng-content>
+  </span>
+  <div class="min-w-0">
+    <div class="sc-label truncate">{{ label }}</div>
+    @if (loading) {
+      <div class="sc-skeleton mt-1 h-5 w-24"></div>
+    } @else {
+      <div class="truncate text-lg font-semibold tabular-nums leading-tight text-sc-text">{{ value }}</div>
+    }
+  </div>
+</div>

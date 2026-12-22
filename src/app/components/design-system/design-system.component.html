@@ -270,6 +270,51 @@
     }
   </div>
 
+  <h2 class="mb-2 font-semibold">Stat and card <span class="text-xs font-normal text-sc-subtle">(KPI tiles, .sc-card, .sc-skeleton)</span></h2>
+  <div class="mb-8 grid gap-3 rounded-xl bg-sc-muted p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <sc-stat label="GHG at port" value="12.5 t" tp="Total GHG emissions at port" tpPlacement="top"><sc-icon scStatIcon name="map-pin" class="h-5 w-5" /></sc-stat>
+    <sc-stat label="GHG at sea" value="1,234.5 t"><sc-icon scStatIcon name="globe-alt" class="h-5 w-5" /></sc-stat>
+    <sc-stat label="UKAs" value="85.20"><sc-icon scStatIcon name="currency-pound" class="h-5 w-5" /></sc-stat>
+    <sc-stat label="UKA cost" [loading]="true"><sc-icon scStatIcon name="banknotes" class="h-5 w-5" /></sc-stat>
+    <div class="sc-card p-4 sm:col-span-2 lg:col-span-4">
+      <div class="sc-title">Card with a table</div>
+      <table class="sc-table mt-2 w-full">
+        <thead><tr><th><span class="sc-th-hint" tp="Based on the scope of voyage" tpPlacement="top">UK factor</span></th><th class="center">Distance</th><th class="num">Emissions</th></tr></thead>
+        <tbody><tr><td>0%</td><td class="center">192 nm</td><td class="num">0 t</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Year picker</h2>
+  <div class="mb-8 max-w-xs rounded-xl bg-sc-muted p-4">
+    <sc-year-picker [year]="pickerYear" [minYear]="2020" (yearChange)="pickerYear = $event">
+      <sc-flatpicker scYearPickerRange [formControl]="rangeStart" placeholder="From" timezone="utc" borderColorClass="border-sc-border" bgColorClass="bg-sc-field text-sc-text" />
+      <sc-flatpicker scYearPickerRange [formControl]="rangeEnd" placeholder="To" timezone="utc" borderColorClass="border-sc-border" bgColorClass="bg-sc-field text-sc-text" />
+    </sc-year-picker>
+  </div>
+
+  <h2 class="mb-2 font-semibold">Sidebar list with several selected, footer and rail</h2>
+  <div class="mb-8 grid gap-4 rounded-xl bg-sc-muted p-4 xl:items-start" [class]="multiCollapsed ? 'xl:grid-cols-[3.5rem_1fr]' : 'xl:grid-cols-[16rem_1fr]'">
+    <sc-sidebar-list
+      title="Vessels"
+      itemsLabel="ships"
+      searchPlaceholder="Search name or IMO"
+      [items]="vesselItems"
+      [multiple]="true"
+      [selectedIds]="multiSelectedIds"
+      (selectedIdsChange)="multiSelectedIds = $event"
+      [collapsible]="true"
+      [(collapsed)]="multiCollapsed"
+    >
+      <sc-year-picker scSidebarListFooter [year]="pickerYear" (yearChange)="pickerYear = $event" />
+      <button scSidebarListRail type="button" class="flex w-10 cursor-pointer flex-col items-center gap-0.5 rounded-sc-control py-1.5 text-sc-subtle hover:bg-sc-muted hover:text-sc-text" (click)="multiCollapsed = false">
+        <sc-icon name="calendar-days" class="h-4 w-4" />
+        <span class="text-[11px] font-semibold tabular-nums">{{ pickerYear }}</span>
+      </button>
+    </sc-sidebar-list>
+    <div class="sc-card p-4 text-sm text-sc-subtle">Selected ids: {{ multiSelectedIds.join(', ') || 'none' }}</div>
+  </div>
+
   <h2 class="mb-2 font-semibold">Dialog header and card</h2>
   <div class="mb-8 max-w-xl rounded-xl bg-sc-muted p-4">
     <sc-dialog-header icon="user-circle" title="Agency TH Schele" subtitle="Agent at Halmstad" />

@@ -579,3 +579,39 @@ input:-webkit-autofill:focus {
     --sc-table-head-y: 0.5rem;
   }
 }
+
+/* Card: opaque surface with a thin border and a light shadow, for KPI tiles, charts and tables. */
+.sc-card {
+  background-color: var(--sc-card);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--radius-sc-panel);
+  box-shadow: var(--sc-shadow-card);
+  color: var(--sc-text);
+}
+
+/* Grey bar shown in place of a value while it loads. */
+.sc-skeleton {
+  border-radius: 0.375rem;
+  background-color: var(--sc-muted);
+  animation: sc-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes sc-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-skeleton {
+    animation: none;
+  }
+}
+
+/* Table header with an explanation: dotted underline, the tooltip comes from the tp directive. */
+.sc-table th .sc-th-hint {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+

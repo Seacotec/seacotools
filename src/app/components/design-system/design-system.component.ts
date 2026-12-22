@@ -17,6 +17,9 @@ import { ScPageHeaderComponent, ScPageHeaderFact } from '../../../../projects/se
 import { ScSidebarListComponent, ScSidebarListItem } from '../../../../projects/seacotools/src/lib/sc-sidebar-list/sc-sidebar-list.component';
 import { ScTabsComponent, ScTabOption } from '../../../../projects/seacotools/src/lib/sc-tabs/sc-tabs.component';
 import { ScChipComponent } from '../../../../projects/seacotools/src/lib/sc-chip/sc-chip.component';
+import { ScFlatPickerComponent } from '../../../../projects/seacotools/src/lib/sc-flatpicker/sc-flat-picker.component';
+import { ScStatComponent } from '../../../../projects/seacotools/src/lib/sc-stat/sc-stat.component';
+import { ScYearPickerComponent } from '../../../../projects/seacotools/src/lib/sc-year-picker/sc-year-picker.component';
 
 interface DemoPort {
   name: string;
@@ -38,7 +41,7 @@ interface DemoNotification {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScYearPickerComponent, ScFlatPickerComponent],
   templateUrl: './design-system.component.html',
   host: { '(document:click)': 'closeNotificationsOnOutsideClick($event)' },
 })
@@ -56,6 +59,11 @@ export class DesignSystemComponent {
   ];
   selectedVesselId: string | number = 1;
   sidebarCollapsed = false;
+  multiSelectedIds: (string | number)[] = [1];
+  multiCollapsed = false;
+  pickerYear = new Date().getFullYear() - 1;
+  rangeStart = new FormControl<string | null>(`${new Date().getFullYear() - 1}-01-01`);
+  rangeEnd = new FormControl<string | null>(`${new Date().getFullYear() - 1}-12-31`);
 
   get selectedVesselTitle(): string {
     return this.vesselItems.find((item) => item.id === this.selectedVesselId)?.title ?? '';
