@@ -18,6 +18,8 @@ import { ScSidebarListComponent, ScSidebarListItem } from '../../../../projects/
 import { ScTabsComponent, ScTabOption } from '../../../../projects/seacotools/src/lib/sc-tabs/sc-tabs.component';
 import { ScChipComponent } from '../../../../projects/seacotools/src/lib/sc-chip/sc-chip.component';
 import { ScFlatPickerComponent } from '../../../../projects/seacotools/src/lib/sc-flatpicker/sc-flat-picker.component';
+import { ScRatingComponent } from '../../../../projects/seacotools/src/lib/sc-rating/sc-rating.component';
+import { ScRatingScaleComponent } from '../../../../projects/seacotools/src/lib/sc-rating-scale/sc-rating-scale.component';
 import { ScStatComponent } from '../../../../projects/seacotools/src/lib/sc-stat/sc-stat.component';
 import { ScYearPickerComponent } from '../../../../projects/seacotools/src/lib/sc-year-picker/sc-year-picker.component';
 
@@ -41,7 +43,7 @@ interface DemoNotification {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScYearPickerComponent, ScFlatPickerComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScRatingComponent, ScRatingScaleComponent, ScYearPickerComponent, ScFlatPickerComponent],
   templateUrl: './design-system.component.html',
   host: { '(document:click)': 'closeNotificationsOnOutsideClick($event)' },
 })
@@ -158,6 +160,13 @@ export class DesignSystemComponent {
   search = signal('');
   searchControl = new FormControl('');
   windowDays = signal(14);
+  statusFilter = signal('all');
+  statusOptions: ScSegmentOption<string>[] = [
+    { value: 'all', label: 'All', count: 126 },
+    { value: 'validated', label: 'Validated', count: 125, dot: 'success' },
+    { value: 'pending', label: 'Pending', count: 1, dot: 'warning' },
+    { value: 'issues', label: 'Issues', count: 0, dot: 'danger' },
+  ];
   selectedCode = signal('SGSIN');
   loading = signal(false);
 

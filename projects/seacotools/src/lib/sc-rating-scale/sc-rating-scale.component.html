@@ -1,0 +1,13 @@
+<div class="relative w-full" [ngClass]="cssClass" role="img" [attr.aria-label]="label || null">
+  <div class="flex h-1.5 gap-px overflow-hidden rounded-full">
+    @for (letter of zones; track letter) {
+      <span class="sc-rating-scale-zone flex-1" [ngClass]="'sc-rating-scale-zone--' + letter" [class.is-current]="letter === zone"></span>
+    }
+  </div>
+  <span class="sc-rating-scale-marker" [style.left.%]="position"></span>
+  <div class="mt-1 flex text-[10px] leading-none font-semibold text-sc-subtle">
+    @for (letter of zones; track letter) {
+      <span class="flex-1 text-center" [ngClass]="letter === zone ? 'text-sc-text' : ''">{{ letter }}</span>
+    }
+  </div>
+</div>

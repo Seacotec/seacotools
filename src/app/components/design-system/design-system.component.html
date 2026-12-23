@@ -270,6 +270,19 @@
     }
   </div>
 
+  <h2 class="mb-2 font-semibold">Rating and track segmented <span class="text-xs font-normal text-sc-subtle">(sc-rating, sc-rating-scale, sc-segmented appearance="track")</span></h2>
+  <div class="mb-6 flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      @for (rating of ['A', 'B', 'C', 'D', 'E', '']; track rating) {
+        <sc-rating [value]="rating" />
+      }
+      <sc-rating value="C" size="lg" />
+    </div>
+    <sc-rating-scale cssClass="max-w-56" zone="C" [position]="52" label="Attained CII is in the C range" />
+    <sc-segmented appearance="track" cssClass="self-start" [options]="windowOptions" [(value)]="windowDays" />
+    <sc-segmented appearance="track" cssClass="self-start" [options]="statusOptions" [(value)]="statusFilter" />
+  </div>
+
   <h2 class="mb-2 font-semibold">Stat and card <span class="text-xs font-normal text-sc-subtle">(KPI tiles, .sc-card, .sc-skeleton)</span></h2>
   <div class="mb-8 grid gap-3 rounded-xl bg-sc-muted p-4 sm:grid-cols-2 lg:grid-cols-4">
     <sc-stat label="GHG at port" value="12.5 t" tp="Total GHG emissions at port" tpPlacement="top"><sc-icon scStatIcon name="map-pin" class="h-5 w-5" /></sc-stat>

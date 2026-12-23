@@ -23,6 +23,8 @@ export type {DialogData} from './lib/core/types/dialog-data';
 export * from './lib/sc-panel/sc-panel.component';
 export * from './lib/sc-badge/sc-badge.component';
 export * from './lib/sc-list-item/sc-list-item.component';
+export * from './lib/sc-rating/sc-rating.component';
+export * from './lib/sc-rating-scale/sc-rating-scale.component';
 export * from './lib/sc-segmented/sc-segmented.component';
 export * from './lib/sc-search-input/sc-search-input.component';
 export * from './lib/sc-empty-state/sc-empty-state.component';

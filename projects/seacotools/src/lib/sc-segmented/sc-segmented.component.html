@@ -6,6 +6,12 @@
     [attr.aria-checked]="option.value === value"
     (click)="select(option)"
   >
+    @if (option.dot) {
+      <span class="size-1.5 rounded-full" [ngClass]="dotClasses[option.dot]"></span>
+    }
     {{ option.label }}
+    @if (option.count !== undefined) {
+      <span class="tabular-nums opacity-60">{{ option.count }}</span>
+    }
   </button>
 }
