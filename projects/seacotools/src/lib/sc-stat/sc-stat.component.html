@@ -3,12 +3,20 @@
   <span class="flex size-10 shrink-0 items-center justify-center rounded-sc-control bg-sc-muted text-sc-subtle empty:hidden">
     <ng-content select="[scStatIcon]"></ng-content>
   </span>
-  <div class="min-w-0">
+  <div class="min-w-0 flex-1">
     <div class="sc-label truncate">{{ label }}</div>
     @if (loading) {
       <div class="sc-skeleton mt-1 h-5 w-24"></div>
     } @else {
-      <div class="truncate text-lg font-semibold tabular-nums leading-tight text-sc-text">{{ value }}</div>
+      <div class="truncate text-lg font-semibold tabular-nums leading-tight" [class]="valueClass || 'text-sc-text'">{{ value }}</div>
     }
+    <!-- Second line under the value, e.g. <span scStatHint>After flexibility: 12.5</span> -->
+    <div class="mt-0.5 truncate text-xs tabular-nums text-sc-subtle empty:hidden">
+      <ng-content select="[scStatHint]"></ng-content>
+    </div>
   </div>
+  <!-- Small control in the top right corner, e.g. a switch icon -->
+  <span class="ml-auto shrink-0 self-start text-sc-subtle empty:hidden">
+    <ng-content select="[scStatAction]"></ng-content>
+  </span>
 </div>

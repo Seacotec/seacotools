@@ -289,6 +289,11 @@
     <sc-stat label="GHG at sea" value="1,234.5 t"><sc-icon scStatIcon name="globe-alt" class="h-5 w-5" /></sc-stat>
     <sc-stat label="UKAs" value="85.20"><sc-icon scStatIcon name="currency-pound" class="h-5 w-5" /></sc-stat>
     <sc-stat label="UKA cost" [loading]="true"><sc-icon scStatIcon name="banknotes" class="h-5 w-5" /></sc-stat>
+    <sc-stat label="Penalty" value="12,345 €" valueClass="text-sc-danger-fg" cssClass="cursor-pointer select-none">
+      <sc-icon scStatIcon name="banknotes" class="h-5 w-5" />
+      <span scStatHint>After flexibility: 8,200 €</span>
+      <sc-icon scStatAction name="arrows-right-left" class="h-3.5 w-3.5" />
+    </sc-stat>
     <div class="sc-card p-4 sm:col-span-2 lg:col-span-4">
       <div class="sc-title">Card with a table</div>
       <table class="sc-table mt-2 w-full">
