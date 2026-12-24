@@ -1,0 +1,27 @@
+@if (clickable) {
+  <button
+    type="button"
+    [ngClass]="[baseClasses, toneClasses[tone], 'cursor-pointer hover:brightness-95', active ? 'ring-2 ring-current/30' : '', cssClass]"
+    [attr.aria-pressed]="active"
+    [attr.title]="active ? 'Click again to clear' : null"
+    (click)="insightClick.emit($event)"
+  >
+    <sc-icon [name]="icon" class="h-3.5 w-3.5 shrink-0"></sc-icon>
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+    @if (active) {
+      <span class="inline-flex items-center gap-0.5 rounded-sc-chip bg-current/10 px-1">
+        {{ activeLabel }}
+        <sc-icon name="x-mark" class="h-3 w-3 shrink-0"></sc-icon>
+      </span>
+    } @else {
+      <sc-icon name="chevron-right" class="h-3 w-3 shrink-0 opacity-50"></sc-icon>
+    }
+  </button>
+} @else {
+  <span [ngClass]="[baseClasses, toneClasses[tone], cssClass]">
+    <sc-icon [name]="icon" class="h-3.5 w-3.5 shrink-0"></sc-icon>
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </span>
+}
+
+<ng-template #content><ng-content></ng-content></ng-template>

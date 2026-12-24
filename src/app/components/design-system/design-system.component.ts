@@ -20,6 +20,7 @@ import { ScChipComponent } from '../../../../projects/seacotools/src/lib/sc-chip
 import { ScFlatPickerComponent } from '../../../../projects/seacotools/src/lib/sc-flatpicker/sc-flat-picker.component';
 import { ScRatingComponent } from '../../../../projects/seacotools/src/lib/sc-rating/sc-rating.component';
 import { ScRatingScaleComponent } from '../../../../projects/seacotools/src/lib/sc-rating-scale/sc-rating-scale.component';
+import { ScInsightComponent } from '../../../../projects/seacotools/src/lib/sc-insight/sc-insight.component';
 import { ScStatComponent } from '../../../../projects/seacotools/src/lib/sc-stat/sc-stat.component';
 import { ScYearPickerComponent } from '../../../../projects/seacotools/src/lib/sc-year-picker/sc-year-picker.component';
 
@@ -43,7 +44,7 @@ interface DemoNotification {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScRatingComponent, ScRatingScaleComponent, ScYearPickerComponent, ScFlatPickerComponent],
+  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScInsightComponent, ScRatingComponent, ScRatingScaleComponent, ScYearPickerComponent, ScFlatPickerComponent],
   templateUrl: './design-system.component.html',
   host: { '(document:click)': 'closeNotificationsOnOutsideClick($event)' },
 })
@@ -160,6 +161,7 @@ export class DesignSystemComponent {
   search = signal('');
   searchControl = new FormControl('');
   windowDays = signal(14);
+  insightActive = signal(false);
   statusFilter = signal('all');
   statusOptions: ScSegmentOption<string>[] = [
     { value: 'all', label: 'All', count: 126 },

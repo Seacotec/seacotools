@@ -283,6 +283,13 @@
     <sc-segmented appearance="track" cssClass="self-start" [options]="statusOptions" [(value)]="statusFilter" />
   </div>
 
+  <h2 class="mb-2 font-semibold">Insight <span class="text-xs font-normal text-sc-subtle">(sc-insight, one finding above a table)</span></h2>
+  <div class="mb-6 flex flex-wrap items-center gap-2">
+    <sc-insight icon="banknotes">Most expensive: leg 37 (PTSET to ESBCN), 25,394 €</sc-insight>
+    <sc-insight tone="bad" icon="exclamation-triangle" [clickable]="true" [active]="insightActive()" activeLabel="highlighted" (insightClick)="insightActive.set(!insightActive())">1 of 126 legs not validated</sc-insight>
+    <sc-insight tone="good" icon="check-circle">All legs validated</sc-insight>
+  </div>
+
   <h2 class="mb-2 font-semibold">Stat and card <span class="text-xs font-normal text-sc-subtle">(KPI tiles, .sc-card, .sc-skeleton)</span></h2>
   <div class="mb-8 grid gap-3 rounded-xl bg-sc-muted p-4 sm:grid-cols-2 lg:grid-cols-4">
     <sc-stat label="GHG at port" value="12.5 t" tp="Total GHG emissions at port" tpPlacement="top"><sc-icon scStatIcon name="map-pin" class="h-5 w-5" /></sc-stat>
