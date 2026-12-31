@@ -70,10 +70,15 @@
   background-color: #374151; /* dark:bg-gray-700 */
 }
 
-.dark .ng-select .ng-select-disabled > .ng-select-container {
+.dark .ng-select.ng-select-disabled > .ng-select-container {
   background-color: #6b7280; /* dark:disabled:bg-gray-500 */
   color: #d1d5db; /* dark:disabled:text-gray-300 */
   cursor: not-allowed;
+}
+
+.dark .ng-select.ng-select-disabled > .ng-select-container .ng-value-container .ng-value {
+  background-color: transparent; /* show the disabled background of the field */
+  color: #d1d5db; /* dark:disabled:text-gray-300 */
 }
 
 .dark .ng-select .ng-select-container .ng-value-container .ng-value {

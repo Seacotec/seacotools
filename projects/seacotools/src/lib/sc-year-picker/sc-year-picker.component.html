@@ -4,7 +4,7 @@
       <button type="button" class="cursor-pointer text-xs font-medium text-sc-primary-soft-fg hover:underline" (click)="change(maxYear)">Go to {{ maxYear }}</button>
     </div>
   }
-  <div class="flex items-center gap-1 rounded-sc-control border border-sc-border bg-sc-field p-1">
+  <div class="flex h-9 items-center gap-1 rounded-sc-control border border-gray-400 bg-gray-50 px-0.5 dark:border-gray-600 dark:bg-gray-700">
     <button type="button" [class]="buttonClasses" aria-label="Previous year" [disabled]="!canGoBack" (click)="change(year - 1)">
       <sc-icon name="chevron-left" class="h-4 w-4"></sc-icon>
     </button>

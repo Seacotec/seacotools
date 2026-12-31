@@ -1,4 +1,5 @@
 import { ComponentDoc } from '../../docs/models';
+import { FormsAllFieldsExample } from './all-fields.example';
 import { FormsSubmitExample } from './submit.example';
 import { FormsValidatorsExample } from './validators.example';
 import { FormsCustomMessageExample } from './custom-message.example';
@@ -37,6 +38,13 @@ export const doc: ComponentDoc = {
       description: 'getChangedProperties of ScHelperService compares the form with the loaded data.',
       component: FormsChangesExample,
       file: 'forms/changes.example',
+    },
+    {
+      title: 'All fields side by side',
+      description:
+        'Every field in the same state, to compare them. The year picker has no error or disabled state.',
+      component: FormsAllFieldsExample,
+      file: 'forms/all-fields.example',
     },
   ],
   notes: [
