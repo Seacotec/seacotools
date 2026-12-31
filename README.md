@@ -19,12 +19,14 @@ Install the **SeacoTools** library in your Angular project.
 
 Add the SeacoTools CSS to your main `styles.css`:
 
---style import
+```css
 @import "tailwindcss";
+```
 
---angular-json import
+Then add the library styles to the `styles` array in `angular.json`:
+
+```json
 "node_modules/seacotools/styles/seacotools.css"
-
 ```
 
 
@@ -39,7 +41,7 @@ The library includes the following reusable components and services:
 - **`<sc-input>`**: A flexible input field with support for various input types, validation, and styling.
 - **`<sc-dropdown>`**: A simplified wrapper dropdown component for easily selecting values from a list of options.
 - **`<sc-checkbox>`**: A basic usage of a checkbox element.
-- **`<sc-date-picker>`**: Date picker element.
+- **`<sc-flatpicker>`**: Date picker element.
 - **`<sc-table>`** (deprecated): Reusable table element. Use the `.sc-table` CSS classes on a native `<table>` instead (see "Table styles" below).
 
 ### **Services**
@@ -49,7 +51,7 @@ The library includes the following reusable components and services:
 
 ## Features
 
-- **Compatibility with Angular 19+**: Fully compatible with the latest versions of Angular (19 or later).
+- **Compatible with Angular 21**: Requires Angular 21 (`>=21.0.0 <22.0.0`).
 - **Tailwind CSS Compatible**: Customizable styling options using Tailwind CSS for dynamic layouts and designs.
 - **Efficient & Lightweight**: Designed for minimal bundle sizes using Angular lazy loading and modern build practices.
 - **Reactive Forms Integration**: Fully reactive components that integrate seamlessly with Angular's Forms API.
@@ -67,16 +69,38 @@ Install the **SeacoTools** library in your Angular project:
 
 Ensure the following **peer dependencies** are installed in your project:
 
-- Angular 19+ (`@angular/core`, `@angular/common`)
+- Angular 21 (`@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/animations`, `@angular/platform-browser`)
 - `rxjs` (7.8.0 or higher)
 - `@ngneat/dialog` (for dialogs)
-- Tailwind CSS, ngx-spinner, and other styling-related tools.
+- `@ngneat/helipopper` (for tooltips)
+- `@ng-select/ng-select` (for searchable and multi selects)
+- `flatpickr` (for date and time pickers)
+- `ngx-spinner` and `ngx-toastr` (for the spinner and toasts in `ScHelperService`)
+- `@paralleldrive/cuid2` and `lodash`
+- `tailwindcss` (version 4) and `postcss`
 
 ## Basic Usage
 
-### Step 1: Import the `SeacoToolsModule`
+### Step 1: Import the components you use
 
-Add the `SeacoToolsModule` to your application or feature module:
+All components are standalone, so there is no module to import. Add each component to the `imports` of the component that uses it:
+
+```ts
+import { Component } from '@angular/core';
+import { ScButtonComponent, ScIconComponent } from 'seacotools';
+
+@Component({
+  selector: 'app-example',
+  imports: [ScButtonComponent, ScIconComponent],
+  template: `
+    <sc-icon name="home" />
+    <sc-button (buttonClick)="save()">Save</sc-button>
+  `,
+})
+export class ExampleComponent {
+  save(): void {}
+}
+```
 
 ### Step 2: Configure TailwindCSS for Your Application
 
@@ -198,4 +222,3 @@ Planned features for future releases:
 This library is open-source and distributed under the MIT License. See the `LICENSE` file for details.
 
 ---
-```
