@@ -97,14 +97,7 @@ export class VesselDialogComponent {
       validators: [Validators.required, Validators.pattern(/^\d{7}$/)],
     }),
     type: new FormControl<string | null>(this.vessel?.type ?? null, Validators.required),
-    // The searchable select reports the typed text too, so only accept values from the list.
-    flag: new FormControl<string | null>(this.vessel?.flag ?? null, [
-      Validators.required,
-      (control) =>
-        !control.value || FLAGS.includes(control.value)
-          ? null
-          : { flag: { message: 'Select a flag from the list' } },
-    ]),
+    flag: new FormControl<string | null>(this.vessel?.flag ?? null, Validators.required),
     gt: new FormControl(String(this.vessel?.gt ?? ''), {
       nonNullable: true,
       validators: [Validators.required, CustomValidators.numeric()],

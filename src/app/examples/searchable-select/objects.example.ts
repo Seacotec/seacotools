@@ -26,5 +26,5 @@ export class SearchableSelectObjectsExample {
     { code: 'SGSIN', name: 'Singapore' },
     { code: 'USHOU', name: 'Houston' },
   ];
-  protected readonly port = new FormControl<{ code: string; name: string } | string | null>(null);
+  protected readonly port = new FormControl<{ code: string; name: string } | null>(null);
 }

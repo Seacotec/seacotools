@@ -2,6 +2,7 @@ import { ScSearchableSelectComponent } from 'seacotools';
 import { ComponentDoc } from '../../docs/models';
 import { SearchableSelectObjectsExample } from './objects.example';
 import { SearchableSelectGroupedExample } from './grouped.example';
+import { SearchableSelectLoadExample } from './load.example';
 
 export const doc: ComponentDoc = {
   playground: {
@@ -29,7 +30,7 @@ export const doc: ComponentDoc = {
     {
       title: 'Search in objects',
       description:
-        'displayKey picks the text. Type a few letters and watch the value change before you select.',
+        'displayKey picks the text. The control receives the full object once the user selects one.',
       component: SearchableSelectObjectsExample,
       file: 'searchable-select/objects.example',
     },
@@ -39,9 +40,17 @@ export const doc: ComponentDoc = {
       component: SearchableSelectGroupedExample,
       file: 'searchable-select/grouped.example',
     },
+    {
+      title: 'Load options while typing',
+      description:
+        'searchChange emits the typed text. Type GR, DE or TR to load the ports of that country, for example from your server.',
+      component: SearchableSelectLoadExample,
+      file: 'searchable-select/load.example',
+    },
   ],
   notes: [
-    'While the user types, the control receives the typed text. It holds an option only after a selection, so check the type of the value before you use it.',
+    'The control changes only when the user selects or clears an option. Use (searchChange) for the typed text.',
+    'With addTag, the user confirms a new value with Enter or a click on it. Text that is not confirmed is dropped.',
     'The dropdown is attached to the body, so dialogs and scrolling panels do not cut it off. Change this with appendTo.',
   ],
 };

@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, forwardRef, inject, Input, OnChanges, SimpleChanges} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, forwardRef, inject, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
 import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {NgSelectModule} from '@ng-select/ng-select';
@@ -36,6 +36,7 @@ export class ScSearchableSelectComponent implements ControlValueAccessor, OnChan
   @Input() showAllErrors = false;
   @Input() required = false;
   @Input() appendTo = 'body'; // the dropdown should be appended in the DOM
+  @Output() searchChange = new EventEmitter<string>(); // typed text, e.g. to load the options; the form value only changes on selection
 
   onChange = (value: any) => {};
   onTouch = () => {};
@@ -57,9 +58,9 @@ export class ScSearchableSelectComponent implements ControlValueAccessor, OnChan
     this.onChange(selected); // Propagate the selected value.
   }
 
-  search(value: any) {
+  search(value: { term: string }): void {
     if (this.searchable) {
-      this.onChange(value.term);
+      this.searchChange.emit(value.term);
     }
   }
 

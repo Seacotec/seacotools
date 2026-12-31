@@ -61,7 +61,7 @@ export class ScIconComponent implements OnChanges {
   @Input() class: string = '';
 
   safeSvgContent: SafeHtml = '';
-  computedClass: string = '';
+  computedClass: string = 'w-5 h-5'; // default size when no class is given
 
   // Cache for sanitized SVG content using specific icon keys
   private static sanitizedCache = new Map<string, SafeHtml>();

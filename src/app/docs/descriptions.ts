@@ -34,7 +34,7 @@ const DESCRIPTIONS: Record<string, string> = {
   'sc-icon.name': 'Icon name, for example "bell". See the Icons page.',
   'sc-icon.appearance': 'Outline or filled drawing.',
   'sc-icon.class':
-    'Size and colour classes, for example "h-5 w-5 text-sc-primary". Always set it: without this input the icon has no size and fills its container.',
+    'Size and colour classes, for example "h-5 w-5 text-sc-primary". The size is 20px when you set none.',
   'sc-button.color': 'Colour of the button.',
   'sc-button.type': 'Use "submit" inside a form.',
   'sc-button.cssClass': 'Extra classes on the button, for example "w-full justify-center".',

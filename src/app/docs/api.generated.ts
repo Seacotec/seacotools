@@ -441,7 +441,13 @@ export const API: Record<string, ComponentApi> = {
         "description": "the dropdown should be appended in the DOM"
       }
     ],
-    "outputs": [],
+    "outputs": [
+      {
+        "name": "searchChange",
+        "type": "string",
+        "description": "typed text, e.g. to load the options; the form value only changes on selection"
+      }
+    ],
     "slots": []
   },
   "sc-textarea": {

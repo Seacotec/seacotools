@@ -32,8 +32,8 @@ import { FlagComponent } from '../docs/ui/flag.component';
       </p>
       <h1 class="mt-2 text-3xl font-bold tracking-tight text-sc-text">Icons</h1>
       <p class="mt-2 max-w-[70ch] text-base leading-relaxed text-sc-subtle">
-        {{ names.length }} icons, each as outline and solid. Size and colour come from CSS classes, so always
-        set a size. Click an icon to see its code.
+        {{ names.length }} icons, each as outline and solid. Size and colour come from CSS classes; without a
+        size class an icon is 20px. Click an icon to see its code.
       </p>
 
       <div
