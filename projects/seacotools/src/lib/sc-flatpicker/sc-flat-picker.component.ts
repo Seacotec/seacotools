@@ -87,6 +87,8 @@ export class ScFlatPickerComponent implements AfterViewInit, ControlValueAccesso
   private date?: Date;
   /** Value flatpickr refused for falling outside the current minDate/maxDate; replayed when the range moves. */
   private rejectedDate?: Date;
+  /** Text of the field when it last matched the form value. */
+  private syncedText = '';
 
   computedClasses = computed(() => {
     const borderColorClass = this.borderColorClass();
@@ -122,6 +124,7 @@ export class ScFlatPickerComponent implements AfterViewInit, ControlValueAccesso
       if ((minDateChanged || maxDateChanged) && this.rejectedDate) {
         this.setPickerDate(this.rejectedDate);
       }
+      if (minDateChanged || maxDateChanged) this.syncText();
     }
   }
 
@@ -148,21 +151,13 @@ export class ScFlatPickerComponent implements AfterViewInit, ControlValueAccesso
       defaultDate: this.date,
       time_24hr: true,
       plugins: plugins,
-      onChange: (value: Date[]) => {
-        if (value && value.length) {
-          let selectedDate = value[0];
-          if (this.timezone === 'utc') {
-            const offset = selectedDate.getTimezoneOffset() * 60 * 1000; // offset in milliseconds
-            selectedDate = new Date(selectedDate.getTime() - offset);
-          }
-          this.onChange(selectedDate.toISOString());
-        } else {
-          this.onChange(null);
-        }
-      },
+      onChange: (value: Date[]) => this.emitValue(value),
+      // flatpickr calls onClose before onChange when a day is picked, so check once it has finished.
+      onClose: [() => Promise.resolve().then(() => this.emitTypedText()), ...[this.options?.onClose ?? []].flat()],
     };
     // Initialize Flatpickr
     this.datePicker = flatpickr(this.myDatepicker.nativeElement, formattedOptions);
+    this.syncText();
 
     // `defaultDate` goes through the same range check, so it can be rejected just as well.
     if (this.date && this.datePicker.selectedDates.length === 0) {
@@ -174,6 +169,36 @@ export class ScFlatPickerComponent implements AfterViewInit, ControlValueAccesso
       this.datePicker._input.disabled = true;
       this.cdr.detectChanges();
     }
+  }
+
+  // Sends the selected date to the form.
+  private emitValue(value: Date[]): void {
+    this.syncText();
+    this.rejectedDate = undefined; // the user chose something else
+    if (value && value.length) {
+      let selectedDate = value[0];
+      if (this.timezone === 'utc') {
+        const offset = selectedDate.getTimezoneOffset() * 60 * 1000; // offset in milliseconds
+        selectedDate = new Date(selectedDate.getTime() - offset);
+      }
+      this.onChange(selectedDate.toISOString());
+    } else {
+      this.onChange(null);
+    }
+  }
+
+  /**
+   * A click outside applies the typed text without calling onChange. Compares the text and not the date:
+   * the text of an untouched field can hold less than the value, e.g. no time.
+   */
+  private emitTypedText(): void {
+    if (this.datePicker?._input && this.datePicker._input.value !== this.syncedText) {
+      this.emitValue(this.datePicker.selectedDates);
+    }
+  }
+
+  private syncText(): void {
+    this.syncedText = this.datePicker?._input.value ?? '';
   }
 
   /**
@@ -212,6 +237,7 @@ export class ScFlatPickerComponent implements AfterViewInit, ControlValueAccesso
     if (!this.datePicker) return;
     this.datePicker.setDate(date);
     this.rejectedDate = this.datePicker.selectedDates.length === 0 ? date : undefined;
+    this.syncText();
   }
 
   registerOnChange(fn: (value: string | null) => void): void {
