@@ -46,6 +46,7 @@ describe('Form fields', () => {
       expect(control.touched).withContext('after entering').toBeFalse();
       field.dispatchEvent(new FocusEvent('blur'));
       expect(control.touched).withContext('after leaving').toBeTrue();
+      expect(control.pristine).withContext('value unchanged').toBeTrue();
       fixture.destroy();
     });
   }

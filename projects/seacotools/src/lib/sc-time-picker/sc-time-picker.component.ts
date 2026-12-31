@@ -248,9 +248,12 @@ export class ScTimePickerComponent implements ControlValueAccessor, AfterViewIni
     if (input) {
       const cleanValue = input.value.replace(/[^0-9]/g, '');
       if (cleanValue.length === 0) {
-        this.value = null;
         this.timeError.set(null);
-        this.onChange(null);
+        // Passing through an empty field is not a change
+        if (this.value) {
+          this.value = null;
+          this.onChange(null);
+        }
       } else if (cleanValue.length !== 4) {
         this.timeError.set('Please enter HH:MM format');
       }
