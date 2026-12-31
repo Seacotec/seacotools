@@ -50,7 +50,7 @@ export const doc: ComponentDoc = {
   notes: [
     'Give every field its control twice: formControlName for the value and [errors] for the messages.',
     'Built-in messages exist for required, email, minlength, maxlength, min, max, pattern, mismatch and passwordMismatch.',
-    'For your own validator return { yourKey: { message: "Your text" } }. The field shows that message.',
+    'For your own validator return { yourKey: "Your text" } or { yourKey: { message: "Your text" } }. The field shows that text.',
     'sc-time-picker shows its errors with submitted, all other fields with showAllErrors.',
   ],
 };

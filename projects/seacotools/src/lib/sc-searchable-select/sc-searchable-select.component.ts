@@ -55,7 +55,7 @@ export class ScSearchableSelectComponent implements ControlValueAccessor, OnChan
   }
 
   onSelectionChanged(selected: any): void {
-    this.onChange(selected); // Propagate the selected value.
+    this.onChange(selected ?? null); // ng-select reports undefined when cleared
   }
 
   search(value: { term: string }): void {

@@ -33,6 +33,7 @@ export class ValidatorHelperService {
    * @returns A record mapping control names to their formatted errors
    */
   getFormErrors(form: FormGroup, markAsTouched = false): Record<string, ValidationErrors> {
+    if (markAsTouched) form.markAllAsTouched();
     const result: Record<string, ValidationErrors> = {};
     // Process all controls including nested ones
     this.processFormGroupErrors(form, '', result);

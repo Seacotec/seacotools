@@ -21,7 +21,7 @@
     [clearable]="true"
     [addTag]="addTag"
     [appendTo]="appendTo"
-    (blur)='onElTouch()'
+    (blur)='onTouch(); onElTouch()'
     (search)='search($event)'
     (change)="onSelectionChanged($event)"
   >

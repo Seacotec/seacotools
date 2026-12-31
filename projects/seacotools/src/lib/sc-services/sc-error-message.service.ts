@@ -37,16 +37,6 @@ export class ScErrorMessageService {
    * @returns A human-readable error message
    */
   getErrorMessage(errorKey: string, errorValue: any): string {
-    // Special case for numeric validator
-    if (errorKey === 'numeric' && typeof errorValue === 'string') {
-      return errorValue;
-    }
-
-    // Special case for password validator
-    if (errorKey === 'password' && typeof errorValue === 'string') {
-      return errorValue;
-    }
-
     // Get the message from our dictionary
     const message = this.errorMessages[errorKey];
 
@@ -58,6 +48,11 @@ export class ScErrorMessageService {
     // If we have a static message, return it
     if (message) {
       return message;
+    }
+
+    // Validators such as numeric, password and match return the text itself
+    if (errorValue && typeof errorValue === 'string') {
+      return errorValue;
     }
 
     // If it's a complex object with a message property

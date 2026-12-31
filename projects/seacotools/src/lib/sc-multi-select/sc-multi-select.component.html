@@ -29,7 +29,7 @@
     [maxSelectedItems]="maxSelectedItems"
     [clearable]="!disableClear"
     [placeholder]="placeholder"
-    (blur)='onElTouch()'
+    (blur)='onTouch(); onElTouch()'
     (change)="onSelectionChanged($event)"
   >
     @for (option of options; track option) {

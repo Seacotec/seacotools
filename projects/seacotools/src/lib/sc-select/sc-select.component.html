@@ -17,6 +17,7 @@
   <!-- Select Dropdown -->
   <select
     [formControl]="control"
+    (blur)="onTouch()"
     [class]="selectClasses"
     [attr.aria-required]="required ? 'true' : null"
     [attr.aria-label]="label"

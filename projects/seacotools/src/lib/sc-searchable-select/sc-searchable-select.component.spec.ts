@@ -141,11 +141,11 @@ describe('ScSearchableSelectComponent', () => {
       expect(shownText()).toBe('Hamburg');
     });
 
-    it('empties the form when cleared', () => {
+    it('sets the form to null when cleared', () => {
       setup({ control: new FormControl<unknown>(HAMBURG) });
       element().querySelector<HTMLElement>('.ng-clear-wrapper')!.click();
       update();
-      expect(host.control.value ?? null).toBeNull(); // ng-select reports undefined
+      expect(host.control.value).toBeNull();
       expect(shownText()).toBe('');
     });
 

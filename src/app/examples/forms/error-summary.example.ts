@@ -29,8 +29,7 @@ export class FormsErrorSummaryExample {
   });
 
   protected check(): void {
-    this.form.markAllAsTouched(); // getFormErrors skips fields that were never touched
-    const fields = Object.keys(this.helper.getFormErrors(this.form));
+    const fields = Object.keys(this.helper.getFormErrors(this.form, true)); // true also checks fields the user has not visited
     this.messages.set(
       fields.map((field) => `${field}: ${this.helper.getFieldErrorMessage(this.form, field)}`),
     );

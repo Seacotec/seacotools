@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { CustomValidators } from '../validators/custom-validators';
 import { ValidatorHelperService } from './validator-helper.service';
 
 describe('ValidatorHelperService', () => {
@@ -49,5 +50,29 @@ describe('ValidatorHelperService', () => {
     expect(service.getFieldErrorMessage(form, 'name')).toBe('Required!');
     expect(service.getFieldErrorMessage(form, 'email')).toBe('Must be a valid email.');
     expect(service.getFieldErrorMessage(form, 'unknown')).toBe('');
+  });
+
+  it('marks all fields as touched on request', () => {
+    const form = createForm();
+    expect(Object.keys(service.getFormErrors(form, true)).length).toBe(5);
+    expect(form.controls.port.controls.code.touched).toBeTrue();
+  });
+
+  it('shows the text returned by a validator with its own error key', () => {
+    const form = new FormGroup(
+      { email: new FormControl('a@b.c'), repeat: new FormControl('x@b.c') },
+      { validators: CustomValidators.match('email', 'repeat', 'emailMismatch') },
+    );
+    expect(service.getFieldErrorMessage(form, 'repeat')).toBe('Values do not match');
+  });
+
+  it('finds the text for every kind of error', () => {
+    const messageOf = (errors: ValidationErrors) =>
+      service.getFieldErrorMessage(new FormGroup({ field: new FormControl('', () => errors) }), 'field');
+    expect(messageOf({ nameExists: 'This name exists' })).toBe('This name exists');
+    expect(messageOf({ portCode: { message: 'Use 5 letters' } })).toBe('Use 5 letters');
+    expect(messageOf({ numeric: 'Must be a valid number' })).toBe('Must be a valid number');
+    expect(messageOf({ required: true })).toBe('Required!');
+    expect(messageOf({ unknown: true })).toBe('Invalid input.');
   });
 });
