@@ -1,353 +1,406 @@
-<div class="min-h-[calc(100vh-4rem)] p-5">
-  <h1 class="mb-6 text-2xl font-semibold">Design system</h1>
-
-  <h2 class="mb-2 font-semibold">Colors</h2>
-  <div class="mb-8 flex flex-wrap gap-x-2 gap-y-3">
-    @for (colorToken of colorTokens; track colorToken.name) {
-      <div class="w-20 text-center">
-        <div class="mx-auto size-12 rounded-lg ring-1 ring-sc-ring" [style.background]="'var(' + colorToken.variable + ')'"></div>
-        <div class="mt-1 text-[11px] text-sc-subtle">{{ colorToken.name }}</div>
-      </div>
+<div class="min-h-[calc(100vh-4rem)]">
+  <nav class="flex gap-1 border-b border-sc-border px-5" aria-label="Design system sections">
+    @for (tab of pageTabs; track tab.value) {
+      <button
+        type="button"
+        class="cursor-pointer border-b-2 px-4 py-3 text-base font-semibold transition-colors"
+        [class]="activeTab() === tab.value ? 'border-sc-primary text-sc-primary-soft-fg' : 'border-transparent text-sc-subtle hover:text-sc-text'"
+        (click)="selectTab(tab.value)"
+      >
+        {{ tab.label }}
+      </button>
     }
-  </div>
+  </nav>
 
-  <h2 class="mb-2 font-semibold">Badge</h2>
-  <div class="mb-8 flex flex-wrap items-center gap-2">
-    @for (tone of tones; track tone) {
-      <sc-badge [tone]="tone">{{ tone }}</sc-badge>
-      <sc-badge [tone]="tone" size="md" [dot]="true">{{ tone }}</sc-badge>
-    }
-  </div>
-
-  <h2 class="mb-2 font-semibold">Button</h2>
-  <div class="mb-8 space-y-3">
-    @for (appearance of buttonAppearances; track appearance) {
-      <div>
-        <div class="mb-1 text-xs text-sc-subtle">{{ appearance }}</div>
-        <div class="flex flex-wrap gap-2">
-          @for (color of buttonColors; track color) {
-            <sc-button [appearance]="appearance" [color]="color">{{ color }}</sc-button>
-          }
-          <sc-button [appearance]="appearance" [disabled]="true">disabled</sc-button>
-        </div>
-      </div>
-    }
-  </div>
-
-  <h2 class="mb-2 font-semibold">Icon button <span class="text-xs font-normal text-sc-subtle">(sizes: sm, md)</span></h2>
-  <div class="mb-8 flex flex-wrap items-center gap-2">
-    @for (item of iconButtonTones; track item.tone) {
-      <sc-icon-button [icon]="item.icon" [tone]="item.tone" [label]="item.tone" />
-    }
-    <sc-icon-button icon="pencil-square" label="disabled" [disabled]="true" />
-  </div>
-  <p class="-mt-6 mb-8 text-xs text-sc-subtle">
-    The library has no tooltip: add <code>tp="..."</code> on the host in your app, e.g.
-    <code>&lt;sc-icon-button tp="Edit" label="Edit" ... /&gt;</code>.
-  </p>
-
-  <h2 class="mb-2 font-semibold">Navigation header <span class="text-xs font-normal text-sc-subtle">(logo, title, tabs, actions slot)</span></h2>
-  <div class="mb-8 rounded-lg ring-1 ring-sc-border">
-    <sc-nav-header [items]="navItems" title="SEACODEMO" ariaLabel="Demo sections" cssClass="rounded-lg">
-      <ng-container scNavActions>
-        <button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40" aria-label="Full screen">
-          <sc-icon name="arrows-pointing-out" class="h-5 w-5" />
-        </button>
-        <div class="relative" data-notifications>
-          <button
-            type="button"
-            class="relative inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40"
-            aria-label="Notifications"
-            [attr.aria-expanded]="notificationsOpen()"
-            (click)="notificationsOpen.set(!notificationsOpen())"
-          >
-            <sc-icon name="bell" class="h-5 w-5" />
-            @if (unreadCount() > 0) {
-              <span class="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sc-danger-solid px-1 text-[10px] font-semibold leading-none text-sc-danger-solid-fg ring-2 ring-sc-field">
-                {{ unreadCount() > 9 ? '9+' : unreadCount() }}
-              </span>
-            }
-          </button>
-          <div
-            class="absolute right-0 top-full z-50 mt-2 w-[400px] max-w-[92vw] origin-top overflow-hidden rounded-xl bg-sc-surface font-normal backdrop-blur-xl shadow-xl ring-1 ring-sc-border transition duration-300 ease-out"
-            [class]="notificationsOpen() ? 'translate-y-0 scale-y-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-y-0 opacity-0'"
-            [attr.aria-hidden]="!notificationsOpen()"
-          >
-            <div class="flex items-center justify-between gap-3 border-b border-sc-border px-4 py-3">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-semibold text-sc-text">Notifications</span>
-                @if (unreadCount() > 0) {
-                  <sc-badge tone="info">{{ unreadCount() }} new</sc-badge>
+  <div class="px-5 py-4">
+    @switch (activeTab()) {
+      @case ('foundations') {
+        <ds-section title="Colors" description="Semantic tokens grouped by role. Click a card to copy its CSS variable (hover shows the name).">
+          @for (group of colorGroups; track group.name) {
+            <div class="mb-5 last:mb-0">
+              <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-sc-subtle">{{ group.name }}</div>
+              <div class="flex flex-wrap gap-3">
+                @for (token of group.tokens; track token.variable) {
+                  <button type="button" class="w-28 cursor-pointer rounded-lg border border-sc-border bg-sc-surface p-2 text-left transition-colors hover:bg-sc-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40" [attr.title]="token.variable" (click)="copyVariable(token.variable)">
+                    <div class="aspect-square w-full rounded-md ring-1 ring-sc-ring" [style.background]="'var(' + token.variable + ')'"></div>
+                    <div class="mt-2 truncate text-xs font-medium text-sc-text">{{ token.name }}</div>
+                    <div class="truncate font-mono text-[11px] text-sc-subtle">{{ copiedVariable() === token.variable ? 'Copied' : colorValues()[token.variable] }}</div>
+                  </button>
                 }
               </div>
-              @if (unreadCount() > 0) {
-                <button type="button" class="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text" (click)="markAllAsRead()">
-                  <sc-icon name="check" class="h-3.5 w-3.5" />
-                  Mark all as read
-                </button>
-              }
             </div>
-            <div class="max-h-[26rem] overflow-y-auto">
-              @for (notification of unreadNotifications(); track notification.id) {
-                <div class="flex cursor-pointer items-start gap-3 border-b border-sc-border px-4 py-3 transition-colors hover:bg-sc-muted">
-                  <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-sc-border" [class]="notificationToneClasses[notification.tone]">
-                    <sc-icon [name]="notification.icon" class="h-5 w-5" />
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <p class="line-clamp-2 text-sm font-semibold leading-snug text-sc-text">{{ notification.title }}</p>
-                    <p class="mt-1 flex items-center gap-1.5 text-xs text-sc-subtle">
-                      <span class="font-medium uppercase tracking-wide">{{ notification.category }}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{{ notification.time }}</span>
-                    </p>
-                  </div>
-                  <div class="flex shrink-0 items-center gap-1">
-                    <span class="size-2 rounded-full bg-sc-info-fg"></span>
-                    <button type="button" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-sc-subtle transition-colors hover:bg-sc-muted-hover hover:text-sc-text focus:outline-none" aria-label="Notification actions">
-                      <sc-icon name="ellipsis-horizontal" class="h-5 w-5" />
-                    </button>
-                  </div>
-                </div>
-              } @empty {
-                <div class="flex flex-col items-center justify-center px-4 py-10 text-center">
-                  <span class="mb-3 flex size-12 items-center justify-center rounded-full bg-sc-muted text-sc-subtle">
-                    <sc-icon name="bell-slash" class="h-6 w-6" />
-                  </span>
-                  <p class="text-sm font-medium text-sc-text">No new notifications</p>
-                  <p class="mt-1 text-xs text-sc-subtle">You're all caught up.</p>
-                </div>
-              }
-            </div>
-            <a class="flex cursor-pointer items-center justify-center gap-1.5 bg-sc-muted px-4 py-2.5 text-xs font-medium text-sc-info-fg transition-colors hover:bg-sc-muted-hover">
-              View all notifications
-              <sc-icon name="arrow-right" class="h-3.5 w-3.5" />
-            </a>
+          }
+        </ds-section>
+
+        <ds-section title="Typography roles" description="Utility classes: .sc-label, .sc-title, .sc-value." [surface]="true">
+          <div class="sc-card max-w-xs p-4">
+            <div class="sc-label">Label</div>
+            <div class="sc-title">Title</div>
+            <div class="sc-value">1,234.5 t</div>
           </div>
+        </ds-section>
+      }
+
+      @case ('actions') {
+        <ds-section title="Button" description="Appearances (default, outline, soft) by color, plus disabled.">
+          <div class="space-y-4">
+            @for (appearance of buttonAppearances; track appearance) {
+              <div>
+                <div class="mb-1.5 text-xs font-medium uppercase tracking-wide text-sc-subtle">{{ appearance }}</div>
+                <div class="flex flex-wrap gap-2">
+                  @for (color of buttonColors; track color) {
+                    <sc-button [appearance]="appearance" [color]="color">{{ color }}</sc-button>
+                  }
+                  <sc-button [appearance]="appearance" [disabled]="true">disabled</sc-button>
+                </div>
+              </div>
+            }
+          </div>
+        </ds-section>
+
+        <ds-section title="Icon button" description="Sizes: sm, md. The library has no tooltip: add tp=&quot;...&quot; on the host in your app, e.g. <sc-icon-button tp=&quot;Edit&quot; label=&quot;Edit&quot; ... />.">
+          <div class="flex flex-wrap items-center gap-2">
+            @for (item of iconButtonTones; track item.tone) {
+              <sc-icon-button [icon]="item.icon" [tone]="item.tone" [label]="item.tone" />
+            }
+            <sc-icon-button icon="pencil-square" label="disabled" [disabled]="true" />
+          </div>
+        </ds-section>
+
+        <ds-section title="Chip" description="Toggleable filters with tones and shapes." [surface]="true">
+          <div class="flex flex-wrap items-center gap-2">
+            @for (category of chipCategories; track category) {
+              <sc-chip [selected]="activeChips.has(category)" (chipClick)="toggleChip(category)">{{ category }}</sc-chip>
+            }
+            <sc-chip tone="warning" [selected]="showArchived" (chipClick)="showArchived = !showArchived">Archived</sc-chip>
+            <sc-chip shape="rounded" [selected]="true">Rounded</sc-chip>
+          </div>
+        </ds-section>
+
+        <ds-section title="Segmented and search" description="Default and track segmented controls, search input with signal and FormControl.">
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="space-y-2">
+              <sc-segmented [options]="windowOptions" [(value)]="controlsWindowDays" />
+              <sc-search-input [(value)]="controlsSearch" placeholder="Search port or code" />
+              <div class="text-xs text-sc-subtle">window: {{ controlsWindowDays() }} days · search: "{{ controlsSearch() }}"</div>
+              <sc-search-input [formControl]="searchControl" placeholder="Same input with a FormControl" />
+              <div class="text-xs text-sc-subtle">formControl: "{{ searchControl.value }}"</div>
+            </div>
+            <div class="flex flex-col gap-3">
+              <sc-segmented appearance="track" cssClass="self-start" [options]="windowOptions" [(value)]="trackWindowDays" />
+              <sc-segmented appearance="track" cssClass="self-start" [options]="statusOptions" [(value)]="statusFilter" />
+            </div>
+          </div>
+        </ds-section>
+
+        <ds-section title="Year picker" description="Year stepper with an optional date range slot." [surface]="true">
+          <div class="max-w-xs">
+            <sc-year-picker [year]="pickerYear" [minYear]="2020" (yearChange)="pickerYear = $event">
+              <sc-flatpicker scYearPickerRange [formControl]="rangeStart" placeholder="From" timezone="utc" borderColorClass="border-sc-border" bgColorClass="bg-sc-field text-sc-text" />
+              <sc-flatpicker scYearPickerRange [formControl]="rangeEnd" placeholder="To" timezone="utc" borderColorClass="border-sc-border" bgColorClass="bg-sc-field text-sc-text" />
+            </sc-year-picker>
+          </div>
+        </ds-section>
+      }
+
+      @case ('data') {
+        <ds-section title="Badge" description="Tones in the plain and dot variants, plus sizes.">
+          <div class="flex flex-wrap items-center gap-2">
+            @for (tone of tones; track tone) {
+              <sc-badge [tone]="tone">{{ tone }}</sc-badge>
+              <sc-badge [tone]="tone" size="md" [dot]="true">{{ tone }}</sc-badge>
+            }
+            <span class="mx-2 h-5 w-px bg-sc-border"></span>
+            <sc-badge tone="primary">primary</sc-badge>
+            <sc-badge tone="primary" size="xs">xs tag</sc-badge>
+            <sc-badge tone="neutral" size="md">md</sc-badge>
+          </div>
+        </ds-section>
+
+        <ds-section title="Rating" description="sc-rating, sc-rating-scale and the CII rating color tokens." [surface]="true">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-2">
+              @for (rating of ['A', 'B', 'C', 'D', 'E', '']; track rating) {
+                <sc-rating [value]="rating" />
+              }
+              <sc-rating value="C" size="lg" />
+            </div>
+            <sc-rating-scale cssClass="max-w-56" zone="C" [position]="52" label="Attained CII is in the C range" />
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+              @for (rating of ratings; track rating) {
+                <div class="sc-rise rounded-sc-panel border border-sc-border bg-sc-card p-4 shadow-sc-card">
+                  <div class="sc-label">CII rating {{ rating }}</div>
+                  <div class="sc-title">Vessel {{ rating }}</div>
+                  <div class="sc-value">1,234.5 t</div>
+                  <span class="mt-2 inline-flex size-7 items-center justify-center rounded-full text-sm font-bold ring-1"
+                        [style.background]="'var(--sc-rating-' + rating.toLowerCase() + '-bg)'"
+                        [style.color]="'var(--sc-rating-' + rating.toLowerCase() + '-fg)'"
+                        [style.--tw-ring-color]="'var(--sc-rating-' + rating.toLowerCase() + '-ring)'">{{ rating }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </ds-section>
+
+        <ds-section title="Insight" description="sc-insight: one finding above a table.">
+          <div class="flex flex-wrap items-center gap-2">
+            <sc-insight icon="banknotes">Most expensive: leg 37 (PTSET to ESBCN), 25,394 €</sc-insight>
+            <sc-insight tone="bad" icon="exclamation-triangle" [clickable]="true" [active]="insightActive()" activeLabel="highlighted" (insightClick)="insightActive.set(!insightActive())">1 of 126 legs not validated</sc-insight>
+            <sc-insight tone="good" icon="check-circle">All legs validated</sc-insight>
+          </div>
+        </ds-section>
+
+        <ds-section title="Stat and card" description="KPI tiles, .sc-card and .sc-skeleton." [surface]="true">
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <sc-stat label="GHG at port" value="12.5 t" tp="Total GHG emissions at port" tpPlacement="top"><sc-icon scStatIcon name="map-pin" class="h-5 w-5" /></sc-stat>
+            <sc-stat label="GHG at sea" value="1,234.5 t"><sc-icon scStatIcon name="globe-alt" class="h-5 w-5" /></sc-stat>
+            <sc-stat label="UKAs" value="85.20"><sc-icon scStatIcon name="currency-pound" class="h-5 w-5" /></sc-stat>
+            <sc-stat label="UKA cost" [loading]="true"><sc-icon scStatIcon name="banknotes" class="h-5 w-5" /></sc-stat>
+            <sc-stat label="Penalty" value="12,345 €" valueClass="text-sc-danger-fg" cssClass="cursor-pointer select-none">
+              <sc-icon scStatIcon name="banknotes" class="h-5 w-5" />
+              <span scStatHint>After flexibility: 8,200 €</span>
+              <sc-icon scStatAction name="arrows-right-left" class="h-3.5 w-3.5" />
+            </sc-stat>
+            <div class="sc-card p-4 sm:col-span-2 lg:col-span-4">
+              <div class="sc-title">Card with a table</div>
+              <table class="sc-table mt-2 w-full">
+                <thead><tr><th><span class="sc-th-hint" tp="Based on the scope of voyage" tpPlacement="top">UK factor</span></th><th class="center">Distance</th><th class="num">Emissions</th></tr></thead>
+                <tbody><tr><td>0%</td><td class="center">192 nm</td><td class="num">0 t</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </ds-section>
+
+        <ds-section title="List item" description="Title suffix and status slot." [surface]="true">
+          <div class="max-w-sm space-y-1">
+            <sc-list-item title="ROUEN" titleSuffix="FRURO" subtitle="Dec 3, 2026, 23:05" [selected]="true">
+              <sc-badge scListItemStatus tone="success">In port</sc-badge>
+            </sc-list-item>
+            <sc-list-item title="LA ROCHELLE" titleSuffix="FRLRH" subtitle="Nov 28, 20:55 → Dec 1, 2026, 12:08">
+              <span scListItemStatus class="flex gap-1">
+                <sc-badge tone="warning">+2h</sc-badge>
+                <sc-badge tone="info">2d 15h</sc-badge>
+              </span>
+            </sc-list-item>
+          </div>
+        </ds-section>
+
+        <div class="grid gap-x-6 lg:grid-cols-2">
+          <ds-section title="Empty state" description="Shown when a list or detail has nothing to display.">
+            <sc-empty-state title="No ports found" description="Try a different search." />
+          </ds-section>
+
+          <ds-section title="Loading placeholder" description="Toggle the placeholder inside a panel.">
+            <sc-panel class="h-80" title="Port list" [padded]="false">
+              <span scPanelActions class="flex gap-1">
+                <button type="button" (click)="loading.set(!loading())" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">
+                  Loading: {{ loading() ? 'on' : 'off' }}
+                </button>
+                <button type="button" (click)="reload()" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">Reload 2s</button>
+              </span>
+              @if (loading()) {
+                <sc-loading-placeholder [lines]="6" />
+              } @else {
+                @for (port of ports; track port.code) {
+                  <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" />
+                }
+              }
+            </sc-panel>
+          </ds-section>
         </div>
-      </ng-container>
-    </sc-nav-header>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Panel, list item and empty state (list and detail)</h2>
-  <div class="mb-8 flex h-96 gap-4">
-    <sc-panel class="w-72 shrink-0" title="Ports" [titleBadge]="filteredPorts().length" [padded]="false">
-      <div scPanelToolbar class="space-y-2">
-        <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
-        <sc-search-input [(value)]="search" placeholder="Search port or code" />
-      </div>
-      @for (port of filteredPorts(); track port.code) {
-        <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" [selected]="port.code === selectedCode()" (click)="selectedCode.set(port.code)">
-          @if (port.inPort || port.overdue) {
-            <span class="mt-1 flex flex-wrap gap-1">
-              @if (port.inPort) {
-                <sc-badge tone="success">{{ port.inPort }} in port</sc-badge>
-              }
-              @if (port.overdue) {
-                <sc-badge tone="warning">{{ port.overdue }} overdue</sc-badge>
-              }
-            </span>
-          }
-        </sc-list-item>
-      } @empty {
-        <sc-empty-state title="No ports found" description="Try a different search." />
       }
-    </sc-panel>
 
-    <sc-panel class="min-w-0 flex-1" headerAlign="center" [headerDivider]="true" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
-      <sc-icon scPanelIcon name="map-pin" class="h-8 w-8 text-sc-info-fg"></sc-icon>
-      <sc-search-input scPanelCenter [(value)]="search" placeholder="Search port or code" class="block w-full max-w-xs" />
-      <button scPanelActions type="button" class="cursor-pointer rounded-full bg-sc-muted px-3 py-1 text-xs font-medium hover:bg-sc-muted-hover">Load history</button>
-      @if (selectedPort(); as port) {
-        <p>{{ port.summary }}</p>
-      } @else {
-        <sc-empty-state title="Select a port" description="Pick a port on the left to see its calls." />
+      @case ('navigation') {
+        <ds-section title="Navigation header" description="Logo, title, tabs and an actions slot (full screen and notifications here).">
+          <div class="rounded-lg ring-1 ring-sc-border">
+            <sc-nav-header [items]="navItems" title="SEACODEMO" ariaLabel="Demo sections" cssClass="rounded-lg">
+              <ng-container scNavActions>
+                <button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40" aria-label="Full screen">
+                  <sc-icon name="arrows-pointing-out" class="h-5 w-5" />
+                </button>
+                <div class="relative" data-notifications>
+                  <button
+                    type="button"
+                    class="relative inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-accent/40"
+                    aria-label="Notifications"
+                    [attr.aria-expanded]="notificationsOpen()"
+                    (click)="notificationsOpen.set(!notificationsOpen())"
+                  >
+                    <sc-icon name="bell" class="h-5 w-5" />
+                    @if (unreadCount() > 0) {
+                      <span class="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sc-danger-solid px-1 text-[10px] font-semibold leading-none text-sc-danger-solid-fg ring-2 ring-sc-field">
+                        {{ unreadCount() > 9 ? '9+' : unreadCount() }}
+                      </span>
+                    }
+                  </button>
+                  <div
+                    class="absolute right-0 top-full z-50 mt-2 w-[400px] max-w-[92vw] origin-top overflow-hidden rounded-xl bg-sc-surface font-normal backdrop-blur-xl shadow-xl ring-1 ring-sc-border transition duration-300 ease-out"
+                    [class]="notificationsOpen() ? 'translate-y-0 scale-y-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-y-0 opacity-0'"
+                    [attr.aria-hidden]="!notificationsOpen()"
+                  >
+                    <div class="flex items-center justify-between gap-3 border-b border-sc-border px-4 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-sc-text">Notifications</span>
+                        @if (unreadCount() > 0) {
+                          <sc-badge tone="info">{{ unreadCount() }} new</sc-badge>
+                        }
+                      </div>
+                      @if (unreadCount() > 0) {
+                        <button type="button" class="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-sc-subtle transition-colors hover:bg-sc-muted hover:text-sc-text" (click)="markAllAsRead()">
+                          <sc-icon name="check" class="h-3.5 w-3.5" />
+                          Mark all as read
+                        </button>
+                      }
+                    </div>
+                    <div class="max-h-[26rem] overflow-y-auto">
+                      @for (notification of unreadNotifications(); track notification.id) {
+                        <div class="flex cursor-pointer items-start gap-3 border-b border-sc-border px-4 py-3 transition-colors hover:bg-sc-muted">
+                          <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-sc-border" [class]="notificationToneClasses[notification.tone]">
+                            <sc-icon [name]="notification.icon" class="h-5 w-5" />
+                          </span>
+                          <div class="min-w-0 flex-1">
+                            <p class="line-clamp-2 text-sm font-semibold leading-snug text-sc-text">{{ notification.title }}</p>
+                            <p class="mt-1 flex items-center gap-1.5 text-xs text-sc-subtle">
+                              <span class="font-medium uppercase tracking-wide">{{ notification.category }}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{{ notification.time }}</span>
+                            </p>
+                          </div>
+                          <div class="flex shrink-0 items-center gap-1">
+                            <span class="size-2 rounded-full bg-sc-info-fg"></span>
+                            <button type="button" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-sc-subtle transition-colors hover:bg-sc-muted-hover hover:text-sc-text focus:outline-none" aria-label="Notification actions">
+                              <sc-icon name="ellipsis-horizontal" class="h-5 w-5" />
+                            </button>
+                          </div>
+                        </div>
+                      } @empty {
+                        <div class="flex flex-col items-center justify-center px-4 py-10 text-center">
+                          <span class="mb-3 flex size-12 items-center justify-center rounded-full bg-sc-muted text-sc-subtle">
+                            <sc-icon name="bell-slash" class="h-6 w-6" />
+                          </span>
+                          <p class="text-sm font-medium text-sc-text">No new notifications</p>
+                          <p class="mt-1 text-xs text-sc-subtle">You're all caught up.</p>
+                        </div>
+                      }
+                    </div>
+                    <a class="flex cursor-pointer items-center justify-center gap-1.5 bg-sc-muted px-4 py-2.5 text-xs font-medium text-sc-info-fg transition-colors hover:bg-sc-muted-hover">
+                      View all notifications
+                      <sc-icon name="arrow-right" class="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </ng-container>
+            </sc-nav-header>
+          </div>
+        </ds-section>
+
+        <ds-section title="Page header" description="Label, title, facts, badges and actions." [surface]="true">
+          <sc-page-header label="Vessel" title="MV Seaco Demo" [facts]="vesselFacts">
+            <span scPageHeaderBadges class="flex gap-1"><sc-badge tone="success" size="xs">Active</sc-badge><sc-badge size="xs">&lt;5k GT</sc-badge></span>
+            <ng-container scPageHeaderActions>
+              <sc-button appearance="soft" color="blue">Add document</sc-button>
+            </ng-container>
+          </sc-page-header>
+        </ds-section>
+
+        <ds-section title="Sidebar list and tabs" description="Single selection with a collapsible rail, next to sc-tabs." [surface]="true">
+          <div class="grid gap-4 xl:items-start" [class]="sidebarCollapsed ? 'xl:grid-cols-[3.5rem_1fr]' : 'xl:grid-cols-[16rem_1fr]'">
+            <sc-sidebar-list
+              title="Vessels"
+              toggleLabel="Vessel"
+              [toggleText]="selectedVesselTitle"
+              searchPlaceholder="Search name or IMO"
+              [items]="vesselItems"
+              [selectedId]="selectedVesselId"
+              [collapsible]="true"
+              [(collapsed)]="sidebarCollapsed"
+              (selectedChange)="selectedVesselId = $any($event)"
+            />
+            <div class="rounded-sc-panel border border-sc-border bg-sc-card p-4 shadow-sc-card">
+              <sc-tabs [options]="docTabs" [value]="activeDocTab" (valueChange)="activeDocTab = $event">
+                <sc-button scTabsActions size="sm" appearance="soft" color="blue">Add</sc-button>
+              </sc-tabs>
+              <p class="mt-3 text-sm text-sc-subtle">Selected tab: {{ activeDocTab }}</p>
+            </div>
+          </div>
+        </ds-section>
+
+        <ds-section title="Sidebar list with several selected" description="Multiple selection, footer slot and collapsed rail slot." [surface]="true">
+          <div class="grid gap-4 xl:items-start" [class]="multiCollapsed ? 'xl:grid-cols-[3.5rem_1fr]' : 'xl:grid-cols-[16rem_1fr]'">
+            <sc-sidebar-list
+              title="Vessels"
+              itemsLabel="ships"
+              searchPlaceholder="Search name or IMO"
+              [items]="vesselItems"
+              [multiple]="true"
+              [selectedIds]="multiSelectedIds"
+              (selectedIdsChange)="multiSelectedIds = $event"
+              [collapsible]="true"
+              [(collapsed)]="multiCollapsed"
+            >
+              <sc-year-picker scSidebarListFooter [year]="pickerYear" (yearChange)="pickerYear = $event" />
+              <button scSidebarListRail type="button" class="flex w-10 cursor-pointer flex-col items-center gap-0.5 rounded-sc-control py-1.5 text-sc-subtle hover:bg-sc-muted hover:text-sc-text" (click)="multiCollapsed = false">
+                <sc-icon name="calendar-days" class="h-4 w-4" />
+                <span class="text-[11px] font-semibold tabular-nums">{{ pickerYear }}</span>
+              </button>
+            </sc-sidebar-list>
+            <div class="sc-card p-4 text-sm text-sc-subtle">Selected ids: {{ multiSelectedIds.join(', ') || 'none' }}</div>
+          </div>
+        </ds-section>
       }
-      <div scPanelFooter class="text-xs text-sc-subtle">Times in UTC</div>
-    </sc-panel>
-  </div>
 
-  <div class="mb-8 flex flex-wrap items-start gap-8">
-    <div class="w-full max-w-sm">
-      <h2 class="mb-2 font-semibold">Loading placeholder</h2>
-      <sc-panel class="h-80" title="Port list" [padded]="false">
-        <span scPanelActions class="flex gap-1">
-          <button type="button" (click)="loading.set(!loading())" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">
-            Loading: {{ loading() ? 'on' : 'off' }}
-          </button>
-          <button type="button" (click)="reload()" class="cursor-pointer rounded-full bg-sc-muted px-2 py-0.5 text-[11px] font-medium hover:bg-sc-muted-hover">Reload 2s</button>
-        </span>
-        @if (loading()) {
-          <sc-loading-placeholder [lines]="6" />
-        } @else {
-          @for (port of ports; track port.code) {
-            <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" />
-          }
-        }
-      </sc-panel>
-    </div>
+      @case ('panels') {
+        <ds-section title="Panel, list item and empty state" description="List and detail layout with toolbar, header slots and footer.">
+          <div class="flex h-96 gap-4">
+          <sc-panel class="w-72 shrink-0" title="Ports" [titleBadge]="filteredPorts().length" [padded]="false">
+            <div scPanelToolbar class="space-y-2">
+              <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
+              <sc-search-input [(value)]="search" placeholder="Search port or code" />
+            </div>
+            @for (port of filteredPorts(); track port.code) {
+              <sc-list-item [title]="port.name" [meta]="port.code" [subtitle]="port.summary" [selected]="port.code === selectedCode()" (click)="selectedCode.set(port.code)">
+                @if (port.inPort || port.overdue) {
+                  <span class="mt-1 flex flex-wrap gap-1">
+                    @if (port.inPort) {
+                      <sc-badge tone="success">{{ port.inPort }} in port</sc-badge>
+                    }
+                    @if (port.overdue) {
+                      <sc-badge tone="warning">{{ port.overdue }} overdue</sc-badge>
+                    }
+                  </span>
+                }
+              </sc-list-item>
+            } @empty {
+              <sc-empty-state title="No ports found" description="Try a different search." />
+            }
+          </sc-panel>
 
-    <div class="w-full max-w-sm">
-      <h2 class="mb-2 font-semibold">Segmented and search</h2>
-      <div class="mb-6 space-y-2">
-        <sc-segmented [options]="windowOptions" [(value)]="windowDays" />
-        <sc-search-input [(value)]="search" placeholder="Search port or code" />
-        <div class="text-xs text-sc-subtle">window: {{ windowDays() }} days · search: "{{ search() }}"</div>
-        <sc-search-input [formControl]="searchControl" placeholder="Same input with a FormControl" />
-        <div class="text-xs text-sc-subtle">formControl: "{{ searchControl.value }}"</div>
-      </div>
+          <sc-panel class="min-w-0 flex-1" headerAlign="center" [headerDivider]="true" [title]="selectedPort()?.name ?? 'Details'" [titleSuffix]="selectedPort()?.code ?? ''" [subtitle]="selectedPort()?.summary ?? ''">
+            <sc-icon scPanelIcon name="map-pin" class="h-8 w-8 text-sc-info-fg"></sc-icon>
+            <sc-search-input scPanelCenter [(value)]="search" placeholder="Search port or code" class="block w-full max-w-xs" />
+            <button scPanelActions type="button" class="cursor-pointer rounded-full bg-sc-muted px-3 py-1 text-xs font-medium hover:bg-sc-muted-hover">Load history</button>
+            @if (selectedPort(); as port) {
+              <p>{{ port.summary }}</p>
+            } @else {
+              <sc-empty-state title="Select a port" description="Pick a port on the left to see its calls." />
+            }
+            <div scPanelFooter class="text-xs text-sc-subtle">Times in UTC</div>
+          </sc-panel>
+          </div>
+        </ds-section>
 
-      <h2 class="mb-2 font-semibold">List item with title suffix and status</h2>
-      <div class="space-y-1">
-        <sc-list-item title="ROUEN" titleSuffix="FRURO" subtitle="Dec 3, 2026, 23:05" [selected]="true">
-          <sc-badge scListItemStatus tone="success">In port</sc-badge>
-        </sc-list-item>
-        <sc-list-item title="LA ROCHELLE" titleSuffix="FRLRH" subtitle="Nov 28, 20:55 → Dec 1, 2026, 12:08">
-          <span scListItemStatus class="flex gap-1">
-            <sc-badge tone="warning">+2h</sc-badge>
-            <sc-badge tone="info">2d 15h</sc-badge>
-          </span>
-        </sc-list-item>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Page header <span class="text-xs font-normal text-sc-subtle">(label, title, facts, actions)</span></h2>
-  <div class="mb-8 rounded-xl bg-sc-muted p-4">
-    <sc-page-header label="Vessel" title="MV Seaco Demo" [facts]="vesselFacts">
-      <span scPageHeaderBadges class="flex gap-1"><sc-badge tone="success" size="xs">Active</sc-badge><sc-badge size="xs">&lt;5k GT</sc-badge></span>
-      <ng-container scPageHeaderActions>
-        <sc-button appearance="soft" color="blue">Add document</sc-button>
-      </ng-container>
-    </sc-page-header>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Sidebar list and tabs</h2>
-  <div class="mb-8 grid gap-4 rounded-xl bg-sc-muted p-4 xl:items-start" [class]="sidebarCollapsed ? 'xl:grid-cols-[3.5rem_1fr]' : 'xl:grid-cols-[16rem_1fr]'">
-    <sc-sidebar-list
-      title="Vessels"
-      toggleLabel="Vessel"
-      [toggleText]="selectedVesselTitle"
-      searchPlaceholder="Search name or IMO"
-      [items]="vesselItems"
-      [selectedId]="selectedVesselId"
-      [collapsible]="true"
-      [(collapsed)]="sidebarCollapsed"
-      (selectedChange)="selectedVesselId = $any($event)"
-    />
-    <div class="rounded-sc-panel border border-sc-border bg-sc-card p-4 shadow-sc-card">
-      <sc-tabs [options]="docTabs" [value]="activeDocTab" (valueChange)="activeDocTab = $event">
-        <sc-button scTabsActions size="sm" appearance="soft" color="blue">Add</sc-button>
-      </sc-tabs>
-      <p class="mt-3 text-sm text-sc-subtle">Selected tab: {{ activeDocTab }}</p>
-    </div>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Chip and badge tones</h2>
-  <div class="mb-8 flex flex-wrap items-center gap-2 rounded-xl bg-sc-muted p-4">
-    @for (category of chipCategories; track category) {
-      <sc-chip [selected]="activeChips.has(category)" (chipClick)="toggleChip(category)">{{ category }}</sc-chip>
+        <ds-section title="Dialog header and card" description="Building blocks for dialog content." [surface]="true">
+          <div class="max-w-xl">
+            <sc-dialog-header icon="user-circle" title="Agency TH Schele" subtitle="Agent at Halmstad" />
+            <sc-dialog-card cssClass="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
+              <div class="text-sc-subtle">Contact person</div>
+              <div>Jens lindgren</div>
+              <div class="text-sc-subtle">Phone</div>
+              <div>+46 35 17 22 50</div>
+            </sc-dialog-card>
+          </div>
+        </ds-section>
+      }
     }
-    <sc-chip tone="warning" [selected]="showArchived" (chipClick)="showArchived = !showArchived">Archived</sc-chip>
-    <sc-chip shape="rounded" [selected]="true">Rounded</sc-chip>
-    <span class="mx-2 h-5 w-px bg-sc-border"></span>
-    <sc-badge tone="primary">primary</sc-badge>
-    <sc-badge tone="primary" size="xs">xs tag</sc-badge>
-    <sc-badge tone="neutral" size="md">md</sc-badge>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Typography roles and cards</h2>
-  <div class="mb-8 grid grid-cols-1 gap-3 rounded-xl bg-sc-muted p-4 sm:grid-cols-3">
-    @for (rating of ratings; track rating) {
-      <div class="sc-rise rounded-sc-panel border border-sc-border bg-sc-card p-4 shadow-sc-card">
-        <div class="sc-label">CII rating {{ rating }}</div>
-        <div class="sc-title">Vessel {{ rating }}</div>
-        <div class="sc-value">1,234.5 t</div>
-        <span class="mt-2 inline-flex size-7 items-center justify-center rounded-full text-sm font-bold ring-1"
-              [style.background]="'var(--sc-rating-' + rating.toLowerCase() + '-bg)'"
-              [style.color]="'var(--sc-rating-' + rating.toLowerCase() + '-fg)'"
-              [style.--tw-ring-color]="'var(--sc-rating-' + rating.toLowerCase() + '-ring)'">{{ rating }}</span>
-      </div>
-    }
-  </div>
-
-  <h2 class="mb-2 font-semibold">Rating and track segmented <span class="text-xs font-normal text-sc-subtle">(sc-rating, sc-rating-scale, sc-segmented appearance="track")</span></h2>
-  <div class="mb-6 flex flex-col gap-3">
-    <div class="flex items-center gap-2">
-      @for (rating of ['A', 'B', 'C', 'D', 'E', '']; track rating) {
-        <sc-rating [value]="rating" />
-      }
-      <sc-rating value="C" size="lg" />
-    </div>
-    <sc-rating-scale cssClass="max-w-56" zone="C" [position]="52" label="Attained CII is in the C range" />
-    <sc-segmented appearance="track" cssClass="self-start" [options]="windowOptions" [(value)]="windowDays" />
-    <sc-segmented appearance="track" cssClass="self-start" [options]="statusOptions" [(value)]="statusFilter" />
-  </div>
-
-  <h2 class="mb-2 font-semibold">Insight <span class="text-xs font-normal text-sc-subtle">(sc-insight, one finding above a table)</span></h2>
-  <div class="mb-6 flex flex-wrap items-center gap-2">
-    <sc-insight icon="banknotes">Most expensive: leg 37 (PTSET to ESBCN), 25,394 €</sc-insight>
-    <sc-insight tone="bad" icon="exclamation-triangle" [clickable]="true" [active]="insightActive()" activeLabel="highlighted" (insightClick)="insightActive.set(!insightActive())">1 of 126 legs not validated</sc-insight>
-    <sc-insight tone="good" icon="check-circle">All legs validated</sc-insight>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Stat and card <span class="text-xs font-normal text-sc-subtle">(KPI tiles, .sc-card, .sc-skeleton)</span></h2>
-  <div class="mb-8 grid gap-3 rounded-xl bg-sc-muted p-4 sm:grid-cols-2 lg:grid-cols-4">
-    <sc-stat label="GHG at port" value="12.5 t" tp="Total GHG emissions at port" tpPlacement="top"><sc-icon scStatIcon name="map-pin" class="h-5 w-5" /></sc-stat>
-    <sc-stat label="GHG at sea" value="1,234.5 t"><sc-icon scStatIcon name="globe-alt" class="h-5 w-5" /></sc-stat>
-    <sc-stat label="UKAs" value="85.20"><sc-icon scStatIcon name="currency-pound" class="h-5 w-5" /></sc-stat>
-    <sc-stat label="UKA cost" [loading]="true"><sc-icon scStatIcon name="banknotes" class="h-5 w-5" /></sc-stat>
-    <sc-stat label="Penalty" value="12,345 €" valueClass="text-sc-danger-fg" cssClass="cursor-pointer select-none">
-      <sc-icon scStatIcon name="banknotes" class="h-5 w-5" />
-      <span scStatHint>After flexibility: 8,200 €</span>
-      <sc-icon scStatAction name="arrows-right-left" class="h-3.5 w-3.5" />
-    </sc-stat>
-    <div class="sc-card p-4 sm:col-span-2 lg:col-span-4">
-      <div class="sc-title">Card with a table</div>
-      <table class="sc-table mt-2 w-full">
-        <thead><tr><th><span class="sc-th-hint" tp="Based on the scope of voyage" tpPlacement="top">UK factor</span></th><th class="center">Distance</th><th class="num">Emissions</th></tr></thead>
-        <tbody><tr><td>0%</td><td class="center">192 nm</td><td class="num">0 t</td></tr></tbody>
-      </table>
-    </div>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Year picker</h2>
-  <div class="mb-8 max-w-xs rounded-xl bg-sc-muted p-4">
-    <sc-year-picker [year]="pickerYear" [minYear]="2020" (yearChange)="pickerYear = $event">
-      <sc-flatpicker scYearPickerRange [formControl]="rangeStart" placeholder="From" timezone="utc" borderColorClass="border-sc-border" bgColorClass="bg-sc-field text-sc-text" />
-      <sc-flatpicker scYearPickerRange [formControl]="rangeEnd" placeholder="To" timezone="utc" borderColorClass="border-sc-border" bgColorClass="bg-sc-field text-sc-text" />
-    </sc-year-picker>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Sidebar list with several selected, footer and rail</h2>
-  <div class="mb-8 grid gap-4 rounded-xl bg-sc-muted p-4 xl:items-start" [class]="multiCollapsed ? 'xl:grid-cols-[3.5rem_1fr]' : 'xl:grid-cols-[16rem_1fr]'">
-    <sc-sidebar-list
-      title="Vessels"
-      itemsLabel="ships"
-      searchPlaceholder="Search name or IMO"
-      [items]="vesselItems"
-      [multiple]="true"
-      [selectedIds]="multiSelectedIds"
-      (selectedIdsChange)="multiSelectedIds = $event"
-      [collapsible]="true"
-      [(collapsed)]="multiCollapsed"
-    >
-      <sc-year-picker scSidebarListFooter [year]="pickerYear" (yearChange)="pickerYear = $event" />
-      <button scSidebarListRail type="button" class="flex w-10 cursor-pointer flex-col items-center gap-0.5 rounded-sc-control py-1.5 text-sc-subtle hover:bg-sc-muted hover:text-sc-text" (click)="multiCollapsed = false">
-        <sc-icon name="calendar-days" class="h-4 w-4" />
-        <span class="text-[11px] font-semibold tabular-nums">{{ pickerYear }}</span>
-      </button>
-    </sc-sidebar-list>
-    <div class="sc-card p-4 text-sm text-sc-subtle">Selected ids: {{ multiSelectedIds.join(', ') || 'none' }}</div>
-  </div>
-
-  <h2 class="mb-2 font-semibold">Dialog header and card</h2>
-  <div class="mb-8 max-w-xl rounded-xl bg-sc-muted p-4">
-    <sc-dialog-header icon="user-circle" title="Agency TH Schele" subtitle="Agent at Halmstad" />
-    <sc-dialog-card cssClass="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
-      <div class="text-sc-subtle">Contact person</div>
-      <div>Jens lindgren</div>
-      <div class="text-sc-subtle">Phone</div>
-      <div>+46 35 17 22 50</div>
-    </sc-dialog-card>
   </div>
 </div>

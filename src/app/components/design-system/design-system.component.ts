@@ -1,5 +1,9 @@
-import { Component, computed, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { map } from 'rxjs';
+import { DsSectionComponent } from './ds-section.component';
 import { ScButtonComponent } from '../../../../projects/seacotools/src/lib/sc-button/sc-button.component';
 import { ScDialogHeaderComponent } from '../../../../projects/seacotools/src/lib/sc-dialog-header/sc-dialog-header.component';
 import { ScDialogCardComponent } from '../../../../projects/seacotools/src/lib/sc-dialog-card/sc-dialog-card.component';
@@ -24,6 +28,13 @@ import { ScInsightComponent } from '../../../../projects/seacotools/src/lib/sc-i
 import { ScStatComponent } from '../../../../projects/seacotools/src/lib/sc-stat/sc-stat.component';
 import { ScYearPickerComponent } from '../../../../projects/seacotools/src/lib/sc-year-picker/sc-year-picker.component';
 
+type DesignSystemTab = 'foundations' | 'actions' | 'data' | 'navigation' | 'panels';
+
+interface ColorTokenGroup {
+  name: string;
+  tokens: { name: string; variable: string }[];
+}
+
 interface DemoPort {
   name: string;
   code: string;
@@ -44,11 +55,40 @@ interface DemoNotification {
 
 @Component({
   selector: 'app-design-system',
-  imports: [ReactiveFormsModule, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScInsightComponent, ScRatingComponent, ScRatingScaleComponent, ScYearPickerComponent, ScFlatPickerComponent],
+  imports: [ReactiveFormsModule, DsSectionComponent, ScIconComponent, ScIconButtonComponent, ScButtonComponent, ScDialogHeaderComponent, ScDialogCardComponent, ScPanelComponent, ScBadgeComponent, ScListItemComponent, ScSegmentedComponent, ScSearchInputComponent, ScEmptyStateComponent, ScLoadingPlaceholderComponent, ScNavHeaderComponent, ScPageHeaderComponent, ScSidebarListComponent, ScTabsComponent, ScChipComponent, ScStatComponent, ScInsightComponent, ScRatingComponent, ScRatingScaleComponent, ScYearPickerComponent, ScFlatPickerComponent],
   templateUrl: './design-system.component.html',
   host: { '(document:click)': 'closeNotificationsOnOutsideClick($event)' },
 })
 export class DesignSystemComponent {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+
+  pageTabs: ScTabOption<DesignSystemTab>[] = [
+    { value: 'foundations', label: 'Foundations' },
+    { value: 'actions', label: 'Actions & inputs' },
+    { value: 'data', label: 'Data display' },
+    { value: 'navigation', label: 'Navigation & layout' },
+    { value: 'panels', label: 'Panels & dialogs' },
+  ];
+  private requestedTab = toSignal(this.route.queryParamMap.pipe(map((params) => params.get('tab'))), { initialValue: null });
+  activeTab = computed<DesignSystemTab>(() => this.pageTabs.find((tab) => tab.value === this.requestedTab())?.value ?? 'foundations');
+
+  selectTab(tab: DesignSystemTab): void {
+    this.router.navigate([], { relativeTo: this.route, queryParams: { tab }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+
+  constructor() {
+    afterNextRender(() => {
+      this.refreshColorValues();
+      const observer = new MutationObserver(() => this.refreshColorValues());
+      const themeAttributes = { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] };
+      observer.observe(document.documentElement, themeAttributes);
+      observer.observe(document.body, themeAttributes);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
   vesselFacts: ScPageHeaderFact[] = [
     { label: 'IMO', value: 9123456 },
     { label: 'Type', value: 'Bulk carrier', hideBelow: 'xl' },
@@ -124,26 +164,48 @@ export class DesignSystemComponent {
 
   tones: ScTone[] = ['success', 'warning', 'danger', 'info', 'neutral'];
 
-  colorTokens = [
-    { name: 'surface', variable: '--sc-surface' },
-    { name: 'muted', variable: '--sc-muted' },
-    { name: 'muted-hover', variable: '--sc-muted-hover' },
-    { name: 'border', variable: '--sc-border' },
-    { name: 'accent', variable: '--sc-accent' },
-    { name: 'accent-soft', variable: '--sc-accent-soft' },
-    { name: 'primary', variable: '--sc-primary' },
-    { name: 'primary-hover', variable: '--sc-primary-hover' },
-    { name: 'primary-soft', variable: '--sc-primary-soft' },
-    { name: 'primary-ring', variable: '--sc-primary-ring' },
-    { name: 'selected-bg', variable: '--sc-selected-bg' },
-    { name: 'selected-bar', variable: '--sc-selected-bar' },
-    { name: 'list-selected', variable: '--sc-list-selected-bg' },
-    { name: 'card', variable: '--sc-card' },
-    { name: 'success', variable: '--sc-success-bg' },
-    { name: 'warning', variable: '--sc-warning-bg' },
-    { name: 'danger', variable: '--sc-danger-bg' },
-    { name: 'info', variable: '--sc-info-bg' },
+  colorGroups: ColorTokenGroup[] = [
+    {
+      name: 'Neutral',
+      tokens: [
+        { name: 'surface', variable: '--sc-surface' },
+        { name: 'card', variable: '--sc-card' },
+        { name: 'muted', variable: '--sc-muted' },
+        { name: 'muted-hover', variable: '--sc-muted-hover' },
+        { name: 'border', variable: '--sc-border' },
+      ],
+    },
+    {
+      name: 'Brand',
+      tokens: [
+        { name: 'accent', variable: '--sc-accent' },
+        { name: 'accent-soft', variable: '--sc-accent-soft' },
+        { name: 'primary', variable: '--sc-primary' },
+        { name: 'primary-hover', variable: '--sc-primary-hover' },
+        { name: 'primary-soft', variable: '--sc-primary-soft' },
+        { name: 'primary-ring', variable: '--sc-primary-ring' },
+      ],
+    },
+    {
+      name: 'Selection',
+      tokens: [
+        { name: 'selected-bg', variable: '--sc-selected-bg' },
+        { name: 'selected-bar', variable: '--sc-selected-bar' },
+        { name: 'list-selected', variable: '--sc-list-selected-bg' },
+      ],
+    },
+    {
+      name: 'Status',
+      tokens: [
+        { name: 'success', variable: '--sc-success-bg' },
+        { name: 'warning', variable: '--sc-warning-bg' },
+        { name: 'danger', variable: '--sc-danger-bg' },
+        { name: 'info', variable: '--sc-info-bg' },
+      ],
+    },
   ];
+  colorValues = signal<Record<string, string>>({});
+  copiedVariable = signal('');
 
   windowOptions: ScSegmentOption<number>[] = [
     { value: 7, label: '7 days' },
@@ -161,6 +223,9 @@ export class DesignSystemComponent {
   search = signal('');
   searchControl = new FormControl('');
   windowDays = signal(14);
+  controlsSearch = signal('');
+  controlsWindowDays = signal(14);
+  trackWindowDays = signal(14);
   insightActive = signal(false);
   statusFilter = signal('all');
   statusOptions: ScSegmentOption<string>[] = [
@@ -187,6 +252,39 @@ export class DesignSystemComponent {
     if (!(event.target as HTMLElement).closest('[data-notifications]')) {
       this.notificationsOpen.set(false);
     }
+  }
+
+  copyVariable(variable: string): void {
+    navigator.clipboard.writeText(variable).then(() => {
+      this.copiedVariable.set(variable);
+      setTimeout(() => this.copiedVariable.update((current) => (current === variable ? '' : current)), 1200);
+    });
+  }
+
+  private refreshColorValues(): void {
+    const probe = document.createElement('div');
+    probe.style.display = 'none';
+    document.body.appendChild(probe);
+    const values: Record<string, string> = {};
+    for (const group of this.colorGroups) {
+      for (const token of group.tokens) {
+        probe.style.backgroundColor = `var(${token.variable})`;
+        values[token.variable] = this.toHex(getComputedStyle(probe).backgroundColor);
+      }
+    }
+    probe.remove();
+    this.colorValues.set(values);
+  }
+
+  // Converts rgb()/rgba() to hex; other color syntaxes are shown as returned
+  private toHex(color: string): string {
+    const match = color.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);
+    if (!match) return color;
+    const channels = [match[1], match[2], match[3]].map((channel) => Number(channel).toString(16).padStart(2, '0'));
+    const alphaRaw = match[4];
+    const alpha = alphaRaw === undefined ? 1 : alphaRaw.endsWith('%') ? parseFloat(alphaRaw) / 100 : parseFloat(alphaRaw);
+    if (alpha < 1) channels.push(Math.round(alpha * 255).toString(16).padStart(2, '0'));
+    return `#${channels.join('')}`;
   }
 
   reload(): void {
