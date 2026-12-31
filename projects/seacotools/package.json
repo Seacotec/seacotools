@@ -12,6 +12,11 @@
     "url": "https://github.com/Seacotec/seacotools/issues"
   },
   "homepage": "https://github.com/Seacotec/seacotools#readme",
+  "exports": {
+    "./styles/seacotools.css": {
+      "default": "./styles/seacotools.css"
+    }
+  },
   "peerDependencies": {
     "@angular/animations": ">=21.0.0 <22.0.0",
     "@angular/common": ">=21.0.0 <22.0.0",
