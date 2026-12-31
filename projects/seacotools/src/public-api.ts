@@ -40,3 +40,4 @@ export * from './lib/sc-tabs/sc-tabs.component';
 export * from './lib/sc-chip/sc-chip.component';
 export * from './lib/sc-stat/sc-stat.component';
 export * from './lib/sc-year-picker/sc-year-picker.component';
+export * from './lib/sc-paginator/sc-paginator.component';

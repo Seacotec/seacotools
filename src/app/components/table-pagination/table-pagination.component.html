@@ -1,28 +1,57 @@
-<div class="h-[500px] overflow-auto">
-  <sc-table
-    [columns]="columns"
-    [data]="tableData"
-    [config]="{stickyHeader: true}"
-  ></sc-table>
-</div>
+<div class="min-h-[calc(100vh-4rem)] p-5">
+  <h1 class="mb-1 text-2xl font-semibold">Pagination</h1>
+  <p class="mb-6 max-w-3xl text-sm text-sc-subtle">
+    <code>&lt;sc-paginator&gt;</code> under a native table. It emits <code>changePage</code> with <code>{{ '{' }} skip, take {{ '}' }}</code>
+  </p>
 
-<ng-template #actionCell let-row="row" let-index="index">
-  <div class="flex items-center space-x-2 justify-center">
-    <sc-icon name="check-circle" appearance="solid" class="text-green-700"/>
-  </div>
-</ng-template>
+  <div class="sc-card overflow-hidden">
+    <div class="flex items-center justify-between border-b border-sc-border px-4 py-3">
+      <div class="flex items-center gap-2">
+        <h2 class="font-semibold">Legs</h2>
+        <sc-badge tone="info">{{ legs.length }}</sc-badge>
+      </div>
+      <span class="text-xs text-sc-subtle">Page {{ currentPage() }}</span>
+    </div>
 
-<ng-template #ciiRatingCell let-row>
-  <div class="flex justify-center items-center">
-    <div class="flex justify-center rounded-xl w-10 text-white font-bold"
-         [ngClass]="{
-           'bg-green-700': row.ciiRating === 'A',
-           'bg-green-400': row.ciiRating === 'B',
-           'bg-orange-300': row.ciiRating === 'C',
-           'bg-orange-500': row.ciiRating === 'D',
-           'bg-red-500': row.ciiRating === 'E',
-         }">
-      {{ row.ciiRating }}
+    <div class="sc-table-wrap max-h-[40rem]" style="border: 0; border-radius: 0">
+      <table class="sc-table sc-table--striped">
+        <thead>
+          <tr>
+            <th class="center">No.</th>
+            <th>Start</th>
+            <th>End</th>
+            <th class="center">From</th>
+            <th class="center">To</th>
+            <th class="center">CII</th>
+            <th class="num">Distance</th>
+            <th class="num">Avg. speed</th>
+            <th class="num">Underway</th>
+            <th class="num">Mass CO2</th>
+            <th class="num">EEOI</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (leg of pagedLegs(); track leg.id; let index = $index) {
+            <tr>
+              <td class="center muted">{{ skip() + index + 1 }}</td>
+              <td class="nowrap">{{ leg.legStart | date: 'dd MMM yyyy, HH:mm' : 'UTC' }}</td>
+              <td class="nowrap">{{ leg.legEnd | date: 'dd MMM yyyy, HH:mm' : 'UTC' }}</td>
+              <td class="center strong">{{ leg.portCodeStart || '-' }}</td>
+              <td class="center strong">{{ leg.portCodeEnd }}</td>
+              <td class="center"><sc-rating [value]="leg.ciiRating ?? ''" /></td>
+              <td class="num">{{ leg.distanceSailed }} nm</td>
+              <td class="num">{{ leg.averageSpeed ?? '-' }}</td>
+              <td class="num">{{ leg.timeUnderway }} h</td>
+              <td class="num">{{ leg.massOfCO2Corrected }} t</td>
+              <td class="num">{{ leg.eeoi }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="border-t border-sc-border px-4 py-3">
+      <sc-paginator [total]="legs.length" [limit]="take()" [currentPage]="currentPage()" [pageSizeOptions]="pageSizeOptions" (changePage)="onPageChange($event)" />
     </div>
   </div>
-</ng-template>
+</div>

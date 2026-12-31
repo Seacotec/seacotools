@@ -1,50 +1,28 @@
-import {Component, TemplateRef, ViewChild} from '@angular/core';
-import {TableColumn} from '../../../../projects/seacotools/src/lib/core/types/table-types';
-import {ScTableComponent} from '../../../../projects/seacotools/src/lib/sc-table/sc-table.component';
-import {NgClass} from '@angular/common';
-import {ScIconComponent} from '../../../../projects/seacotools/src/lib/sc-icon/sc-icon.component';
-
+import { Component, computed, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ScBadgeComponent } from '../../../../projects/seacotools/src/lib/sc-badge/sc-badge.component';
+import { ScPageChange, ScPaginatorComponent } from '../../../../projects/seacotools/src/lib/sc-paginator/sc-paginator.component';
+import { ScRatingComponent } from '../../../../projects/seacotools/src/lib/sc-rating/sc-rating.component';
 
 @Component({
   selector: 'app-table-pagination',
   templateUrl: './table-pagination.component.html',
-  imports: [ScTableComponent, ScIconComponent, NgClass]
+  host: { class: 'block min-w-0' },
+  imports: [DatePipe, ScBadgeComponent, ScPaginatorComponent, ScRatingComponent],
 })
 export class TablePaginationComponent {
+  legs = seacoscoreRawData[0].legs;
+  pageSizeOptions = [10, 25, 50];
 
-  @ViewChild('actionCell', {static: true}) actionCell!: TemplateRef<any>;
-  @ViewChild('ciiRatingCell', {static: true}) ciiRatingCell!: TemplateRef<any>;
+  skip = signal(0);
+  take = signal(10);
+  pagedLegs = computed(() => this.legs.slice(this.skip(), this.skip() + this.take()));
+  currentPage = computed(() => Math.floor(this.skip() / this.take()) + 1);
 
-  columns: TableColumn[] = [];
-  tableData = seacoscoreRawData[0].legs
-
-  ngOnInit(): void {
-    this.columns = [
-      {label: 'No.', field: 'no', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Start', field: 'legStart', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'End', field: 'legEnd', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'From', field: 'portCodeStart', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'To', field: 'portCodeEnd', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'CII-rating', field: 'ciiRating', template: this.ciiRatingCell},
-      {label: 'CII-attained', field: 'attainedCii', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Dist.traveled', field: 'distanceSailed', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Avr.speed', field: 'averageSpeed', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Avr.consump.', field: 'avrConsump', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Time underway', field: 'timeUnderway', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Time at berth', field: 'timeAtBerth', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Mass CO2', field: 'massOfCO2Corrected', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'EEOI', field: 'eeoi', headerClass: 'text-center', cellClass: 'text-center'},
-      {label: 'Reefers', field: 'numberOfReefers', headerClass: 'text-center', cellClass: 'text-center'},
-      {
-        label: 'Status',
-        field: 'status',
-        cellClass: 'text-center',
-        headerClass: 'text-center',
-        template: this.actionCell,
-      },
-    ];
+  onPageChange(change: ScPageChange): void {
+    this.skip.set(change.skip);
+    this.take.set(change.take);
   }
-
 }
 
 export let seacoscoreRawData = [
