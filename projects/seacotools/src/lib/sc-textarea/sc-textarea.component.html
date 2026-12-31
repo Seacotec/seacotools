@@ -21,8 +21,8 @@
     focus:border-indigo-500 dark:focus:border-indigo-400 placeholder-gray-500 dark:placeholder-gray-400
     placeholder-opacity-70 disabled:bg-gray-300 disabled:text-gray-600 dark:disabled:bg-gray-500 dark:disabled:text-gray-300"
     [ngClass]="{
-      'border-gray-400 dark:border-gray-600': !errors || control.untouched,
-      'border-red-500 dark:border-red-400':  errors && !control.untouched,
+      'border-gray-400 dark:border-gray-600': !errors || (control.untouched && !showAllErrors),
+      'border-red-500 dark:border-red-400':  errors && (control.touched || showAllErrors),
     }"
   ></textarea>
 

@@ -62,7 +62,7 @@ export class ScFlatPickerSplittedComponent implements AfterViewInit, ControlValu
    * Default: 'local'
    */
   @Input() timezone: 'local' | 'utc' = 'local';
-  @Input() showAllErrors = false;
+  showAllErrors = input(false);
 
   /** Tracks whether the input field has been touched. */
   touched = signal(false);
@@ -100,7 +100,7 @@ export class ScFlatPickerSplittedComponent implements AfterViewInit, ControlValu
     const defaultClasses = 'outline-none text-sm disabled:text-gray-600 disabled:bg-gray-300 dark:placeholder:text-gray-300 ' +
       'dark:disabled:bg-gray-500 dark:text-gray-100 dark:disabled:text-gray-300 w-full px-3 border rounded-lg ' +
       'focus:border-indigo-500 h-9 placeholder-gray-500 placeholder-opacity-70';
-    if (this.errors() && this.touched()) {
+    if (this.errors() && (this.touched() || this.showAllErrors())) {
       return defaultClasses + ' border-red-500 dark:border-red-400 ' + bgColorClass;
     } else {
       return `${defaultClasses} ${borderColorClass} ${bgColorClass}`;
