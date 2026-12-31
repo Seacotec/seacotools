@@ -3,9 +3,9 @@
     @if (total > 0) {
       <span>
         Showing
-        <span class="font-semibold tabular-nums text-sc-text">{{ rangeStart }}–{{ rangeEnd }}</span>
+        <span class="font-semibold tabular-nums text-sc-text">{{ rangeStart | number }}–{{ rangeEnd | number }}</span>
         of
-        <span class="font-semibold tabular-nums text-sc-text">{{ total }}</span>
+        <span class="font-semibold tabular-nums text-sc-text">{{ total | number }}</span>
       </span>
     } @else {
       <span>No results</span>
@@ -15,10 +15,11 @@
       <label class="flex items-center gap-2">
         <span>Rows</span>
         <select
-          class="h-9 cursor-pointer rounded-sc-control border border-sc-border bg-sc-field px-2 text-sm font-medium text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-primary/40"
-          (change)="onSizeChange($any($event.target).value)"
+          #rows
+          class="h-9 cursor-pointer rounded-sc-control border border-gray-400 bg-gray-50 px-2 text-sm font-medium text-sc-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-primary/40 dark:border-gray-600 dark:bg-gray-700"
+          (change)="onSizeChange(rows.value)"
         >
-          @for (option of pageSizeOptions; track option) {
+          @for (option of sizeOptions; track option) {
             <option [value]="option" [selected]="option === size">{{ option }}</option>
           }
         </select>
@@ -27,7 +28,7 @@
   </div>
 
   @if (totalPages > 1) {
-    <nav class="flex items-center gap-1" [attr.aria-label]="ariaLabel">
+    <nav class="ml-auto flex max-w-full flex-wrap items-center gap-1" [attr.aria-label]="ariaLabel">
       <button type="button" [class]="navButtonClasses" aria-label="First page" [disabled]="page === 1" (click)="goTo(1)">
         <sc-icon name="chevron-double-left" class="h-4 w-4" />
       </button>
@@ -35,10 +36,10 @@
         <sc-icon name="chevron-left" class="h-4 w-4" />
       </button>
 
-      <!-- Narrow screens: the current position instead of numbers -->
-      <span class="px-3 text-sm font-medium tabular-nums text-sc-text sm:hidden">{{ page }} / {{ totalPages }}</span>
+      <!-- Narrow paginator: the current position instead of numbers -->
+      <span class="px-3 text-sm font-medium tabular-nums text-sc-text @md:hidden">{{ page }} / {{ totalPages }}</span>
 
-      <div class="hidden items-center gap-1 sm:flex">
+      <div class="hidden flex-wrap items-center gap-1 @md:flex">
         @for (item of items; track item) {
           @if (item === 'start-ellipsis' || item === 'end-ellipsis') {
             <span class="inline-flex h-9 min-w-6 items-center justify-center font-semibold text-sc-subtle" aria-hidden="true">…</span>
@@ -48,7 +49,7 @@
               [class]="pageButtonClasses + ' ' + (item === page ? pageActiveClasses : pageIdleClasses)"
               [attr.aria-current]="item === page ? 'page' : null"
               [attr.aria-label]="'Page ' + item"
-              (click)="goTo(+item)"
+              (click)="goTo(item)"
             >
               {{ item }}
             </button>
