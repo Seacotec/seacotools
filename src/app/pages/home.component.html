@@ -1,0 +1,226 @@
+<div class="mx-auto max-w-[84rem] px-4 pb-16 sm:px-8">
+  <header class="grid items-end gap-6 py-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+    <div>
+      <h1 class="max-w-[22ch] text-4xl font-bold leading-tight tracking-tight text-sc-text">
+        Every SEACOTOOLS component, with code you can copy
+      </h1>
+      <p class="mt-3 max-w-[62ch] text-base leading-relaxed text-sc-subtle">
+        Open a component to try its inputs, see it in typical situations and take over the code. The examples
+        run on the library itself.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a
+        routerLink="/getting-started"
+        class="rounded-lg bg-sc-accent px-4 py-2.5 text-sm font-medium text-sc-accent-fg transition-colors hover:bg-sc-accent-hover"
+        >Set up the library</a
+      >
+      <a
+        routerLink="/screens/vessels"
+        class="rounded-lg border border-sc-border px-4 py-2.5 text-sm font-medium text-sc-text transition-colors hover:bg-sc-muted"
+        >See a full screen</a
+      >
+    </div>
+  </header>
+
+  @for (group of groups; track group.id) {
+    <section class="mt-10">
+      <h2 class="flex items-center gap-2.5 text-xl font-semibold text-sc-text">
+        <app-flag [group]="group.id" /> {{ group.title }}
+      </h2>
+      <p class="mt-1 text-sm text-sc-subtle">{{ group.intro }}</p>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        @for (entry of group.entries; track entry.path) {
+          <li
+            class="relative flex flex-col overflow-hidden rounded-xl border border-sc-border bg-sc-card transition-colors focus-within:border-sc-primary hover:border-sc-primary"
+          >
+            @if (group.id !== 'start' && group.id !== 'screens' && group.id !== 'services') {
+              <!-- A picture of the component: the card itself is the link. -->
+              <div
+                class="chart-paper flex h-36 items-center justify-center overflow-hidden px-5 text-sc-text"
+                inert
+              >
+                @switch (entry.slug) {
+                  @case ('button') {
+                    <div class="flex gap-2">
+                      <sc-button size="sm">Save</sc-button
+                      ><sc-button size="sm" appearance="outline">Cancel</sc-button
+                      ><sc-button size="sm" appearance="soft" color="red">Delete</sc-button>
+                    </div>
+                  }
+                  @case ('icon-button') {
+                    <div class="flex gap-3">
+                      <sc-icon-button icon="pencil-square" label="Edit" size="md" /><sc-icon-button
+                        icon="envelope"
+                        label="Send"
+                        size="md"
+                      /><sc-icon-button icon="trash" label="Delete" size="md" />
+                    </div>
+                  }
+                  @case ('chip') {
+                    <div class="flex gap-2">
+                      <sc-chip [selected]="true">Technical</sc-chip><sc-chip>Safety</sc-chip
+                      ><sc-chip>Crew</sc-chip>
+                    </div>
+                  }
+                  @case ('dropdown') {
+                    <sc-dropdown placeholder="Export as" />
+                  }
+                  @case ('segmented') {
+                    <sc-segmented appearance="track" [options]="days" [value]="7" />
+                  }
+                  @case ('tabs') {
+                    <sc-tabs class="w-full" [options]="tabs" [value]="1" />
+                  }
+                  @case ('input') {
+                    <sc-input
+                      class="w-56"
+                      label="Vessel name"
+                      placeholder="MV Baltic Star"
+                      [required]="true"
+                    />
+                  }
+                  @case ('textarea') {
+                    <sc-textarea class="w-56" label="Remarks" placeholder="Berth 4, port side" [rows]="2" />
+                  }
+                  @case ('select') {
+                    <sc-select class="w-56" label="Vessel type" [options]="['Tanker']" />
+                  }
+                  @case ('searchable-select') {
+                    <sc-searchable-select class="w-56" label="Port" placeholder="Type a port name" />
+                  }
+                  @case ('multi-select') {
+                    <sc-multi-select class="w-56" label="Cargo" />
+                  }
+                  @case ('checkbox') {
+                    <div class="flex flex-col gap-2">
+                      <sc-checkbox label="Notify the agent" /><sc-checkbox label="Send a copy" />
+                    </div>
+                  }
+                  @case ('date-picker') {
+                    <sc-flatpicker class="w-56" label="ETA" placeholder="2026-03-14" />
+                  }
+                  @case ('time-picker') {
+                    <sc-time-picker class="w-56" label="Pilot on board" />
+                  }
+                  @case ('year-picker') {
+                    <sc-year-picker class="w-56" [year]="2026" [maxYear]="2026" />
+                  }
+                  @case ('search-input') {
+                    <sc-search-input class="w-56" placeholder="Search port or code" />
+                  }
+                  @case ('table') {
+                    <div class="sc-table-wrap w-full">
+                      <table class="sc-table sc-table--compact">
+                        <thead>
+                          <tr>
+                            <th class="sortable" aria-sort="ascending">Vessel</th>
+                            <th class="num">GT</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="is-selected">
+                            <td class="strong">Baltic Star</td>
+                            <td class="num">4,980</td>
+                          </tr>
+                          <tr>
+                            <td class="strong">Nordic Wave</td>
+                            <td class="num">12,400</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  }
+                  @case ('paginator') {
+                    <div class="scale-90"><sc-paginator [total]="48" [limit]="12" [currentPage]="2" /></div>
+                  }
+                  @case ('badge') {
+                    <div class="flex gap-2">
+                      <sc-badge tone="success">In port</sc-badge><sc-badge tone="warning">Expiring</sc-badge
+                      ><sc-badge tone="danger" [dot]="true">Expired</sc-badge>
+                    </div>
+                  }
+                  @case ('stat') {
+                    <sc-stat class="w-56" label="Fuel used" value="1,234.5 t"
+                      ><sc-icon scStatIcon name="fire" class="h-5 w-5"
+                    /></sc-stat>
+                  }
+                  @case ('rating') {
+                    <div class="flex gap-2">
+                      <sc-rating value="A" size="lg" /><sc-rating value="C" size="lg" /><sc-rating
+                        value="E"
+                        size="lg"
+                      />
+                    </div>
+                  }
+                  @case ('rating-scale') {
+                    <sc-rating-scale class="block w-56" zone="B" [position]="31" />
+                  }
+                  @case ('insight') {
+                    <sc-insight tone="good">Fuel use fell by 6%</sc-insight>
+                  }
+                  @case ('list-item') {
+                    <div class="w-60">
+                      <sc-list-item
+                        title="Rotterdam"
+                        titleSuffix="NLRTM"
+                        subtitle="3 calls planned"
+                        [selected]="true"
+                      /><sc-list-item title="Izmir" titleSuffix="TRIZM" subtitle="1 call planned" />
+                    </div>
+                  }
+                  @case ('empty-state') {
+                    <sc-empty-state title="No voyages yet" description="Plan the first voyage." />
+                  }
+                  @case ('loading-placeholder') {
+                    <sc-loading-placeholder class="w-56" [lines]="3" />
+                  }
+                  @case ('panel') {
+                    <sc-panel class="w-60" title="Ports" [titleBadge]="8" subtitle="Next 14 days"
+                      >Rotterdam, Hamburg</sc-panel
+                    >
+                  }
+                  @case ('page-header') {
+                    <sc-page-header class="w-full" label="Vessel" title="MV Baltic Star" [facts]="facts" />
+                  }
+                  @case ('dialog-header') {
+                    <sc-dialog-header
+                      class="w-60"
+                      icon="user-circle"
+                      title="Agent"
+                      subtitle="Port of Halmstad"
+                    />
+                  }
+                  @case ('dialog-card') {
+                    <sc-dialog-card class="w-56" cssClass="text-sm"
+                      >Jens Lindgren<br />+46 35 17 22 50</sc-dialog-card
+                    >
+                  }
+                  @default {
+                    <sc-icon [name]="entry.icon" class="h-12 w-12 text-sc-subtle" />
+                  }
+                }
+              </div>
+            }
+            <div class="flex flex-1 gap-3 p-4">
+              @if (group.id === 'start' || group.id === 'screens' || group.id === 'services') {
+                <sc-icon [name]="entry.icon" class="h-6 w-6 text-sc-primary" />
+              }
+              <div class="min-w-0">
+                <h3 class="font-semibold text-sc-text">
+                  <a [routerLink]="entry.path" class="outline-none after:absolute after:inset-0">{{
+                    entry.title
+                  }}</a>
+                  @if (entry.deprecated) {
+                    <sc-badge class="ml-1" tone="warning" size="xs">Deprecated</sc-badge>
+                  }
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-sc-subtle">{{ entry.summary }}</p>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

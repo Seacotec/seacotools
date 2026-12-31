@@ -174,7 +174,7 @@ Tables are plain CSS from `seacotools.css`, applied to a native `<table>`; no co
 </div>
 ```
 
-Modifiers on the table: `--compact`, `--striped`, `--clickable`. Row states: `is-selected`, `has-error`. Cell helpers: `center`, `num`, `nowrap`, `muted`, `actions`, `link`, and `row-actions` for icons that appear on row hover. Use `<sc-badge>` for status cells. See the "Table Styles" page in the demo app.
+Modifiers on the table: `--compact`, `--striped`, `--clickable`. Row states: `is-selected`, `has-error`. Cell helpers: `center`, `num`, `nowrap`, `muted`, `actions`, `link`, and `row-actions` for icons that appear on row hover. Use `<sc-badge>` for status cells. See the "Table" page in the demo app.
 
 ---
 ## Custom Table (deprecated)

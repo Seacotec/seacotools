@@ -1,23 +1,47 @@
-import {Routes} from '@angular/router';
-import {ButtonsComponent} from './components/buttons/buttons.component';
-import {InputsComponent} from './components/inputs/inputs.component';
-import {TablesComponent} from './components/tables/tables.component';
-import {OverviewComponent} from './components/overview/overview.component';
-import {TablePaginationComponent} from './components/table-pagination/table-pagination.component';
-import {ValidationComponent} from './components/validation/validation.component';
-import {DesignSystemComponent} from './components/design-system/design-system.component';
-import {TableStylesComponent} from './components/table-styles/table-styles.component';
+import { ResolveFn, Routes } from '@angular/router';
+import { CATALOG } from './docs/catalog';
 
+const pageTitle: ResolveFn<string> = (route) => {
+  const entry = CATALOG.find((item) => item.path === `/${route.url.join('/')}`);
+  return entry ? `${entry.title} | SEACOTOOLS` : 'SEACOTOOLS';
+};
 
 export const routes: Routes = [
-  {path: 'buttons', component: ButtonsComponent},
-  {path: 'inputs', component: InputsComponent},
-  {path: 'validations', component: ValidationComponent},
-  {path: 'tables', component: TablesComponent},
-  {path: 'overview', component: OverviewComponent},
-  {path: 'pagination', component: TablePaginationComponent},
-  {path: 'design-system', component: DesignSystemComponent},
-  {path: 'table-styles', component: TableStylesComponent},
-  {path: '', redirectTo: 'overview', pathMatch: 'prefix'},
-  // {path: '**', component: PageNotFoundComponent},
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'SEACOTOOLS',
+    loadComponent: () => import('./pages/home.component').then((m) => m.HomeComponent),
+  },
+  {
+    path: 'getting-started',
+    title: 'Getting started | SEACOTOOLS',
+    loadComponent: () => import('./pages/getting-started.component').then((m) => m.GettingStartedComponent),
+  },
+  {
+    path: 'colours',
+    title: 'Colours and dark mode | SEACOTOOLS',
+    loadComponent: () => import('./pages/colours.component').then((m) => m.ColoursComponent),
+  },
+  {
+    path: 'icons',
+    title: 'Icons | SEACOTOOLS',
+    loadComponent: () => import('./pages/icons.component').then((m) => m.IconsComponent),
+  },
+  {
+    path: 'screens/:slug',
+    title: pageTitle,
+    loadComponent: () => import('./pages/screen.component').then((m) => m.ScreenComponent),
+  },
+  {
+    path: 'components/:slug',
+    title: pageTitle,
+    loadComponent: () => import('./docs/doc-page.component').then((m) => m.DocPageComponent),
+  },
+  {
+    path: 'guides/:slug',
+    title: pageTitle,
+    loadComponent: () => import('./docs/doc-page.component').then((m) => m.DocPageComponent),
+  },
+  { path: '**', redirectTo: '' },
 ];

@@ -24,6 +24,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*.ts",
+                "input": "src/app/examples",
+                "output": "example-source"
               }
             ],
             "styles": [

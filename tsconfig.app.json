@@ -4,7 +4,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
-    "types": []
+    "types": [],
+    "paths": {
+      "seacotools": [
+        "./projects/seacotools/src/public-api.ts"
+      ]
+    }
   },
   "files": [
     "src/main.ts"

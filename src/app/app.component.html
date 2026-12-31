@@ -1,20 +1,73 @@
-<div>
-  <app-header></app-header>
-</div>
+<a
+  href="#content"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-sc-card focus:px-4 focus:py-2 focus:text-sc-text"
+  (click)="$event.preventDefault(); content.focus()"
+  >Skip to content</a
+>
 
-<div class="flex min-h-screen">
-  <div class="bg-blue-50 dark:bg-gray-800">
-    <div class="sticky top-0">
-      <app-side-bar></app-side-bar>
-    </div>
+@if (menuOpen()) {
+  <button
+    type="button"
+    class="fixed inset-0 z-30 bg-black/50 lg:hidden"
+    aria-label="Close navigation"
+    (click)="menuOpen.set(false)"
+  ></button>
+}
+
+<!-- The sidebar is navy in both modes, so it always uses the dark tokens. -->
+<aside
+  class="dark fixed inset-y-0 left-0 z-40 flex w-68 flex-col bg-[#0b1a2b] text-[#d5e0ea] transition-[translate,visibility] duration-200 motion-reduce:transition-none lg:visible lg:translate-x-0"
+  [class]="menuOpen() ? 'visible translate-x-0' : 'invisible -translate-x-full'"
+>
+  <a routerLink="/" class="block px-5 pb-4 pt-5 text-xl font-bold tracking-[0.04em] text-white">SEACOTOOLS</a>
+  <div class="px-4 pb-3">
+    <sc-search-input #search placeholder="Find a component ( / )" [(value)]="term" />
   </div>
+  <nav class="min-h-0 flex-1 overflow-y-auto px-3 pb-8" aria-label="Components and guides">
+    @for (group of navigation(); track group.id) {
+      <h2 class="mb-1.5 mt-5 flex items-center gap-2 px-2 text-xs font-semibold text-[#9fb3c6] first:mt-2">
+        <app-flag [group]="group.id" /> {{ group.title }}
+      </h2>
+      <ul>
+        @for (entry of group.entries; track entry.path) {
+          <li>
+            <a
+              [routerLink]="entry.path"
+              routerLinkActive="bg-[#1c3550] font-medium text-white"
+              ariaCurrentWhenActive="page"
+              class="block rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-[#13263c] hover:text-white focus-visible:outline-2 focus-visible:outline-[#7cc4ff]"
+              [class.line-through]="entry.deprecated"
+              >{{ entry.title }}</a
+            >
+          </li>
+        }
+      </ul>
+    } @empty {
+      <p class="px-2 py-4 text-sm text-[#9fb3c6]">Nothing matches "{{ term() }}".</p>
+    }
+  </nav>
+</aside>
 
-  <div class=" min-w-0 flex-1 dark:bg-gray-900 dark:text-white bg-white">
-    <router-outlet></router-outlet>
-  </div>
+<div class="flex min-h-screen flex-col lg:pl-68">
+  <header
+    class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-sc-border bg-sc-card/95 px-4 backdrop-blur sm:px-8"
+  >
+    <button
+      type="button"
+      class="top-button lg:invisible"
+      aria-label="Open navigation"
+      (click)="menuOpen.set(true)"
+    >
+      <sc-icon name="bars-3" class="h-5 w-5" />
+    </button>
+    <button type="button" class="top-button" (click)="theme.toggle()">
+      <sc-icon [name]="theme.dark() ? 'sun' : 'moon'" class="h-5 w-5" />
+      {{ theme.dark() ? 'Light mode' : 'Dark mode' }}
+    </button>
+  </header>
+  <main #content id="content" tabindex="-1" class="flex-1 outline-none">
+    <router-outlet />
+  </main>
 </div>
 
-<div>
-<!--  <app-footer></app-footer>-->
-</div>
-<!--<ngx-spinner type="ball-scale-multiple"></ngx-spinner>-->
+<ngx-spinner type="ball-scale-multiple" />
