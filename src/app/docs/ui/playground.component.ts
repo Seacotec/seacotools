@@ -35,8 +35,14 @@ import { CodeBlockComponent } from './code-block.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="rounded-xl border border-sc-border">
-      <div class="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <div class="chart-paper flex min-h-56 flex-col rounded-t-xl lg:rounded-tr-none">
+      <div
+        class="grid grid-cols-[minmax(0,1fr)]"
+        [class]="playground().wide ? '' : 'lg:grid-cols-[minmax(0,1fr)_19rem]'"
+      >
+        <div
+          class="chart-paper flex flex-col rounded-t-xl"
+          [class]="playground().wide ? 'min-h-40' : 'min-h-56 lg:rounded-tr-none'"
+        >
           <div class="flex flex-1 items-center justify-center p-6 text-sc-text">
             <div class="min-w-0" [class]="playground().frame ?? ''"><ng-container #host /></div>
           </div>
@@ -50,7 +56,12 @@ import { CodeBlockComponent } from './code-block.component';
           }
         </div>
         <div
-          class="flex flex-col gap-3 border-t border-sc-border bg-sc-card p-4 lg:rounded-tr-xl lg:border-l lg:border-t-0"
+          class="border-t border-sc-border bg-sc-card p-4"
+          [class]="
+            playground().wide
+              ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4'
+              : 'flex flex-col gap-3 lg:rounded-tr-xl lg:border-l lg:border-t-0'
+          "
         >
           @if (playground().content !== undefined) {
             <sc-input label="Content" [ngModel]="content()" (ngModelChange)="content.set($event ?? '')" />

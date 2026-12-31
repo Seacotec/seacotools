@@ -56,6 +56,8 @@ export interface Playground {
   remount?: boolean;
   /** Tailwind classes of the element around the component. */
   frame?: string;
+  /** Puts the controls below the component instead of next to it, for components that need the full width. */
+  wide?: boolean;
 }
 
 export interface ComponentDoc {

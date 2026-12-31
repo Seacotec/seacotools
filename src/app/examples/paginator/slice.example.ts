@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { ScPageChange, ScPaginatorComponent } from 'seacotools';
+import { ScPaginatorComponent } from 'seacotools';
 
 @Component({
   selector: 'example-paginator-slice',
@@ -12,10 +12,9 @@ import { ScPageChange, ScPaginatorComponent } from 'seacotools';
     </ul>
     <sc-paginator
       [total]="voyages.length"
-      [limit]="limit()"
-      [currentPage]="page()"
+      [(currentPage)]="page"
+      [(limit)]="limit"
       [pageSizeOptions]="[6, 12]"
-      (changePage)="go($event)"
     />
   `,
 })
@@ -26,9 +25,4 @@ export class PaginatorSliceExample {
   protected readonly visible = computed(() =>
     this.voyages.slice((this.page() - 1) * this.limit(), this.page() * this.limit()),
   );
-
-  protected go({ take, skip }: ScPageChange): void {
-    this.limit.set(take);
-    this.page.set(skip / take + 1);
-  }
 }

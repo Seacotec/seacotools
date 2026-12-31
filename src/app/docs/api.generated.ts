@@ -1734,8 +1734,8 @@ export const API: Record<string, ComponentApi> = {
       },
       {
         "name": "limit",
-        "type": "number",
-        "defaultValue": "10",
+        "type": "unknown",
+        "defaultValue": "DEFAULT_LIMIT",
         "required": false,
         "description": "rows per page"
       },
@@ -1772,12 +1772,17 @@ export const API: Record<string, ComponentApi> = {
       {
         "name": "changePage",
         "type": "ScPageChange",
-        "description": "same shape as the app-paginator output"
+        "description": "skip and take for a request, also emitted when the rows per page change"
+      },
+      {
+        "name": "currentPageChange",
+        "type": "number",
+        "description": "two-way: [(currentPage)]"
       },
       {
         "name": "limitChange",
         "type": "number",
-        "description": ""
+        "description": "two-way: [(limit)]"
       }
     ],
     "slots": []
