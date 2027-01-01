@@ -71,11 +71,12 @@ export class GettingStartedComponent {
       title: 'Add the styles',
       text: 'In src/styles.css. The @source line lets Tailwind find the classes used inside the library. Without it the components have no styling.',
       code: `@import "tailwindcss";
-@import "seacotools/styles/seacotools.css";
 @import "ngx-toastr/toastr";
 @import "@ng-select/ng-select/themes/default.theme.css";
 @import "flatpickr/dist/flatpickr.min.css";
 @import "tippy.js/dist/tippy.css";
+/* after the ng-select theme, which it restyles */
+@import "seacotools/styles/seacotools.css";
 
 @source "../node_modules/seacotools/**/*.{mjs,js}";
 @custom-variant dark (&:where(.dark, .dark *));`,

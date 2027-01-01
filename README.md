@@ -21,14 +21,25 @@ Add the SeacoTools CSS to your main `styles.css`:
 
 ```css
 @import "tailwindcss";
+
+/* Your other imports */
+@import "ngx-toastr/toastr";
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+/* After the ng-select theme: SeacoTools restyles the selects, and the later import wins. */
+@import "seacotools/styles/seacotools.css";
+
+/* Lets Tailwind find the classes used inside the components. */
+@source "../node_modules/seacotools";
+
+/* Dark mode: add or remove the class `dark` on <html> or <body>. */
+@custom-variant dark (&:where(.dark, .dark *));
 ```
 
-Then add the library styles to the `styles` array in `angular.json`:
-
-```json
-"node_modules/seacotools/styles/seacotools.css"
-```
-
+> **Not in `angular.json`:** import `seacotools.css` in your `styles.css`, as shown above, and remove it from the
+> `styles` array of `angular.json` if it is there. Tailwind only knows the `sc-*` colors when the file is imported
+> in `styles.css`. Without them the blue `<sc-button>` has no color (since 21.1.14-beta).
+> The short import path needs 21.3.0 or later.
 
 ## Components & Services
 
@@ -107,9 +118,7 @@ Since **SeacoTools** uses TailwindCSS as a peer dependency, you need to ensure t
 
 ### Step 3: Update Your `styles.css` file
 
-Make sure you specify the paths for the library in your `styles.css`:
-
-- `@source "../node_modules/seacotools";`
+Make sure your `styles.css` has the imports, `@source` and `@custom-variant dark` shown in [Import CSS Styles](#import-css-styles) above.
 
 ### Step 4: Use the Components in Templates
 

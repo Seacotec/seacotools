@@ -21,11 +21,13 @@ Add the SeacoTools CSS to your main `styles.css`:
 
 ```css
 @import "tailwindcss";
-@import "seacotools/styles/seacotools.css";
 
 /* Your other imports */
 @import "ngx-toastr/toastr";
 @import "@ng-select/ng-select/themes/default.theme.css";
+
+/* After the ng-select theme: SeacoTools restyles the selects, and the later import wins. */
+@import "seacotools/styles/seacotools.css";
 
 /* REQUIRED: let Tailwind scan the compiled library so the utility classes
    used inside SeacoTools components (button colors, borders, dark variants…)
@@ -36,6 +38,11 @@ Add the SeacoTools CSS to your main `styles.css`:
    Toggle dark mode by adding/removing `dark` on <html> or <body>. */
 @custom-variant dark (&:where(.dark, .dark *));
 ```
+
+> **Not in `angular.json`:** import `seacotools.css` in your `styles.css`, as shown above, and remove it from the
+> `styles` array of `angular.json` if it is there. Tailwind only knows the `sc-*` colors when the file is imported
+> in `styles.css`. Without them the blue `<sc-button>` has no color (since 21.1.14-beta).
+> The short import path needs 21.3.0 or later.
 
 > **Why `@source`?** SeacoTools' component classes (e.g. `bg-blue-700`,
 > `dark:border-gray-600`) live inside the compiled JavaScript, not your own
@@ -55,7 +62,7 @@ The library includes the following reusable components and services:
 - **`<sc-dropdown>`**: A simplified wrapper dropdown component for easily selecting values from a list of options.
 - **`<sc-checkbox>`**: A basic usage of a checkbox element.
 - **`<sc-flatpicker>`**: Date picker element.
-- **`<sc-table>`**: Reusable table element.
+- **`<sc-table>`** (deprecated): Reusable table element. Use the `.sc-table` CSS classes on a native `<table>` instead (see [Table styles](#table-styles)).
 
 ### **Services**
 
@@ -174,9 +181,40 @@ The `<sc-icon>` component allows you to extend the default library by adding cus
 
 ---
 
-## Custom Table
+## Table styles
 
-The `<sc-table>` component is a highly customizable reusable table component that supports features like sorting, pagination, and styling.
+Tables are plain CSS from `seacotools.css`, applied to a native `<table>`. There is no component to import. The colors come from the `sc-*` tokens, so light and dark mode work without extra classes.
+
+```html
+<div class="sc-table-wrap">
+  <table class="sc-table sc-table--striped">
+    <thead>
+      <tr><th>Name</th><th class="num">Tonnage</th></tr>
+    </thead>
+    <tbody>
+      <tr [class.is-selected]="selected"><td class="strong">AILA</td><td class="num">9131</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+- **Table modifiers**: `sc-table--compact`, `sc-table--striped`, `sc-table--clickable`, `sc-table--sentence` (header in normal case instead of uppercase).
+- **Row states**: `is-selected`, `is-alt`, `has-error`, `is-drop-target`.
+- **Cell helpers**: `center`, `num`, `nowrap`, `muted`, `strong`, `actions`, `link`, and `row-actions` for icons that are dimmed until the row is hovered.
+
+To replace `<sc-table>`:
+
+- **Sorting**: add the class `sortable` and `aria-sort="ascending"` or `"descending"` to the header cell. Your component sorts the rows.
+- **Pagination**: put `<sc-paginator>` below the table.
+- **Custom templates**: write the content directly in the `<td>`.
+
+---
+
+## Custom Table (deprecated)
+
+> The `<sc-table>` component is deprecated. Do not use it in new code; use the [table styles](#table-styles) instead.
+
+The component supports sorting, pagination, and styling.
 **Inputs**: | **Input** | **Type** | **Required** | **Default** | **Description** | |---------------|---------------------|--------------|-------------------------|---------------------------------------------------------------------------------| | `columns` | | Yes | `[]` | Defines the columns of the table with properties like `label`, `field`, `sortable`, etc. | | `data` | | Yes | `[]` | The data array to populate the table rows. Each item in the array represents a row. | | `pageSize` | `number` | No | `10` | Number of rows per page. Set to `0` to disable pagination and show all rows. | | `config` | `TableConfig` | No | `{}` | Provides additional configuration for table styling like `headerClass`, `rowClass`, etc. | `TableColumn[]``any[]`
 **Outputs**: Currently, no event emitters are implemented.
 **Features**:

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Deprecated
+
+- **`sc-table` is deprecated.** It still works. For new tables use a native `<table class="sc-table">` inside `<div class="sc-table-wrap">`, and `sc-paginator` for the pages. "Table styles" in the README shows how to replace it. The component has been marked as deprecated in the code since the 21.1 beta versions, but the README and this changelog did not say so.
+
 ## 21.3.1
 
 ### Check after you upgrade
@@ -23,6 +29,14 @@
   ```
 
   With `addTag`, a new value has to be confirmed with Enter or a click. Text that is only typed is dropped.
+
+- **Import `seacotools.css` in your `styles.css`, not in `angular.json`.** Since 21.1.14-beta `sc-button` uses the `sc-*` colors, and Tailwind only knows them when the file is imported in `styles.css`. Otherwise the blue button has no color. Remove the file from the `styles` array of `angular.json` and add this after the ng-select theme:
+
+  ```css
+  @import "seacotools/styles/seacotools.css";
+  ```
+
+  If your app changed the button color through `--color-blue-700` and `--color-blue-800`, set `--sc-accent` and `--sc-accent-hover` instead. Outline buttons still use `--color-blue-700`.
 
 - **`flatpickr`, `@angular/forms` and `@angular/platform-browser` are now listed as peer dependencies.** npm 7 and later installs them for you.
 
