@@ -4,7 +4,6 @@ import {CommonModule} from '@angular/common';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {TippyDirective} from '@ngneat/helipopper';
 import {ScIconComponent} from '../sc-icon/sc-icon.component';
-import {createId} from '@paralleldrive/cuid2';
 import {ScErrorMessageService} from '../sc-services/sc-error-message.service';
 
 @Component({

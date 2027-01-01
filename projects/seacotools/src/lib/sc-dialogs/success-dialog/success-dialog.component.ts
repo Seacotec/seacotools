@@ -3,7 +3,6 @@ import {DialogRef} from '@ngneat/dialog';
 import {Data} from '@angular/router';
 import {ScButtonComponent} from '../../sc-button/sc-button.component';
 import {ScIconComponent} from '../../sc-icon/sc-icon.component';
-import {createId} from '@paralleldrive/cuid2';
 
 @Component({
   selector: 'sc-success-dialog',

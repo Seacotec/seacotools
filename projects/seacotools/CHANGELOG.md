@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Check after you upgrade
+
+- **`lodash`, `@paralleldrive/cuid2` and `@angular/animations` are no longer peer dependencies.** If your app uses one of them, for example through `provideAnimations()`, add it to your own `package.json`.
+- `getChangedProperties` of `ScHelperService` compares `Map`, `Set` and other built-in types by reference. Simple values, dates, arrays and objects are compared by content, as before.
+- Generated element ids look like `sc-1`. Rows of `sc-table` have ids like `sc-1-0`.
+
 ## 21.3.0
 
 ### Change this before you upgrade

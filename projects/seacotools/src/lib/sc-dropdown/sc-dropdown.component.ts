@@ -1,6 +1,5 @@
 import {Component, ElementRef, EventEmitter, HostListener, inject, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ScHelperService} from '../sc-services/sc-helper.service';
-import {createId} from '@paralleldrive/cuid2';
 
 @Component({
   selector: 'sc-dropdown',

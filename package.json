@@ -1,6 +1,6 @@
 {
   "name": "seacotools-lib",
-  "version": "21.1.7",
+  "version": "21.3.1",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -23,11 +23,8 @@
     "@ng-select/ng-select": "^21.8.2",
     "@ngneat/dialog": "^5.2.1",
     "@ngneat/helipopper": "^13.1.2",
-    "@paralleldrive/cuid2": "^2.2.2",
     "@tailwindcss/postcss": "^4.3.5",
-    "air-datepicker": "^3.6.0",
     "flatpickr": "^4.6.13",
-    "lodash": "^4.17.21",
     "ngx-spinner": "^21.1.0",
     "ngx-toastr": "^20.0.5",
     "postcss": "^8.5.3",
@@ -41,7 +38,6 @@
     "@angular/cli": "^21.2.34",
     "@angular/compiler-cli": "^21.2.28",
     "@types/jasmine": "~5.1.0",
-    "@types/lodash": "^4.17.17",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

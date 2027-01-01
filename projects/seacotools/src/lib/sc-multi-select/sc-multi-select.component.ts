@@ -3,7 +3,7 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModul
 import {CommonModule} from '@angular/common';
 import {NgSelectModule} from '@ng-select/ng-select';
 import {ScErrorMessageService} from '../sc-services/sc-error-message.service';
-import {createId} from '@paralleldrive/cuid2';
+import {createId} from '../core/utils/create-id';
 
 @Component({
   selector: 'sc-multi-select',

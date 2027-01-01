@@ -69,14 +69,13 @@ Install the **SeacoTools** library in your Angular project:
 
 Ensure the following **peer dependencies** are installed in your project:
 
-- Angular 21 (`@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/animations`, `@angular/platform-browser`)
+- Angular 21 (`@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/platform-browser`)
 - `rxjs` (7.8.0 or higher)
 - `@ngneat/dialog` (for dialogs)
 - `@ngneat/helipopper` (for tooltips)
 - `@ng-select/ng-select` (for searchable and multi selects)
 - `flatpickr` (for date and time pickers)
 - `ngx-spinner` and `ngx-toastr` (for the spinner and toasts in `ScHelperService`)
-- `@paralleldrive/cuid2` and `lodash`
 - `tailwindcss` (version 4) and `postcss`
 
 ## Basic Usage

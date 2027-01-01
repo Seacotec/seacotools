@@ -4,7 +4,7 @@ import {TableColumn, TableConfig} from '../core/types/table-types';
 import {ScIconComponent} from '../sc-icon/sc-icon.component';
 import {TippyDirective} from '@ngneat/helipopper';
 import {NumberToArrayPipe} from '../core/pipes/number-to-array.pipe';
-import {createId} from '@paralleldrive/cuid2';
+import {createId} from '../core/utils/create-id';
 
 type SortDirection = 'asc' | 'desc';
 
@@ -82,7 +82,7 @@ export class ScTableComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['highlight']?.currentValue !== undefined) {
       const value = changes['highlight'].currentValue;
-      const el = document.getElementById(this.componentId + value);
+      const el = document.getElementById(this.componentId + '-' + value);
       if (el){
         el.scrollIntoView({behavior: 'smooth', block: 'nearest'});
       }

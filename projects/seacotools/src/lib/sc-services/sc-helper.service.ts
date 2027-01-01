@@ -10,8 +10,8 @@ import {ToastrService} from 'ngx-toastr';
 import {NgxSpinnerService} from 'ngx-spinner';
 import {NavigationExtras, Router} from '@angular/router';
 import {DialogData} from '../core/types/dialog-data';
-import {createId} from '@paralleldrive/cuid2';
-import {cloneDeep, isEqual} from 'lodash';
+import {createId} from '../core/utils/create-id';
+import {cloneDeep, isEqual} from '../core/utils/deep';
 
 @Injectable({
   providedIn: 'root'

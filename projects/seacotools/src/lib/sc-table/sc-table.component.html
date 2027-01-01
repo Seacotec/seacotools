@@ -55,7 +55,7 @@
     <tbody>
       @if (paginatedData.length) {
         <tr
-          [id]="componentId + i"
+          [id]="componentId + '-' + i"
           *ngFor="let row of paginatedData; let i = index"
           [class]="rowClass + ' ' + rowBorderClass"
           [ngClass]="{
