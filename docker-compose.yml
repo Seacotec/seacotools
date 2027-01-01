@@ -1,11 +1,10 @@
-version: '3.7'
 services:
   api:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: seacollect-web
-    image: registry.seacotec.com/seacotools:21.3.0
+    image: registry.seacotec.com/seacotools:21.3.1
     restart: unless-stopped
     ports:
       - "4200:80"
